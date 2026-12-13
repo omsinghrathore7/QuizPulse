@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bgSpt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgSpt)"/>
+  <circle cx="400" cy="250" r="155" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="6"/>
+  <line x1="400" y1="50" x2="400" y2="450" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="4"/>
+  <!-- Gold Medal & Soccer / Basketball -->
+  <circle cx="290" cy="240" r="78" fill="#F97316" stroke="#FFEDD5" stroke-width="6"/>
+  <path d="M214 240 H366 M290 164 V316 M236 186 Q290 240 236 294 M344 186 Q290 240 344 294" fill="none" stroke="#7C2D12" stroke-width="5"/>
+  <!-- Stopwatch -->
+  <circle cx="520" cy="245" r="72" fill="#F8FAFC" stroke="#FACC15" stroke-width="8"/>
+  <rect x="502" y="148" width="36" height="22" rx="6" fill="#FACC15"/>
+  <line x1="520" y1="245" x2="520" y2="195" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <line x1="520" y1="245" x2="558" y2="262" stroke="#E11D48" stroke-width="5" stroke-linecap="round"/>
+  <text x="400" y="436" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="800" fill="#CCFBF1">Sports &amp; Athletics</text>
+</svg>

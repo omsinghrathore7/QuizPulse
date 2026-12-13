@@ -56,4 +56,52 @@ export const DEFAULT_QUESTION_IMAGES: DefaultMediaItem[] = [
     category: 'General',
     url: '/images/questions/trophy-spotlight.svg',
   },
+  {
+    id: 'physics-electricity',
+    label: 'Physics & Electricity',
+    category: 'Physics',
+    url: '/images/questions/physics-electricity.svg',
+  },
+  {
+    id: 'literature-books',
+    label: 'Literature & Classics',
+    category: 'Literature',
+    url: '/images/questions/literature-books.svg',
+  },
+  {
+    id: 'economics-finance',
+    label: 'Economics & Finance',
+    category: 'Economics',
+    url: '/images/questions/economics-finance.svg',
+  },
+  {
+    id: 'art-music',
+    label: 'Arts, Music & Culture',
+    category: 'Arts',
+    url: '/images/questions/art-music.svg',
+  },
+  {
+    id: 'nature-ecology',
+    label: 'Ecology & Environment',
+    category: 'Environment',
+    url: '/images/questions/nature-ecology.svg',
+  },
+  {
+    id: 'medical-anatomy',
+    label: 'Health & Medicine',
+    category: 'Medicine',
+    url: '/images/questions/medical-anatomy.svg',
+  },
+  {
+    id: 'rocket-engineering',
+    label: 'Engineering & Innovation',
+    category: 'Engineering',
+    url: '/images/questions/rocket-engineering.svg',
+  },
+  {
+    id: 'sports-athletics',
+    label: 'Sports & Athletics',
+    category: 'Sports',
+    url: '/images/questions/sports-athletics.svg',
+  },
 ];

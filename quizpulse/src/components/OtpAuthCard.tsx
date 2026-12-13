@@ -169,19 +169,13 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#350D72] via-[#46178F] to-[#2B0A5C] text-white">
-      {/* Floating Geometric Kahoot Shapes */}
+    <div className="quizpulse-arena-bg relative min-h-screen overflow-hidden text-white">
+      {/* QuizPulse Concentric Pulse & Geometric Light Accents */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute left-[8%] top-[16%] h-20 w-20 rotate-12 opacity-20"
-          style={{
-            clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
-            backgroundColor: '#E21B3C',
-          }}
-        />
-        <div className="absolute right-[10%] top-[20%] h-24 w-24 rotate-45 rounded-xl bg-[#1368CE] opacity-20" />
-        <div className="absolute bottom-[14%] left-[12%] h-28 w-28 rounded-full bg-[#D89E00] opacity-20" />
-        <div className="absolute bottom-[18%] right-[14%] h-20 w-20 -rotate-12 rounded-2xl bg-[#26890C] opacity-25" />
+        <div className="absolute -left-24 top-12 h-80 w-80 rounded-full border border-cyan-300/15 bg-cyan-400/10 blur-sm" />
+        <div className="absolute -right-16 bottom-8 h-96 w-96 rounded-full border border-emerald-300/15 bg-emerald-400/10 blur-sm" />
+        <div className="absolute left-[14%] bottom-[16%] h-24 w-24 rotate-45 rounded-2xl border border-sky-300/20 bg-sky-400/10" />
+        <div className="absolute right-[16%] top-[20%] h-20 w-20 rotate-12 rounded-2xl border border-teal-300/20 bg-teal-400/10" />
       </div>
 
       {/* Minimal Top Header with Brand + Join Game with PIN */}

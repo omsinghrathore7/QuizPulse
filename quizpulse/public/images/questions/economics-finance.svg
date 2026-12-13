@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bgEco" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgEco)"/>
+  <g stroke="#34D399" stroke-opacity="0.18" stroke-width="2">
+    <line x1="120" y1="120" x2="680" y2="120"/>
+    <line x1="120" y1="200" x2="680" y2="200"/>
+    <line x1="120" y1="280" x2="680" y2="280"/>
+    <line x1="120" y1="360" x2="680" y2="360"/>
+  </g>
+  <!-- Bars -->
+  <rect x="160" y="300" width="60" height="100" rx="8" fill="#10B981"/>
+  <rect x="255" y="250" width="60" height="150" rx="8" fill="#34D399"/>
+  <rect x="350" y="270" width="60" height="130" rx="8" fill="#059669"/>
+  <rect x="445" y="190" width="60" height="210" rx="8" fill="#6EE7B7"/>
+  <rect x="540" y="140" width="60" height="260" rx="8" fill="#FBBF24"/>
+  <!-- Trend line -->
+  <polyline points="190,285 285,230 380,255 475,170 570,120" fill="none" stroke="#FDE047" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="570" cy="120" r="12" fill="#FEF08A"/>
+  <text x="650" y="120" font-family="sans-serif" font-size="44" font-weight="900" fill="#FDE047">$</text>
+  <text x="400" y="452" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="800" fill="#A7F3D0">Economics &amp; Finance</text>
+</svg>

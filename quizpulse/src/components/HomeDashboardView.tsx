@@ -398,7 +398,7 @@ export function HomeDashboardView() {
                     }}
                     className={`flex w-full items-center gap-3.5 rounded-xl px-4 py-3.5 text-base font-medium transition ${
                       active
-                        ? 'bg-[#46178F] text-white shadow-sm'
+                        ? 'bg-[#0F4C81] text-white shadow-sm'
                         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
                     }`}
                   >
@@ -425,7 +425,7 @@ export function HomeDashboardView() {
                 }}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold ${
                   section === item.id
-                    ? 'bg-[#46178F] text-white'
+                    ? 'bg-[#0F4C81] text-white'
                     : 'bg-white text-slate-700 shadow-sm'
                 }`}
               >
@@ -489,7 +489,7 @@ export function HomeDashboardView() {
                           key={card.id}
                           type="button"
                           onClick={card.action}
-                          className="group relative flex min-h-[126px] w-full shrink-0 flex-col justify-between rounded-xl bg-gradient-to-br from-[#46178F] to-[#5C24B8] p-4 text-left text-white shadow-sm transition hover:brightness-110 sm:w-[calc(50%-0.375rem)] xl:w-[calc(25%-0.5625rem)]"
+                          className="group relative flex min-h-[126px] w-full shrink-0 flex-col justify-between rounded-xl bg-gradient-to-br from-[#0F4C81] to-[#0D9488] p-4 text-left text-white shadow-sm transition hover:brightness-110 sm:w-[calc(50%-0.375rem)] xl:w-[calc(25%-0.5625rem)]"
                         >
                           {card.aiAssisted && (
                             <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-amber-300 px-2 py-0.5 text-[10px] font-black text-slate-950 shadow-sm">
@@ -719,7 +719,7 @@ export function HomeDashboardView() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-purple-200 bg-gradient-to-br from-[#46178F] to-[#1368CE] p-5 text-white shadow-sm">
+                  <div className="rounded-2xl border border-cyan-200 bg-gradient-to-br from-[#0F4C81] to-[#0D9488] p-5 text-white shadow-sm">
                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-yellow-300">
                       <Gamepad2 className="h-4 w-4" />
                       <span>Live Multiplayer</span>
@@ -999,7 +999,7 @@ export function HomeDashboardView() {
           {/* DISCOVER SECTION */}
           {section === 'discover' && (
             <div className="space-y-6">
-              <div className="rounded-3xl bg-gradient-to-r from-[#46178F] to-[#1368CE] p-6 text-white shadow-md sm:p-8">
+              <div className="rounded-3xl bg-gradient-to-r from-[#0F4C81] to-[#0D9488] p-6 text-white shadow-md sm:p-8">
                 <h1 className="text-2xl font-black sm:text-3xl">
                   Discover Templates &amp; AI Starters
                 </h1>

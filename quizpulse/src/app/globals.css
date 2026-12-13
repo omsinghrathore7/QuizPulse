@@ -4,12 +4,22 @@
 
 @layer base {
   body {
-    @apply bg-[#F2F2F2] text-slate-900 antialiased selection:bg-kahoot-purple selection:text-white;
+    @apply bg-[#F1F5F9] text-slate-900 antialiased selection:bg-[#0F4C81] selection:text-white;
   }
 }
 
 .kahoot-bg-pattern {
-  background-color: #46178f;
-  background-image: radial-gradient(circle at 20% 20%, rgba(134, 76, 191, 0.45) 0%, transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(19, 104, 206, 0.35) 0%, transparent 45%);
+  background-color: #061826;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(14, 165, 233, 0.32) 0%, transparent 44%),
+    radial-gradient(circle at 82% 78%, rgba(16, 185, 129, 0.28) 0%, transparent 46%),
+    linear-gradient(135deg, #051626 0%, #0b3954 52%, #0d6e6e 100%);
+}
+
+.quizpulse-arena-bg {
+  background-color: #051626;
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 84% 72%, rgba(20, 184, 166, 0.34) 0%, transparent 48%),
+    linear-gradient(125deg, #041322 0%, #0a3656 48%, #0e7490 100%);
 }

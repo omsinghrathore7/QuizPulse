@@ -10,17 +10,17 @@ const config: Config = {
     extend: {
       colors: {
         kahoot: {
-          purple: '#46178F',
-          darkPurple: '#25076B',
-          violet: '#864CBF',
-          red: '#E21B3C',
-          redDark: '#B0102A',
-          blue: '#1368CE',
-          blueDark: '#0D4B96',
-          yellow: '#D89E00',
-          yellowDark: '#A37700',
-          green: '#26890C',
-          greenDark: '#1A6107',
+          purple: '#0F4C81',
+          darkPurple: '#072448',
+          violet: '#0EA5E9',
+          red: '#E11D48',
+          redDark: '#9F1239',
+          blue: '#0284C7',
+          blueDark: '#0369A1',
+          yellow: '#D97706',
+          yellowDark: '#B45309',
+          green: '#059669',
+          greenDark: '#047857',
         },
       },
       boxShadow: {

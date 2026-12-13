@@ -50,7 +50,12 @@ interface AIQuizModalProps {
     questions: QuizQuestionDTO[],
     isFirstBatch: boolean,
     mode: 'append' | 'replace',
-    meta?: { topic?: string; agentLabel?: string }
+    meta?: {
+      topic?: string;
+      agentLabel?: string;
+      promptUsed?: string;
+      autoGenerateImages?: boolean;
+    }
   ) => void;
 }
 
@@ -94,6 +99,7 @@ export function AIQuizModal({
   const [includeTrueFalse, setIncludeTrueFalse] = useState(true);
   const [autoExplanations, setAutoExplanations] = useState(true);
   const [includeMultiSelect, setIncludeMultiSelect] = useState(false);
+  const [autoGenerateImages, setAutoGenerateImages] = useState(false);
   const [promptEditorOpen, setPromptEditorOpen] = useState(false);
   const [promptEdited, setPromptEdited] = useState(false);
   const [customPrompt, setCustomPrompt] = useState('');
@@ -322,6 +328,8 @@ export function AIQuizModal({
         onBatchQuestions(data.questions || [], true, 'append', {
           topic: topic.trim() || undefined,
           agentLabel: data.generatedBy || selectedAgentInfo?.badge,
+          promptUsed: customPrompt.trim() || defaultPromptTemplate,
+          autoGenerateImages,
         });
         onClose();
         return;
@@ -356,6 +364,8 @@ export function AIQuizModal({
               onBatchQuestions(batchQs, isFirstBatch, 'append', {
                 topic: topic.trim() || undefined,
                 agentLabel: event.generatedBy || selectedAgentInfo?.badge,
+                promptUsed: customPrompt.trim() || defaultPromptTemplate,
+                autoGenerateImages,
               });
               isFirstBatch = false;
             }
@@ -797,7 +807,7 @@ export function AIQuizModal({
           </div>
 
           {/* Feature Toggles */}
-          <div className="grid gap-2.5 rounded-xl bg-slate-50 px-4 py-3 sm:grid-cols-3">
+          <div className="grid gap-2.5 rounded-xl bg-slate-50 px-4 py-3 sm:grid-cols-2">
             <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-700">
               <input
                 type="checkbox"
@@ -829,6 +839,17 @@ export function AIQuizModal({
                 className="h-4 w-4 rounded accent-kahoot-purple"
               />
               <span>Include Multi-Select Questions</span>
+            </label>
+
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-kahoot-purple">
+              <input
+                type="checkbox"
+                disabled={loading}
+                checked={autoGenerateImages}
+                onChange={(e) => setAutoGenerateImages(e.target.checked)}
+                className="h-4 w-4 rounded accent-kahoot-purple"
+              />
+              <span>Auto-generate AI Images</span>
             </label>
           </div>
 

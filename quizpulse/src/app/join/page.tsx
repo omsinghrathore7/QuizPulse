@@ -16,6 +16,7 @@ import {
 import { getSocket } from '@/lib/socket-client';
 import { soundEngine, type SoundCueType } from '@/lib/soundEngine';
 import { ShapeIcon } from '@/components/ShapeIcon';
+import { GameTimerOrb } from '@/components/GameTimerOrb';
 import { SoundControls } from '@/components/SoundControls';
 import { StageBackground3D } from '@/components/StageBackground3D';
 import {
@@ -54,6 +55,7 @@ function PlayerControllerContent() {
   const [customThemeUrl, setCustomThemeUrl] = useState<string | undefined>();
   const [phase, setPhase] = useState<GamePhase>('lobby');
   const [question, setQuestion] = useState<QuestionClientPayload | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState<number>(0);
   const [hasAnswered, setHasAnswered] = useState(false);
   const [selectedOptionId, setSelectedOptionId] = useState<string | undefined>();
   const [feedback, setFeedback] = useState<PlayerFeedbackPayload | null>(null);
@@ -214,19 +216,35 @@ function PlayerControllerContent() {
     };
   }, []);
 
-  // Final-5-second countdown tick on participant screen
+  // Countdown & visual timer sync on participant screen
   useEffect(() => {
-    if (phase !== 'question' || !question || question.isPaused) {
+    if (phase !== 'question' || !question) {
       lastPlayerTickRef.current = -1;
+      setSecondsLeft(0);
       return;
     }
-    const timer = setInterval(() => {
+
+    const computeRemaining = () => {
+      if (question.isPaused) {
+        return Math.max(0, Math.ceil((question.remainingMs || 0) / 1000));
+      }
       const totalSec = question.effectiveTimeLimit || question.timeLimit;
       const remMs =
         question.endsAtMs && question.endsAtMs > 0
           ? Math.max(0, question.endsAtMs - Date.now())
           : Math.max(0, totalSec * 1000 - Math.max(0, Date.now() - question.startedAtMs));
-      const rem = Math.max(0, Math.ceil(remMs / 1000));
+      return Math.max(0, Math.ceil(remMs / 1000));
+    };
+
+    setSecondsLeft(computeRemaining());
+    if (question.isPaused) {
+      lastPlayerTickRef.current = -1;
+      return;
+    }
+
+    const timer = setInterval(() => {
+      const rem = computeRemaining();
+      setSecondsLeft(rem);
       if (rem > 0 && rem <= 5 && rem !== lastPlayerTickRef.current) {
         lastPlayerTickRef.current = rem;
         soundEngine.playCue('countdown', `p-tick:${question.index}:${rem}`);
@@ -494,8 +512,16 @@ function PlayerControllerContent() {
     return (
       <div className="flex min-h-screen flex-col bg-[#F2F2F2]">
         {topBar}
-        <div className="px-4 pt-3 text-center text-xs font-extrabold uppercase tracking-wider text-slate-500">
-          Question {question.index + 1} of {question.totalQuestions}
+        <div className="flex flex-col items-center gap-2 px-4 pt-3 text-center">
+          <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            Question {question.index + 1} of {question.totalQuestions}
+          </div>
+          <GameTimerOrb
+            size="sm"
+            secondsLeft={secondsLeft}
+            totalSeconds={question.effectiveTimeLimit || question.timeLimit}
+            isPaused={Boolean(question.isPaused)}
+          />
         </div>
         <div
           className={`grid flex-1 gap-3 p-3 sm:gap-4 sm:p-5 ${

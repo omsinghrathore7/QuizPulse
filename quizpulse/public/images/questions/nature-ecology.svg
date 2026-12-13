@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bgEcoSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#065F46"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgEcoSky)"/>
+  <circle cx="640" cy="115" r="54" fill="#FDE047"/>
+  <!-- Mountains & Rolling Hills -->
+  <polygon points="80,380 260,185 440,380" fill="#064E3B"/>
+  <polygon points="310,380 510,160 720,380" fill="#047857"/>
+  <rect x="0" y="365" width="800" height="135" fill="#10B981"/>
+  <!-- Stylized Leaf & Tree -->
+  <rect x="205" y="300" width="24" height="80" rx="6" fill="#78350F"/>
+  <circle cx="217" cy="265" r="58" fill="#34D399"/>
+  <circle cx="180" cy="290" r="40" fill="#22C55E"/>
+  <circle cx="255" cy="290" r="40" fill="#16A34A"/>
+  <!-- Earth Globe -->
+  <circle cx="560" cy="310" r="68" fill="#38BDF8" stroke="#E0F2FE" stroke-width="5"/>
+  <path d="M520 290 Q555 265 595 295 Q575 335 535 330 Z" fill="#22C55E"/>
+  <path d="M575 335 Q605 320 615 350 Q585 370 565 355 Z" fill="#16A34A"/>
+  <text x="400" y="452" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="800" fill="#ECFDF5">Ecology &amp; Environment</text>
+</svg>

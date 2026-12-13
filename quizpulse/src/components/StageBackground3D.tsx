@@ -37,7 +37,7 @@ export function StageBackground3D({
       style={
         activeBgImageUrl
           ? {
-              backgroundImage: `linear-gradient(180deg, rgba(24, 12, 54, 0.56) 0%, rgba(16, 8, 40, 0.72) 100%), url(${activeBgImageUrl})`,
+              backgroundImage: `linear-gradient(180deg, rgba(6, 24, 38, 0.56) 0%, rgba(9, 44, 68, 0.72) 100%), url(${activeBgImageUrl})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
             }

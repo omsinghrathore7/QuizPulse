@@ -26,6 +26,7 @@ import { soundEngine, type SoundCueType } from '@/lib/soundEngine';
 import { ShapeIcon } from '@/components/ShapeIcon';
 import { LobbyMusicToggle } from '@/components/LobbyMusicToggle';
 import { SoundControls } from '@/components/SoundControls';
+import { GameTimerOrb } from '@/components/GameTimerOrb';
 import { QuestionBarChart } from '@/components/QuestionBarChart';
 import { LeaderboardView } from '@/components/LeaderboardView';
 import { PodiumView } from '@/components/PodiumView';
@@ -494,42 +495,42 @@ export default function HostLivePage() {
           phase={phase}
           className="flex min-h-screen flex-col justify-between p-4 sm:p-8"
         >
-          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-slate-700 shadow-sm">
-                Question {question.index + 1} / {question.totalQuestions}
+          <header className="mx-auto flex w-full max-w-7xl flex-nowrap items-center justify-between gap-2 overflow-x-auto whitespace-nowrap rounded-2xl bg-slate-950/45 px-3 py-2 shadow-lg ring-1 ring-white/15 backdrop-blur-md">
+            <div className="flex shrink-0 flex-nowrap items-center gap-2">
+              <span className="inline-flex h-8 items-center rounded-xl bg-white px-3 text-xs font-extrabold text-slate-800 shadow-sm">
+                Q {question.index + 1} / {question.totalQuestions}
               </span>
               {phase === 'question' && (
-                <span className="rounded-xl bg-white/95 px-3.5 py-2 text-sm font-extrabold text-slate-800 shadow-sm">
+                <span className="inline-flex h-8 items-center rounded-xl bg-white/95 px-3 text-xs font-extrabold text-slate-800 shadow-sm">
                   {answeredCount} / {players.length} Answers
                 </span>
               )}
               {question.pointsMultiplier === 2 && (
-                <span className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-3 py-2 text-xs font-black uppercase text-slate-950 shadow-sm">
+                <span className="inline-flex h-8 items-center gap-1 rounded-xl bg-amber-400 px-2.5 text-[11px] font-black uppercase text-slate-950 shadow-sm">
                   <Zap className="h-3.5 w-3.5 fill-current" />
-                  Double Points
+                  Double Pts
                 </span>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <SoundControls showPreviewMenu />
+            <div className="flex shrink-0 flex-nowrap items-center gap-1.5">
+              <SoundControls compact showPreviewMenu />
 
               {phase === 'question' ? (
-                <>
+                <div className="inline-flex h-8 shrink-0 flex-nowrap items-center gap-1 rounded-xl bg-white/10 p-1">
                   <button
                     type="button"
                     onClick={handleTogglePauseTimer}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-extrabold shadow-sm transition ${
+                    className={`inline-flex h-6 items-center gap-1 rounded-lg px-2.5 text-xs font-extrabold transition ${
                       timerPaused
-                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        ? 'bg-emerald-500 text-white hover:bg-emerald-600'
                         : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
                     }`}
                   >
                     {timerPaused ? (
-                      <Play className="h-4 w-4 fill-current" />
+                      <Play className="h-3.5 w-3.5 fill-current" />
                     ) : (
-                      <Pause className="h-4 w-4 fill-current" />
+                      <Pause className="h-3.5 w-3.5 fill-current" />
                     )}
                     <span>{timerPaused ? 'Resume' : 'Pause'}</span>
                   </button>
@@ -538,9 +539,9 @@ export default function HostLivePage() {
                     type="button"
                     onClick={() => handleAddTime(10)}
                     title="Add 10 seconds"
-                    className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-slate-800 shadow-sm hover:bg-slate-100"
+                    className="inline-flex h-6 items-center gap-1 rounded-lg bg-white px-2 text-[11px] font-extrabold text-slate-800 hover:bg-slate-100"
                   >
-                    <Clock className="h-3.5 w-3.5 text-kahoot-purple" />
+                    <Clock className="h-3 w-3 text-kahoot-purple" />
                     <span>+10s</span>
                   </button>
 
@@ -548,44 +549,44 @@ export default function HostLivePage() {
                     type="button"
                     onClick={() => handleAddTime(30)}
                     title="Add 30 seconds"
-                    className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-slate-800 shadow-sm hover:bg-slate-100"
+                    className="inline-flex h-6 items-center gap-1 rounded-lg bg-white px-2 text-[11px] font-extrabold text-slate-800 hover:bg-slate-100"
                   >
-                    <Clock className="h-3.5 w-3.5 text-kahoot-blue" />
+                    <Clock className="h-3 w-3 text-kahoot-blue" />
                     <span>+30s</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleEndQuestionEarly}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-extrabold text-white shadow-sm hover:bg-slate-800"
+                    className="inline-flex h-6 items-center gap-1 rounded-lg bg-slate-900 px-2.5 text-[11px] font-extrabold text-white hover:bg-slate-800"
                   >
-                    <SkipForward className="h-4 w-4" />
+                    <SkipForward className="h-3.5 w-3.5" />
                     <span>End Timer</span>
                   </button>
-                </>
+                </div>
               ) : (
                 <>
                   {question.index + 1 < question.totalQuestions && (
                     <button
                       type="button"
                       onClick={handleShowLeaderboard}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-extrabold text-slate-800 shadow-sm hover:bg-slate-100"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-white px-3 text-xs font-extrabold text-slate-800 shadow-sm hover:bg-slate-100"
                     >
-                      <Trophy className="h-4 w-4 text-amber-500" />
+                      <Trophy className="h-3.5 w-3.5 text-amber-500" />
                       <span>Leaderboard</span>
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-kahoot-purple px-5 py-2.5 text-sm font-extrabold text-white shadow-btn-3d-sm hover:bg-kahoot-darkPurple"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-kahoot-purple px-3.5 text-xs font-extrabold text-white shadow-btn-3d-sm hover:bg-kahoot-darkPurple"
                   >
                     <span>
                       {question.index + 1 >= question.totalQuestions
                         ? 'Final Podium'
                         : 'Next Question'}
                     </span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </>
               )}
@@ -593,39 +594,39 @@ export default function HostLivePage() {
               <button
                 type="button"
                 onClick={() => setConfirmEndOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#E21B3C] px-4 py-2 text-sm font-extrabold text-white shadow-btn-3d-sm transition hover:bg-[#c81634]"
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl bg-[#E21B3C] px-3 text-xs font-extrabold text-white shadow-btn-3d-sm transition hover:bg-[#c81634]"
               >
-                <FlagOff className="h-4 w-4" />
+                <FlagOff className="h-3.5 w-3.5" />
                 <span>End Quiz</span>
               </button>
             </div>
-          </div>
+          </header>
 
           {phase === 'question' ? (
-            <div className="mx-auto my-4 flex w-full max-w-5xl flex-1 flex-col justify-between gap-4">
-              {/* Top Question Card (No overlap with timer) */}
-              <div className="w-full rounded-3xl bg-white p-6 text-center shadow-lg sm:p-8">
-                <h1 className="text-2xl font-black text-slate-900 sm:text-4xl">
+            <div className="mx-auto my-3 grid w-full max-w-6xl flex-1 grid-rows-[auto_1fr_auto] items-center gap-3">
+              {/* Top Question Card */}
+              <div className="w-full rounded-3xl bg-white p-5 text-center shadow-lg sm:p-7">
+                <h1 className="text-xl font-black text-slate-900 sm:text-3xl">
                   {question.prompt}
                 </h1>
 
                 {(question.imageUrl || question.documentName) && (
-                  <div className="mx-auto mt-5 flex max-w-3xl flex-col items-center gap-3 sm:flex-row sm:justify-center">
+                  <div className="mx-auto mt-4 flex max-w-3xl flex-col items-center gap-3 sm:flex-row sm:justify-center">
                     {question.imageUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={question.imageUrl}
                         alt="Question visual"
-                        className="max-h-44 rounded-2xl border border-slate-200 object-contain shadow-sm"
+                        className="max-h-36 rounded-2xl border border-slate-200 object-contain shadow-sm"
                       />
                     )}
                     {question.documentName && (
-                      <div className="max-w-md rounded-2xl border border-indigo-200 bg-indigo-50 p-3.5 text-left">
+                      <div className="max-w-md rounded-2xl border border-indigo-200 bg-indigo-50 p-3 text-left">
                         <div className="text-xs font-extrabold uppercase tracking-wider text-indigo-700">
                           Reference Document: {question.documentName}
                         </div>
                         {question.documentExcerpt && (
-                          <p className="mt-1.5 line-clamp-4 text-xs leading-relaxed text-indigo-950">
+                          <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-indigo-950">
                             {question.documentExcerpt}
                           </p>
                         )}
@@ -635,24 +636,13 @@ export default function HostLivePage() {
                 )}
               </div>
 
-              {/* Exact Center Screen Countdown Timer */}
-              <div className="flex w-full flex-1 flex-col items-center justify-center gap-2 py-2">
-                <div
-                  className={`flex h-24 w-24 items-center justify-center rounded-full text-4xl font-black text-white shadow-2xl transition sm:h-28 sm:w-28 sm:text-5xl ${
-                    timerPaused
-                      ? 'bg-amber-500 ring-4 ring-amber-200'
-                      : secondsLeft <= 5
-                      ? 'animate-pulse bg-[#E21B3C] ring-4 ring-red-300'
-                      : 'bg-kahoot-purple ring-4 ring-white/80'
-                  }`}
-                >
-                  {secondsLeft}
-                </div>
-                {timerPaused && (
-                  <span className="rounded-full bg-amber-300 px-3 py-0.5 text-xs font-black uppercase tracking-widest text-slate-950 shadow">
-                    Paused
-                  </span>
-                )}
+              {/* Exact Dead-Center Orbital Countdown Chronometer */}
+              <div className="flex h-full w-full items-center justify-center py-1">
+                <GameTimerOrb
+                  secondsLeft={secondsLeft}
+                  totalSeconds={question.effectiveTimeLimit || question.timeLimit}
+                  isPaused={timerPaused}
+                />
               </div>
 
               {/* Bottom 2x2 Answer Choices Grid */}
@@ -706,10 +696,10 @@ export default function HostLivePage() {
           phase="leaderboard"
           className="flex min-h-screen flex-col justify-between p-6 sm:p-10"
         >
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3">
-            <SoundControls showPreviewMenu tone="dark" />
+          <div className="mx-auto flex w-full max-w-6xl flex-nowrap items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+            <SoundControls compact showPreviewMenu tone="dark" />
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex shrink-0 flex-nowrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleNext}

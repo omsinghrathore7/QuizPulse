@@ -7,6 +7,7 @@ import { v4 as uuidv4 } from 'uuid';
 import {
   ArrowDown,
   ArrowUp,
+  Bot,
   Check,
   Copy,
   Crop,
@@ -25,12 +26,17 @@ import {
   Star,
   Trash2,
   Upload,
+  Wand2,
   X,
 } from 'lucide-react';
 import { useAuth } from '@/components/AuthProvider';
 import { DEFAULT_QUESTION_IMAGES } from '@/lib/defaultMedia';
 import { ShapeIcon } from '@/components/ShapeIcon';
 import { AIQuizModal } from '@/components/AIQuizModal';
+import {
+  CreatorAiChatbot,
+  type AiChatMessage,
+} from '@/components/CreatorAiChatbot';
 import { StageBackground3D } from '@/components/StageBackground3D';
 import {
   OPTION_STYLE_MAP,
@@ -201,7 +207,7 @@ export function QuizCreatorStudio() {
   );
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('General');
-  const [coverColor, setCoverColor] = useState('#46178F');
+  const [coverColor, setCoverColor] = useState('#0F4C81');
   const [themeId, setThemeId] = useState('royal-3d');
   const [customThemeUrl, setCustomThemeUrl] = useState('');
 
@@ -211,11 +217,14 @@ export function QuizCreatorStudio() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [sidebarPage, setSidebarPage] = useState(0);
 
-  const [rightTab, setRightTab] = useState<'themes' | 'properties' | null>(
+  const [rightTab, setRightTab] = useState<'themes' | 'properties' | 'ai_chat' | null>(
     'properties'
   );
+  const [aiChatMessages, setAiChatMessages] = useState<AiChatMessage[]>([]);
+  const [generatingAiImage, setGeneratingAiImage] = useState(false);
+  const [defaultMediaCategory, setDefaultMediaCategory] = useState<string>('All');
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [aiModalOpen, setAiModalOpen] = useState(searchParams.get('ai') === '1');
   const [defaultMediaOpen, setDefaultMediaOpen] = useState(false);
   const [mediaFitCover, setMediaFitCover] = useState(false);
   const [showMediaInfo, setShowMediaInfo] = useState(false);
@@ -321,6 +330,64 @@ export function QuizCreatorStudio() {
     } finally {
       URL.revokeObjectURL(rawUrl);
     }
+  }
+
+  async function handleGenerateAiImageForQuestion(
+    targetIndex: number,
+    customPrompt?: string
+  ) {
+    const targetQ = questions[targetIndex];
+    if (!targetQ) return;
+    setGeneratingAiImage(true);
+    setError('');
+    try {
+      const res = await fetch('/api/ai/generate-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          questionText: targetQ.prompt,
+          topic: title || category,
+          customPrompt: customPrompt || '',
+          agent: 'auto',
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'AI image generation failed.');
+
+      setQuestions((prev) =>
+        prev.map((q, idx) =>
+          idx === targetIndex ? { ...q, imageUrl: data.imageUrl } : q
+        )
+      );
+      setSaveToast(`AI image added (${data.generator || 'AI'})`);
+      setTimeout(() => setSaveToast(''), 2500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to generate AI image.');
+    } finally {
+      setGeneratingAiImage(false);
+    }
+  }
+
+  function handleApplyAiModification(
+    operation: 'replace_selected' | 'replace_all' | 'append',
+    updatedQuestions: QuizQuestionDTO[]
+  ) {
+    if (!updatedQuestions.length) return;
+    setQuestions((prev) => {
+      if (operation === 'replace_selected') {
+        return prev.map((q, i) => (i === activeIndex ? updatedQuestions[0] : q));
+      }
+      if (operation === 'replace_all') {
+        return updatedQuestions;
+      }
+      return [...prev, ...updatedQuestions];
+    });
+    if (operation === 'append') {
+      setActiveIndex(questions.length);
+    }
+    setSaveToast('AI modification applied!');
+    setTimeout(() => setSaveToast(''), 2400);
   }
 
   async function handleQuestionPhotoUpload(
@@ -558,7 +625,12 @@ export function QuizCreatorStudio() {
     batch: QuizQuestionDTO[],
     isFirstBatch: boolean,
     mode: 'append' | 'replace',
-    meta?: { topic?: string }
+    meta?: {
+      topic?: string;
+      agentLabel?: string;
+      promptUsed?: string;
+      autoGenerateImages?: boolean;
+    }
   ) {
     let nextQs: QuizQuestionDTO[] = [];
     setQuestions((prev) => {
@@ -581,7 +653,54 @@ export function QuizCreatorStudio() {
       if (!title.trim() && meta?.topic) {
         setTitle(meta.topic);
       }
+      if (meta?.promptUsed) {
+        setAiChatMessages((prev) => [
+          ...prev,
+          {
+            id: `u-init-${Date.now()}`,
+            role: 'user',
+            content: meta.promptUsed || '',
+            scope: 'all',
+          },
+          {
+            id: `a-init-${Date.now() + 1}`,
+            role: 'assistant',
+            content: `Generated quiz questions${meta.topic ? ` on "${meta.topic}"` : ''}. Click "Modify Prompt" on your sent prompt above or type any instruction below to refine any question!`,
+            providerBadge: meta.agentLabel || 'AI',
+          },
+        ]);
+        setRightTab('ai_chat');
+      }
     }
+
+    if (meta?.autoGenerateImages && batch.length > 0) {
+      void (async () => {
+        for (const item of batch.slice(0, 15)) {
+          try {
+            const res = await fetch('/api/ai/generate-image', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({
+                questionText: item.prompt,
+                topic: meta.topic || title || 'Quiz illustration',
+                agent: 'auto',
+              }),
+            });
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data.imageUrl) {
+              setQuestions((prev) =>
+                prev.map((q) => (q.id === item.id ? { ...q, imageUrl: data.imageUrl } : q))
+              );
+            }
+          } catch {
+            // Continue next question
+          }
+        }
+      })();
+    }
+
     setSaveToast(`Loaded ${batch.length} AI questions — review & edit freely!`);
     setTimeout(() => setSaveToast(''), 3000);
   }
@@ -918,6 +1037,20 @@ export function QuizCreatorStudio() {
                     </button>
                     <button
                       type="button"
+                      disabled={generatingAiImage}
+                      onClick={() => handleGenerateAiImageForQuestion(activeIndex)}
+                      title="Regenerate with AI Image"
+                      className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#46178F] to-[#1368CE] px-2.5 py-1.5 text-xs font-extrabold text-white shadow hover:opacity-95 disabled:opacity-60"
+                    >
+                      {generatingAiImage ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Wand2 className="h-3.5 w-3.5" />
+                      )}
+                      <span>AI Image</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => setMediaFitCover((v) => !v)}
                       title="Toggle crop / fit"
                       className="rounded-lg bg-white p-1.5 text-slate-700 shadow ring-1 ring-slate-200 hover:bg-slate-50"
@@ -977,7 +1110,23 @@ export function QuizCreatorStudio() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-amber-300 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow hover:bg-amber-200"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
-                      <span>Default Images</span>
+                      <span>Default Images ({DEFAULT_QUESTION_IMAGES.length})</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={generatingAiImage}
+                      onClick={() => handleGenerateAiImageForQuestion(activeIndex)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 px-3.5 py-2 text-xs font-extrabold text-white shadow hover:opacity-95 disabled:opacity-60"
+                    >
+                      {generatingAiImage ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Wand2 className="h-3.5 w-3.5" />
+                      )}
+                      <span>
+                        {generatingAiImage ? 'Generating AI...' : 'AI Generate Image'}
+                      </span>
                     </button>
 
                     <button
@@ -1078,12 +1227,16 @@ export function QuizCreatorStudio() {
           </div>
         </StageBackground3D>
 
-        {/* RIGHT DRAWER (Themes & Properties) */}
+        {/* RIGHT DRAWER (AI Chatbot, Themes & Properties) */}
         {rightTab && (
-          <aside className="hidden w-64 shrink-0 flex-col overflow-y-auto border-l border-slate-200 bg-white p-4 lg:flex">
-            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-2">
+          <aside className="hidden w-72 shrink-0 flex-col overflow-hidden border-l border-slate-200 bg-white p-4 lg:flex">
+            <div className="mb-3 flex shrink-0 items-center justify-between border-b border-slate-100 pb-2">
               <span className="text-sm font-black text-slate-900">
-                {rightTab === 'themes' ? 'Lecture Hall Themes' : 'Question Properties'}
+                {rightTab === 'themes'
+                  ? 'Lecture Hall Themes'
+                  : rightTab === 'ai_chat'
+                  ? 'AI Prompt Chatbot'
+                  : 'Question Properties'}
               </span>
               <button
                 type="button"
@@ -1094,8 +1247,23 @@ export function QuizCreatorStudio() {
               </button>
             </div>
 
-            {rightTab === 'themes' ? (
-              <div className="space-y-4">
+            {rightTab === 'ai_chat' ? (
+              <div className="min-h-0 flex-1">
+                <CreatorAiChatbot
+                  questions={questions}
+                  activeIndex={activeIndex}
+                  quizTitle={title}
+                  messages={aiChatMessages}
+                  onMessagesChange={setAiChatMessages}
+                  onApplyModification={handleApplyAiModification}
+                  onGenerateAiImageForActive={(promptTxt) =>
+                    handleGenerateAiImageForQuestion(activeIndex, promptTxt)
+                  }
+                  generatingImage={generatingAiImage}
+                />
+              </div>
+            ) : rightTab === 'themes' ? (
+              <div className="flex-1 space-y-4 overflow-y-auto">
                 <div>
                   <input
                     ref={themeBgInputRef}
@@ -1167,7 +1335,7 @@ export function QuizCreatorStudio() {
                 </div>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="flex-1 space-y-4 overflow-y-auto">
                 <div>
                   <label className="mb-1.5 block text-xs font-extrabold text-slate-700">
                     Question type
@@ -1261,9 +1429,27 @@ export function QuizCreatorStudio() {
           </aside>
         )}
 
-        {/* RIGHT ICON RAIL (Matches Image 1) */}
+        {/* RIGHT ICON RAIL */}
         <div className="flex w-16 shrink-0 flex-col items-center justify-between border-l border-slate-200 bg-white py-4">
           <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() =>
+                setRightTab((t) => (t === 'ai_chat' ? null : 'ai_chat'))
+              }
+              className={`relative flex flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-extrabold transition ${
+                rightTab === 'ai_chat'
+                  ? 'bg-purple-100 text-kahoot-purple shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Bot className="h-5 w-5" />
+              <span>AI Chat</span>
+              {aiChatMessages.length > 0 && (
+                <span className="absolute top-1.5 right-2 h-2 w-2 rounded-full bg-emerald-500" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() =>
@@ -1406,8 +1592,31 @@ export function QuizCreatorStudio() {
               </button>
             </div>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {DEFAULT_QUESTION_IMAGES.map((img) => (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {['All', ...Array.from(new Set(DEFAULT_QUESTION_IMAGES.map((i) => i.category)))].map(
+                (cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setDefaultMediaCategory(cat)}
+                    className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                      defaultMediaCategory === cat
+                        ? 'bg-kahoot-purple text-white shadow-sm'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                )
+              )}
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+              {DEFAULT_QUESTION_IMAGES.filter(
+                (img) =>
+                  defaultMediaCategory === 'All' ||
+                  img.category === defaultMediaCategory
+              ).map((img) => (
                 <button
                   key={img.id}
                   type="button"
