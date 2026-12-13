@@ -243,6 +243,12 @@ export function QuizCreatorStudio() {
   const themeBgInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setRightTab(null);
+    }
+  }, []);
+
+  useEffect(() => {
     quizIdRef.current = quizId;
   }, [quizId]);
 
@@ -1227,25 +1233,30 @@ export function QuizCreatorStudio() {
           </div>
         </StageBackground3D>
 
-        {/* RIGHT DRAWER (AI Chatbot, Themes & Properties) */}
+        {/* RIGHT DRAWER (AI Chatbot / RAG, Themes & Properties — Responsive on Desktop, Tablet & Mobile) */}
         {rightTab && (
-          <aside className="hidden w-72 shrink-0 flex-col overflow-hidden border-l border-slate-200 bg-white p-4 lg:flex">
-            <div className="mb-3 flex shrink-0 items-center justify-between border-b border-slate-100 pb-2">
-              <span className="text-sm font-black text-slate-900">
-                {rightTab === 'themes'
-                  ? 'Lecture Hall Themes'
-                  : rightTab === 'ai_chat'
-                  ? 'AI Prompt Chatbot'
-                  : 'Question Properties'}
-              </span>
-              <button
-                type="button"
-                onClick={() => setRightTab(null)}
-                className="rounded p-1 text-slate-400 hover:bg-slate-100"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+          <>
+            <div
+              onClick={() => setRightTab(null)}
+              className="fixed inset-0 top-14 z-30 bg-slate-950/40 backdrop-blur-[1px] lg:hidden"
+            />
+            <aside className="fixed inset-y-14 right-14 z-40 flex w-[min(22rem,calc(100vw-3.75rem))] shrink-0 flex-col overflow-hidden border-l border-slate-200 bg-white p-4 shadow-2xl sm:right-16 lg:static lg:z-auto lg:w-80 lg:shadow-none">
+              <div className="mb-3 flex shrink-0 items-center justify-between border-b border-slate-100 pb-2">
+                <span className="text-sm font-black text-slate-900">
+                  {rightTab === 'themes'
+                    ? 'Lecture Hall Themes'
+                    : rightTab === 'ai_chat'
+                    ? 'AI RAG & Copilot Chat'
+                    : 'Question Properties'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setRightTab(null)}
+                  className="rounded p-1 text-slate-400 hover:bg-slate-100"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
             {rightTab === 'ai_chat' ? (
               <div className="min-h-0 flex-1">
@@ -1426,7 +1437,8 @@ export function QuizCreatorStudio() {
                 </div>
               </div>
             )}
-          </aside>
+            </aside>
+          </>
         )}
 
         {/* RIGHT ICON RAIL */}

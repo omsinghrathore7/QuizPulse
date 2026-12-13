@@ -10,6 +10,8 @@ import next from 'next';
 import mongoose from 'mongoose';
 import { Server as SocketIOServer } from 'socket.io';
 import { registerSocketHandlers } from './src/server/socketHandlers';
+import { createRagRouter } from './src/server/ragRoutes';
+import { ensureFastApiAiService } from './src/server/ragService';
 import { connectDB, isAtlasUri } from './src/lib/mongodb';
 
 loadEnvConfig(process.cwd());
@@ -59,6 +61,10 @@ app
         dbReadyState: mongoose.connection.readyState,
       });
     });
+
+    expressApp.use('/api/rag', createRagRouter());
+
+    void ensureFastApiAiService();
 
     expressApp.all('*', (req, res) => {
       return handle(req, res);
