@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#0C4A6E"/>
+  <!-- Latitude / Longitude Globe Grid -->
+  <circle cx="400" cy="250" r="170" fill="#0284C7" stroke="#BAE6FD" stroke-width="6"/>
+  <ellipse cx="400" cy="250" rx="85" ry="170" fill="none" stroke="#BAE6FD" stroke-width="3" opacity="0.6"/>
+  <line x1="230" y1="250" x2="570" y2="250" stroke="#BAE6FD" stroke-width="3" opacity="0.6"/>
+  <line x1="255" y1="170" x2="545" y2="170" stroke="#BAE6FD" stroke-width="2.5" opacity="0.5"/>
+  <line x1="255" y1="330" x2="545" y2="330" stroke="#BAE6FD" stroke-width="2.5" opacity="0.5"/>
+  <!-- Stylized Continents -->
+  <path d="M300 170 Q340 145 370 185 Q350 240 315 265 Q285 220 300 170 Z" fill="#22C55E"/>
+  <path d="M430 155 Q495 160 515 215 Q485 265 445 255 Q420 210 430 155 Z" fill="#4ADE80"/>
+  <path d="M450 280 Q495 275 510 325 Q470 355 440 320 Z" fill="#22C55E"/>
+  <!-- Location Pins -->
+  <circle cx="330" cy="200" r="10" fill="#EF4444" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="475" cy="200" r="10" fill="#FACC15" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

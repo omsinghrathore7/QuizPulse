@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#46178F"/>
+  <polygon points="400,20 120,480 680,480" fill="#FFFFFF" opacity="0.09"/>
+  <!-- Trophy -->
+  <path d="M295 110 H505 V205 C505 275 458 320 400 320 C342 320 295 275 295 205 Z" fill="#FACC15" stroke="#FEF08A" stroke-width="6"/>
+  <path d="M295 140 H235 C235 205 265 230 295 230" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round"/>
+  <path d="M505 140 H565 C565 205 535 230 505 230" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round"/>
+  <rect x="380" y="320" width="40" height="62" fill="#EAB308"/>
+  <rect x="325" y="380" width="150" height="36" rx="10" fill="#CA8A04"/>
+  <circle cx="400" cy="200" r="34" fill="#FEF08A" opacity="0.5"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#3B0764"/>
+  <circle cx="400" cy="250" r="190" fill="#7E22CE" opacity="0.35"/>
+  <!-- Brain Stylized -->
+  <path d="M395 130 C320 115 245 160 245 235 C245 280 275 315 315 330 C325 360 365 375 395 365 Z" fill="#F472B6" stroke="#FCE7F3" stroke-width="6"/>
+  <path d="M405 130 C480 115 555 160 555 235 C555 280 525 315 485 330 C475 360 435 375 405 365 Z" fill="#EC4899" stroke="#FCE7F3" stroke-width="6"/>
+  <g stroke="#FCE7F3" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M295 210 Q335 190 360 220"/>
+    <path d="M290 265 Q335 280 370 255"/>
+    <path d="M505 210 Q465 190 440 220"/>
+    <path d="M510 265 Q465 280 430 255"/>
+  </g>
+  <!-- Spark Nodes -->
+  <circle cx="220" cy="150" r="12" fill="#38BDF8"/>
+  <circle cx="585" cy="145" r="12" fill="#FACC15"/>
+  <circle cx="590" cy="340" r="12" fill="#4ADE80"/>
+</svg>

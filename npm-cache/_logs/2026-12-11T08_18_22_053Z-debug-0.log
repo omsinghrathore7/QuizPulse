@@ -1,0 +1,1457 @@
+0 verbose cli C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\node.exe C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.9
+2 info using node@v22.24.0
+3 silly config load:file:C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\node_modules\npm\npmrc
+4 silly config load:file:D:\quizpulse\.npmrc
+5 silly config load:file:C:\Users\HP\.npmrc
+6 silly config load:file:C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\etc\npmrc
+7 verbose title npm install nodemailer disposable-email-domains pdf-parse jszip officeparser papaparse
+8 verbose argv "install" "nodemailer" "disposable-email-domains" "pdf-parse" "jszip" "officeparser" "papaparse"
+9 verbose logfile logs-max:10 dir:D:\npm-cache\_logs\2026-12-11T08_18_22_053Z-
+10 verbose logfile D:\npm-cache\_logs\2026-12-11T08_18_22_053Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest nodemailer@*
+15 silly packumentCache full:https://registry.npmjs.org/nodemailer cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/nodemailer 2040ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/nodemailer set size:undefined disposed:false
+18 silly fetch manifest disposable-email-domains@*
+19 silly packumentCache full:https://registry.npmjs.org/disposable-email-domains cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/disposable-email-domains 854ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/disposable-email-domains set size:undefined disposed:false
+22 silly fetch manifest pdf-parse@*
+23 silly packumentCache full:https://registry.npmjs.org/pdf-parse cache-miss
+24 http fetch GET 200 https://registry.npmjs.org/pdf-parse 1254ms (cache miss)
+25 silly packumentCache full:https://registry.npmjs.org/pdf-parse set size:undefined disposed:false
+26 silly fetch manifest jszip@*
+27 silly packumentCache full:https://registry.npmjs.org/jszip cache-miss
+28 http fetch GET 200 https://registry.npmjs.org/jszip 142ms (cache miss)
+29 silly packumentCache full:https://registry.npmjs.org/jszip set size:undefined disposed:false
+30 silly fetch manifest officeparser@*
+31 silly packumentCache full:https://registry.npmjs.org/officeparser cache-miss
+32 http fetch GET 200 https://registry.npmjs.org/officeparser 414ms (cache miss)
+33 silly packumentCache full:https://registry.npmjs.org/officeparser set size:undefined disposed:false
+34 silly fetch manifest @pdf-lib/fontkit@^1.1.1 || ^2.0.0
+35 silly packumentCache full:https://registry.npmjs.org/@pdf-lib%2ffontkit cache-miss
+36 http fetch GET 200 https://registry.npmjs.org/@pdf-lib%2ffontkit 255ms (cache miss)
+37 silly packumentCache full:https://registry.npmjs.org/@pdf-lib%2ffontkit set size:undefined disposed:false
+38 silly fetch manifest pdf-lib@^1.17.1 || ^2.0.0
+39 silly packumentCache full:https://registry.npmjs.org/pdf-lib cache-miss
+40 http fetch GET 200 https://registry.npmjs.org/pdf-lib 713ms (cache miss)
+41 silly packumentCache full:https://registry.npmjs.org/pdf-lib set size:undefined disposed:false
+42 silly fetch manifest puppeteer@>=22
+43 silly packumentCache full:https://registry.npmjs.org/puppeteer cache-miss
+44 http fetch GET 200 https://registry.npmjs.org/puppeteer 894ms (cache miss)
+45 silly packumentCache full:https://registry.npmjs.org/puppeteer set size:undefined disposed:false
+46 silly fetch manifest papaparse@*
+47 silly packumentCache full:https://registry.npmjs.org/papaparse cache-miss
+48 http fetch GET 200 https://registry.npmjs.org/papaparse 400ms (cache miss)
+49 silly packumentCache full:https://registry.npmjs.org/papaparse set size:undefined disposed:false
+50 silly placeDep ROOT disposable-email-domains@1.0.62 OK for: quizpulse@1.0.0 want: *
+51 silly placeDep ROOT jszip@3.10.2 OK for: quizpulse@1.0.0 want: *
+52 silly placeDep ROOT nodemailer@10.6.6 OK for: quizpulse@1.0.0 want: *
+53 silly placeDep ROOT officeparser@8.9.0 OK for: quizpulse@1.0.0 want: *
+54 silly placeDep ROOT papaparse@5.7.1 OK for: quizpulse@1.0.0 want: *
+55 silly placeDep ROOT pdf-parse@2.4.5 OK for: quizpulse@1.0.0 want: *
+56 silly fetch manifest lie@~3.3.0
+57 silly packumentCache full:https://registry.npmjs.org/lie cache-miss
+58 silly fetch manifest pako@~1.0.2
+59 silly packumentCache full:https://registry.npmjs.org/pako cache-miss
+60 silly fetch manifest setimmediate@^1.0.5
+61 silly packumentCache full:https://registry.npmjs.org/setimmediate cache-miss
+62 silly fetch manifest readable-stream@~2.3.6
+63 silly packumentCache full:https://registry.npmjs.org/readable-stream cache-miss
+64 silly fetch manifest fflate@^0.8.3
+65 silly packumentCache full:https://registry.npmjs.org/fflate cache-miss
+66 silly fetch manifest file-type@^22.3.0
+67 silly packumentCache full:https://registry.npmjs.org/file-type cache-miss
+68 silly fetch manifest pdfjs-dist@6.5.438
+69 silly packumentCache full:https://registry.npmjs.org/pdfjs-dist cache-miss
+70 silly fetch manifest tesseract.js@^7.0.0
+71 silly packumentCache full:https://registry.npmjs.org/tesseract.js cache-miss
+72 silly fetch manifest @xmldom/xmldom@^0.9.12
+73 silly packumentCache full:https://registry.npmjs.org/@xmldom%2fxmldom cache-miss
+74 silly fetch manifest pdfjs-dist@5.4.296
+75 silly packumentCache full:https://registry.npmjs.org/pdfjs-dist cache-miss
+76 silly fetch manifest @napi-rs/canvas@0.1.80
+77 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas cache-miss
+78 http fetch GET 200 https://registry.npmjs.org/lie 306ms (cache miss)
+79 silly packumentCache full:https://registry.npmjs.org/lie set size:undefined disposed:false
+80 http fetch GET 200 https://registry.npmjs.org/setimmediate 747ms (cache miss)
+81 silly packumentCache full:https://registry.npmjs.org/setimmediate set size:undefined disposed:false
+82 http fetch GET 200 https://registry.npmjs.org/pako 847ms (cache miss)
+83 silly packumentCache full:https://registry.npmjs.org/pako set size:undefined disposed:false
+84 http fetch GET 200 https://registry.npmjs.org/readable-stream 1018ms (cache miss)
+85 silly packumentCache full:https://registry.npmjs.org/readable-stream set size:undefined disposed:false
+86 http fetch GET 200 https://registry.npmjs.org/fflate 1022ms (cache miss)
+87 silly packumentCache full:https://registry.npmjs.org/fflate set size:undefined disposed:false
+88 http fetch GET 200 https://registry.npmjs.org/tesseract.js 1028ms (cache miss)
+89 silly packumentCache full:https://registry.npmjs.org/tesseract.js set size:undefined disposed:false
+90 http fetch GET 200 https://registry.npmjs.org/@xmldom%2fxmldom 1201ms (cache miss)
+91 silly packumentCache full:https://registry.npmjs.org/@xmldom%2fxmldom set size:undefined disposed:false
+92 http fetch GET 200 https://registry.npmjs.org/file-type 1476ms (cache miss)
+93 silly packumentCache full:https://registry.npmjs.org/file-type set size:undefined disposed:false
+94 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas 1481ms (cache miss)
+95 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas set size:undefined disposed:false
+96 http fetch GET 200 https://registry.npmjs.org/pdfjs-dist 2072ms (cache miss)
+97 silly packumentCache full:https://registry.npmjs.org/pdfjs-dist set size:undefined disposed:false
+98 http fetch GET 200 https://registry.npmjs.org/pdfjs-dist 2116ms (cache miss)
+99 silly packumentCache full:https://registry.npmjs.org/pdfjs-dist set size:undefined disposed:false
+100 silly placeDep ROOT lie@3.3.0 OK for: jszip@3.10.2 want: ~3.3.0
+101 silly placeDep ROOT pako@1.0.11 OK for: jszip@3.10.2 want: ~1.0.2
+102 silly placeDep ROOT readable-stream@2.3.8 OK for: jszip@3.10.2 want: ~2.3.6
+103 silly placeDep ROOT setimmediate@1.0.5 OK for: jszip@3.10.2 want: ^1.0.5
+104 silly fetch manifest immediate@~3.0.5
+105 silly packumentCache full:https://registry.npmjs.org/immediate cache-miss
+106 silly fetch manifest isarray@~1.0.0
+107 silly packumentCache full:https://registry.npmjs.org/isarray cache-miss
+108 silly fetch manifest safe-buffer@~5.1.1
+109 silly packumentCache full:https://registry.npmjs.org/safe-buffer cache-miss
+110 silly fetch manifest core-util-is@~1.0.0
+111 silly packumentCache full:https://registry.npmjs.org/core-util-is cache-miss
+112 silly fetch manifest string_decoder@~1.1.1
+113 silly packumentCache full:https://registry.npmjs.org/string_decoder cache-miss
+114 silly fetch manifest process-nextick-args@~2.0.0
+115 silly packumentCache full:https://registry.npmjs.org/process-nextick-args cache-miss
+116 http fetch GET 200 https://registry.npmjs.org/core-util-is 119ms (cache miss)
+117 silly packumentCache full:https://registry.npmjs.org/core-util-is set size:undefined disposed:false
+118 http fetch GET 200 https://registry.npmjs.org/safe-buffer 162ms (cache revalidated)
+119 silly packumentCache full:https://registry.npmjs.org/safe-buffer set size:41183 disposed:false
+120 http fetch GET 200 https://registry.npmjs.org/string_decoder 170ms (cache miss)
+121 silly packumentCache full:https://registry.npmjs.org/string_decoder set size:undefined disposed:false
+122 http fetch GET 200 https://registry.npmjs.org/immediate 173ms (cache miss)
+123 silly packumentCache full:https://registry.npmjs.org/immediate set size:undefined disposed:false
+124 http fetch GET 200 https://registry.npmjs.org/isarray 177ms (cache miss)
+125 silly packumentCache full:https://registry.npmjs.org/isarray set size:undefined disposed:false
+126 http fetch GET 200 https://registry.npmjs.org/process-nextick-args 177ms (cache miss)
+127 silly packumentCache full:https://registry.npmjs.org/process-nextick-args set size:undefined disposed:false
+128 silly placeDep ROOT immediate@3.0.6 OK for: lie@3.3.0 want: ~3.0.5
+129 silly placeDep ROOT @xmldom/xmldom@0.9.12 OK for: officeparser@8.9.0 want: ^0.9.12
+130 silly placeDep ROOT fflate@0.8.4 OK for: officeparser@8.9.0 want: ^0.8.3
+131 silly placeDep ROOT file-type@22.3.0 OK for: officeparser@8.9.0 want: ^22.3.0
+132 silly placeDep ROOT pdfjs-dist@6.5.438 OK for: officeparser@8.9.0 want: 6.5.438
+133 silly placeDep ROOT tesseract.js@7.0.0 OK for: officeparser@8.9.0 want: ^7.0.0
+134 silly fetch manifest strtok3@^10.6.3
+135 silly packumentCache full:https://registry.npmjs.org/strtok3 cache-miss
+136 silly fetch manifest token-types@^6.1.2
+137 silly packumentCache full:https://registry.npmjs.org/token-types cache-miss
+138 silly fetch manifest uint8array-extras@^1.6.0
+139 silly packumentCache full:https://registry.npmjs.org/uint8array-extras cache-miss
+140 silly fetch manifest @tokenizer/inflate@^0.6.0
+141 silly packumentCache full:https://registry.npmjs.org/@tokenizer%2finflate cache-miss
+142 silly fetch manifest @napi-rs/canvas@^1.0.13
+143 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas cache-miss
+144 silly fetch manifest bmp-js@^0.1.0
+145 silly packumentCache full:https://registry.npmjs.org/bmp-js cache-miss
+146 silly fetch manifest idb-keyval@^6.2.0
+147 silly packumentCache full:https://registry.npmjs.org/idb-keyval cache-miss
+148 silly fetch manifest is-url@^1.2.4
+149 silly packumentCache full:https://registry.npmjs.org/is-url cache-miss
+150 silly fetch manifest node-fetch@^2.6.9
+151 silly packumentCache full:https://registry.npmjs.org/node-fetch cache-miss
+152 silly fetch manifest opencollective-postinstall@^2.0.3
+153 silly packumentCache full:https://registry.npmjs.org/opencollective-postinstall cache-miss
+154 silly fetch manifest regenerator-runtime@^0.13.3
+155 silly packumentCache full:https://registry.npmjs.org/regenerator-runtime cache-miss
+156 silly fetch manifest tesseract.js-core@^7.0.0
+157 silly packumentCache full:https://registry.npmjs.org/tesseract.js-core cache-miss
+158 silly fetch manifest wasm-feature-detect@^1.8.0
+159 silly packumentCache full:https://registry.npmjs.org/wasm-feature-detect cache-miss
+160 silly fetch manifest zlibjs@^0.3.1
+161 silly packumentCache full:https://registry.npmjs.org/zlibjs cache-miss
+162 http cache https://registry.npmjs.org/@napi-rs%2fcanvas 97ms (cache hit)
+163 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas set size:663039 disposed:false
+164 http fetch GET 200 https://registry.npmjs.org/is-url 162ms (cache miss)
+165 silly packumentCache full:https://registry.npmjs.org/is-url set size:undefined disposed:false
+166 http fetch GET 200 https://registry.npmjs.org/uint8array-extras 167ms (cache miss)
+167 silly packumentCache full:https://registry.npmjs.org/uint8array-extras set size:undefined disposed:false
+168 http fetch GET 200 https://registry.npmjs.org/opencollective-postinstall 164ms (cache miss)
+169 silly packumentCache full:https://registry.npmjs.org/opencollective-postinstall set size:undefined disposed:false
+170 http fetch GET 200 https://registry.npmjs.org/idb-keyval 227ms (cache miss)
+171 silly packumentCache full:https://registry.npmjs.org/idb-keyval set size:undefined disposed:false
+172 http fetch GET 200 https://registry.npmjs.org/@tokenizer%2finflate 231ms (cache miss)
+173 silly packumentCache full:https://registry.npmjs.org/@tokenizer%2finflate set size:undefined disposed:false
+174 http fetch GET 200 https://registry.npmjs.org/token-types 288ms (cache miss)
+175 silly packumentCache full:https://registry.npmjs.org/token-types set size:undefined disposed:false
+176 http fetch GET 200 https://registry.npmjs.org/wasm-feature-detect 351ms (cache miss)
+177 silly packumentCache full:https://registry.npmjs.org/wasm-feature-detect set size:undefined disposed:false
+178 http fetch GET 200 https://registry.npmjs.org/regenerator-runtime 360ms (cache miss)
+179 silly packumentCache full:https://registry.npmjs.org/regenerator-runtime set size:undefined disposed:false
+180 http fetch GET 200 https://registry.npmjs.org/strtok3 423ms (cache miss)
+181 silly packumentCache full:https://registry.npmjs.org/strtok3 set size:undefined disposed:false
+182 http fetch GET 200 https://registry.npmjs.org/bmp-js 444ms (cache miss)
+183 silly packumentCache full:https://registry.npmjs.org/bmp-js set size:undefined disposed:false
+184 http fetch GET 200 https://registry.npmjs.org/node-fetch 589ms (cache revalidated)
+185 silly packumentCache full:https://registry.npmjs.org/node-fetch set size:896010 disposed:false
+186 http fetch GET 200 https://registry.npmjs.org/zlibjs 879ms (cache miss)
+187 silly packumentCache full:https://registry.npmjs.org/zlibjs set size:undefined disposed:false
+188 http fetch GET 200 https://registry.npmjs.org/tesseract.js-core 6082ms (cache miss)
+189 silly packumentCache full:https://registry.npmjs.org/tesseract.js-core set size:108751 disposed:false
+190 silly placeDep ROOT @tokenizer/inflate@0.6.1 OK for: file-type@22.3.0 want: ^0.6.0
+191 silly placeDep ROOT strtok3@10.8.0 OK for: file-type@22.3.0 want: ^10.6.3
+192 silly placeDep ROOT token-types@6.2.0 OK for: file-type@22.3.0 want: ^6.1.2
+193 silly placeDep ROOT uint8array-extras@1.6.0 OK for: file-type@22.3.0 want: ^1.6.0
+194 silly fetch manifest debug@^4.4.3
+195 silly packumentCache full:https://registry.npmjs.org/debug cache-miss
+196 silly fetch manifest strtok3@^10.8.0
+197 silly packumentCache full:https://registry.npmjs.org/strtok3 cache-miss
+198 silly fetch manifest token-types@^6.2.0
+199 silly packumentCache full:https://registry.npmjs.org/token-types cache-miss
+200 silly fetch manifest @tokenizer/token@^0.3.0
+201 silly packumentCache full:https://registry.npmjs.org/@tokenizer%2ftoken cache-miss
+202 silly fetch manifest ieee754@^1.2.1
+203 silly packumentCache full:https://registry.npmjs.org/ieee754 cache-miss
+204 silly fetch manifest @tokenizer/token@^0.3.0
+205 silly packumentCache full:https://registry.npmjs.org/@tokenizer%2ftoken cache-miss
+206 silly fetch manifest @borewit/text-codec@^0.2.3
+207 silly packumentCache full:https://registry.npmjs.org/@borewit%2ftext-codec cache-miss
+208 http cache https://registry.npmjs.org/strtok3 36ms (cache hit)
+209 silly packumentCache full:https://registry.npmjs.org/strtok3 set size:466003 disposed:false
+210 http cache https://registry.npmjs.org/token-types 44ms (cache hit)
+211 silly packumentCache full:https://registry.npmjs.org/token-types set size:158889 disposed:false
+212 http fetch GET 200 https://registry.npmjs.org/@tokenizer%2ftoken 103ms (cache miss)
+213 silly packumentCache full:https://registry.npmjs.org/@tokenizer%2ftoken set size:undefined disposed:false
+214 http fetch GET 200 https://registry.npmjs.org/@tokenizer%2ftoken 129ms (cache miss)
+215 silly packumentCache full:https://registry.npmjs.org/@tokenizer%2ftoken set size:undefined disposed:false
+216 http fetch GET 200 https://registry.npmjs.org/debug 132ms (cache revalidated)
+217 silly packumentCache full:https://registry.npmjs.org/debug set size:195840 disposed:false
+218 http fetch GET 200 https://registry.npmjs.org/@borewit%2ftext-codec 140ms (cache miss)
+219 silly packumentCache full:https://registry.npmjs.org/@borewit%2ftext-codec set size:undefined disposed:false
+220 http fetch GET 200 https://registry.npmjs.org/ieee754 143ms (cache miss)
+221 silly packumentCache full:https://registry.npmjs.org/ieee754 set size:undefined disposed:false
+222 silly placeDep node_modules/@tokenizer/inflate debug@4.4.3 OK for: @tokenizer/inflate@0.6.1 want: ^4.4.3
+223 silly fetch manifest ms@^2.1.3
+224 silly packumentCache full:https://registry.npmjs.org/ms cache-miss
+225 http fetch GET 200 https://registry.npmjs.org/ms 118ms (cache revalidated)
+226 silly packumentCache full:https://registry.npmjs.org/ms set size:92208 disposed:false
+227 silly placeDep ROOT @napi-rs/canvas@0.1.80 OK for: pdf-parse@2.4.5 want: 0.1.80
+228 silly placeDep node_modules/pdf-parse pdfjs-dist@5.4.296 OK for: pdf-parse@2.4.5 want: 5.4.296
+229 silly fetch manifest @napi-rs/canvas-darwin-x64@0.1.80
+230 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-x64 cache-miss
+231 silly fetch manifest @napi-rs/canvas-darwin-arm64@0.1.80
+232 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-arm64 cache-miss
+233 silly fetch manifest @napi-rs/canvas-android-arm64@0.1.80
+234 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-android-arm64 cache-miss
+235 silly fetch manifest @napi-rs/canvas-linux-x64-gnu@0.1.80
+236 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-gnu cache-miss
+237 silly fetch manifest @napi-rs/canvas-linux-x64-musl@0.1.80
+238 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-musl cache-miss
+239 silly fetch manifest @napi-rs/canvas-win32-x64-msvc@0.1.80
+240 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-win32-x64-msvc cache-miss
+241 silly fetch manifest @napi-rs/canvas-linux-arm64-gnu@0.1.80
+242 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-gnu cache-miss
+243 silly fetch manifest @napi-rs/canvas-linux-arm64-musl@0.1.80
+244 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-musl cache-miss
+245 silly fetch manifest @napi-rs/canvas-linux-riscv64-gnu@0.1.80
+246 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-riscv64-gnu cache-miss
+247 silly fetch manifest @napi-rs/canvas-linux-arm-gnueabihf@0.1.80
+248 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm-gnueabihf cache-miss
+249 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-musl 253ms (cache miss)
+250 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-musl set size:undefined disposed:false
+251 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-musl 337ms (cache miss)
+252 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-musl set size:undefined disposed:false
+253 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-gnu 418ms (cache miss)
+254 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-gnu set size:undefined disposed:false
+255 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-x64 501ms (cache miss)
+256 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-x64 set size:undefined disposed:false
+257 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-gnu 526ms (cache miss)
+258 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-gnu set size:undefined disposed:false
+259 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-arm64 606ms (cache miss)
+260 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-arm64 set size:undefined disposed:false
+261 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-android-arm64 628ms (cache miss)
+262 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-android-arm64 set size:undefined disposed:false
+263 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm-gnueabihf 627ms (cache miss)
+264 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm-gnueabihf set size:undefined disposed:false
+265 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-win32-x64-msvc 726ms (cache miss)
+266 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-win32-x64-msvc set size:undefined disposed:false
+267 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-linux-riscv64-gnu 727ms (cache miss)
+268 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-riscv64-gnu set size:undefined disposed:false
+269 silly placeDep ROOT @napi-rs/canvas-android-arm64@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+270 silly placeDep ROOT @napi-rs/canvas-darwin-arm64@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+271 silly placeDep ROOT @napi-rs/canvas-darwin-x64@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+272 silly placeDep ROOT @napi-rs/canvas-linux-arm-gnueabihf@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+273 silly placeDep ROOT @napi-rs/canvas-linux-arm64-gnu@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+274 silly placeDep ROOT @napi-rs/canvas-linux-arm64-musl@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+275 silly placeDep ROOT @napi-rs/canvas-linux-riscv64-gnu@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+276 silly placeDep ROOT @napi-rs/canvas-linux-x64-gnu@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+277 silly placeDep ROOT @napi-rs/canvas-linux-x64-musl@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+278 silly placeDep ROOT @napi-rs/canvas-win32-x64-msvc@0.1.80 OK for: @napi-rs/canvas@0.1.80 want: 0.1.80
+279 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas@1.2.1 OK for: pdfjs-dist@6.5.438 want: ^1.0.13
+280 silly fetch manifest @napi-rs/canvas-darwin-x64@1.2.1
+281 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-x64 cache-miss
+282 silly fetch manifest @napi-rs/canvas-darwin-arm64@1.2.1
+283 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-arm64 cache-miss
+284 silly fetch manifest @napi-rs/canvas-android-arm64@1.2.1
+285 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-android-arm64 cache-miss
+286 silly fetch manifest @napi-rs/canvas-linux-x64-gnu@1.2.1
+287 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-gnu cache-miss
+288 silly fetch manifest @napi-rs/canvas-linux-x64-musl@1.2.1
+289 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-musl cache-miss
+290 silly fetch manifest @napi-rs/canvas-win32-x64-msvc@1.2.1
+291 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-win32-x64-msvc cache-miss
+292 silly fetch manifest @napi-rs/canvas-linux-arm64-gnu@1.2.1
+293 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-gnu cache-miss
+294 silly fetch manifest @napi-rs/canvas-linux-arm64-musl@1.2.1
+295 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-musl cache-miss
+296 silly fetch manifest @napi-rs/canvas-win32-arm64-msvc@1.2.1
+297 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-win32-arm64-msvc cache-miss
+298 silly fetch manifest @napi-rs/canvas-linux-riscv64-gnu@1.2.1
+299 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-riscv64-gnu cache-miss
+300 silly fetch manifest @napi-rs/canvas-linux-arm-gnueabihf@1.2.1
+301 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm-gnueabihf cache-miss
+302 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-arm64 26ms (cache hit)
+303 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-arm64 set size:272177 disposed:false
+304 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-android-arm64 29ms (cache hit)
+305 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-android-arm64 set size:273171 disposed:false
+306 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-musl 31ms (cache hit)
+307 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-musl set size:276379 disposed:false
+308 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-x64 36ms (cache hit)
+309 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-darwin-x64 set size:270249 disposed:false
+310 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-gnu 38ms (cache hit)
+311 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-x64-gnu set size:275633 disposed:false
+312 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-linux-riscv64-gnu 39ms (cache hit)
+313 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-riscv64-gnu set size:113653 disposed:false
+314 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-gnu 40ms (cache hit)
+315 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-gnu set size:277584 disposed:false
+316 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-win32-x64-msvc 42ms (cache hit)
+317 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-win32-x64-msvc set size:273506 disposed:false
+318 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm-gnueabihf 44ms (cache hit)
+319 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm-gnueabihf set size:277740 disposed:false
+320 http cache https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-musl 48ms (cache hit)
+321 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-linux-arm64-musl set size:260964 disposed:false
+322 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas-win32-arm64-msvc 623ms (cache miss)
+323 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2fcanvas-win32-arm64-msvc set size:undefined disposed:false
+324 silly placeDep ROOT core-util-is@1.0.3 OK for: readable-stream@2.3.8 want: ~1.0.0
+325 silly placeDep ROOT isarray@1.0.0 OK for: readable-stream@2.3.8 want: ~1.0.0
+326 silly placeDep ROOT process-nextick-args@2.0.1 OK for: readable-stream@2.3.8 want: ~2.0.0
+327 silly placeDep node_modules/readable-stream safe-buffer@5.1.2 OK for: readable-stream@2.3.8 want: ~5.1.1
+328 silly placeDep ROOT string_decoder@1.1.1 OK for: readable-stream@2.3.8 want: ~1.1.1
+329 silly fetch manifest safe-buffer@~5.1.0
+330 silly packumentCache full:https://registry.npmjs.org/safe-buffer cache-hit
+331 silly placeDep node_modules/string_decoder safe-buffer@5.1.2 OK for: string_decoder@1.1.1 want: ~5.1.0
+332 silly placeDep ROOT @tokenizer/token@0.3.0 OK for: strtok3@10.8.0 want: ^0.3.0
+333 silly fetch manifest encoding@^0.1.0
+334 silly packumentCache full:https://registry.npmjs.org/encoding cache-miss
+335 http fetch GET 200 https://registry.npmjs.org/encoding 515ms (cache revalidated)
+336 silly packumentCache full:https://registry.npmjs.org/encoding set size:20138 disposed:false
+337 silly placeDep ROOT bmp-js@0.1.0 OK for: tesseract.js@7.0.0 want: ^0.1.0
+338 silly placeDep ROOT idb-keyval@6.3.0 OK for: tesseract.js@7.0.0 want: ^6.2.0
+339 silly placeDep ROOT is-url@1.2.4 OK for: tesseract.js@7.0.0 want: ^1.2.4
+340 silly placeDep node_modules/tesseract.js node-fetch@2.7.0 OK for: tesseract.js@7.0.0 want: ^2.6.9
+341 silly placeDep ROOT opencollective-postinstall@2.0.3 OK for: tesseract.js@7.0.0 want: ^2.0.3
+342 silly placeDep ROOT regenerator-runtime@0.13.11 OK for: tesseract.js@7.0.0 want: ^0.13.3
+343 silly placeDep ROOT tesseract.js-core@7.0.0 OK for: tesseract.js@7.0.0 want: ^7.0.0
+344 silly placeDep ROOT wasm-feature-detect@1.10.1 OK for: tesseract.js@7.0.0 want: ^1.8.0
+345 silly placeDep ROOT zlibjs@0.3.1 OK for: tesseract.js@7.0.0 want: ^0.3.1
+346 silly fetch manifest whatwg-url@^5.0.0
+347 silly packumentCache full:https://registry.npmjs.org/whatwg-url cache-miss
+348 http fetch GET 200 https://registry.npmjs.org/whatwg-url 286ms (cache revalidated)
+349 silly packumentCache full:https://registry.npmjs.org/whatwg-url set size:191907 disposed:false
+350 silly placeDep ROOT @borewit/text-codec@0.2.3 OK for: token-types@6.2.0 want: ^0.2.3
+351 silly placeDep ROOT ieee754@1.2.1 OK for: token-types@6.2.0 want: ^1.2.1
+352 silly placeDep node_modules/@tokenizer/inflate ms@2.1.3 OK for: debug@4.4.3 want: ^2.1.3
+353 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-android-arm64@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+354 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-darwin-arm64@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+355 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-darwin-x64@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+356 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-linux-arm-gnueabihf@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+357 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-linux-arm64-gnu@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+358 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-linux-arm64-musl@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+359 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-linux-riscv64-gnu@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+360 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-linux-x64-gnu@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+361 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-linux-x64-musl@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+362 silly placeDep ROOT @napi-rs/canvas-win32-arm64-msvc@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+363 silly placeDep node_modules/pdfjs-dist @napi-rs/canvas-win32-x64-msvc@1.2.1 OK for: @napi-rs/canvas@1.2.1 want: 1.2.1
+364 silly placeDep node_modules/tesseract.js whatwg-url@5.0.0 OK for: node-fetch@2.7.0 want: ^5.0.0
+365 silly fetch manifest tr46@~0.0.3
+366 silly packumentCache full:https://registry.npmjs.org/tr46 cache-miss
+367 silly fetch manifest webidl-conversions@^3.0.0
+368 silly packumentCache full:https://registry.npmjs.org/webidl-conversions cache-miss
+369 http fetch GET 200 https://registry.npmjs.org/tr46 137ms (cache revalidated)
+370 silly packumentCache full:https://registry.npmjs.org/tr46 set size:49976 disposed:false
+371 http fetch GET 200 https://registry.npmjs.org/webidl-conversions 140ms (cache revalidated)
+372 silly packumentCache full:https://registry.npmjs.org/webidl-conversions set size:46073 disposed:false
+373 silly placeDep node_modules/tesseract.js tr46@0.0.3 OK for: whatwg-url@5.0.0 want: ~0.0.3
+374 silly placeDep node_modules/tesseract.js webidl-conversions@3.0.1 OK for: whatwg-url@5.0.0 want: ^3.0.0
+375 silly reify moves {}
+376 silly audit bulk request {
+376 silly audit   '@alloc/quick-lru': [ '5.3.0' ],
+376 silly audit   '@esbuild/aix-ppc64': [ '0.28.2' ],
+376 silly audit   '@esbuild/android-arm': [ '0.28.2' ],
+376 silly audit   '@esbuild/android-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/android-x64': [ '0.28.2' ],
+376 silly audit   '@esbuild/darwin-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/darwin-x64': [ '0.28.2' ],
+376 silly audit   '@esbuild/freebsd-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/freebsd-x64': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-arm': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-ia32': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-loong64': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-mips64el': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-ppc64': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-riscv64': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-s390x': [ '0.28.2' ],
+376 silly audit   '@esbuild/linux-x64': [ '0.28.2' ],
+376 silly audit   '@esbuild/netbsd-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/netbsd-x64': [ '0.28.2' ],
+376 silly audit   '@esbuild/openbsd-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/openbsd-x64': [ '0.28.2' ],
+376 silly audit   '@esbuild/openharmony-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/sunos-x64': [ '0.28.2' ],
+376 silly audit   '@esbuild/win32-arm64': [ '0.28.2' ],
+376 silly audit   '@esbuild/win32-ia32': [ '0.28.2' ],
+376 silly audit   '@esbuild/win32-x64': [ '0.28.2' ],
+376 silly audit   '@google/genai': [ '1.52.0' ],
+376 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+376 silly audit   '@jridgewell/resolve-uri': [ '3.1.3' ],
+376 silly audit   '@jridgewell/sourcemap-codec': [ '1.6.0' ],
+376 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+376 silly audit   '@mongodb-js/saslprep': [ '1.6.5' ],
+376 silly audit   '@next/env': [ '14.2.35' ],
+376 silly audit   '@next/swc-darwin-arm64': [ '14.2.33' ],
+376 silly audit   '@next/swc-darwin-x64': [ '14.2.33' ],
+376 silly audit   '@next/swc-linux-arm64-gnu': [ '14.2.33' ],
+376 silly audit   '@next/swc-linux-arm64-musl': [ '14.2.33' ],
+376 silly audit   '@next/swc-linux-x64-gnu': [ '14.2.33' ],
+376 silly audit   '@next/swc-linux-x64-musl': [ '14.2.33' ],
+376 silly audit   '@next/swc-win32-arm64-msvc': [ '14.2.33' ],
+376 silly audit   '@next/swc-win32-ia32-msvc': [ '14.2.33' ],
+376 silly audit   '@next/swc-win32-x64-msvc': [ '14.2.33' ],
+376 silly audit   '@nodelib/fs.scandir': [ '2.1.5' ],
+376 silly audit   '@nodelib/fs.stat': [ '2.0.5' ],
+376 silly audit   '@nodelib/fs.walk': [ '1.2.8' ],
+376 silly audit   '@protobufjs/aspromise': [ '1.1.2' ],
+376 silly audit   '@protobufjs/base64': [ '1.1.2' ],
+376 silly audit   '@protobufjs/codegen': [ '2.0.5' ],
+376 silly audit   '@protobufjs/eventemitter': [ '1.1.1' ],
+376 silly audit   '@protobufjs/fetch': [ '1.1.1' ],
+376 silly audit   '@protobufjs/float': [ '1.0.2' ],
+376 silly audit   '@protobufjs/path': [ '1.1.2' ],
+376 silly audit   '@protobufjs/pool': [ '1.1.0' ],
+376 silly audit   '@protobufjs/utf8': [ '1.1.2' ],
+376 silly audit   '@socket.io/component-emitter': [ '3.1.2' ],
+376 silly audit   '@swc/counter': [ '0.1.3' ],
+376 silly audit   '@swc/helpers': [ '0.5.5' ],
+376 silly audit   '@types/bcryptjs': [ '2.4.6' ],
+376 silly audit   '@types/body-parser': [ '2.2.0' ],
+376 silly audit   '@types/canvas-confetti': [ '1.9.0' ],
+376 silly audit   '@types/connect': [ '3.4.38' ],
+376 silly audit   '@types/cors': [ '2.8.19' ],
+376 silly audit   '@types/express': [ '5.0.6' ],
+376 silly audit   '@types/express-serve-static-core': [ '5.1.3' ],
+376 silly audit   '@types/http-errors': [ '2.0.5' ],
+376 silly audit   '@types/node': [ '22.20.7', '18.19.130' ],
+376 silly audit   '@types/node-fetch': [ '2.6.13' ],
+376 silly audit   '@types/prop-types': [ '15.7.15' ],
+376 silly audit   '@types/qs': [ '6.15.1' ],
+376 silly audit   '@types/range-parser': [ '1.2.7' ],
+376 silly audit   '@types/react': [ '18.3.32' ],
+376 silly audit   '@types/react-dom': [ '18.3.7' ],
+376 silly audit   '@types/retry': [ '0.12.0' ],
+376 silly audit   '@types/send': [ '1.2.1' ],
+376 silly audit   '@types/serve-static': [ '2.2.0' ],
+376 silly audit   '@types/uuid': [ '10.0.0' ],
+376 silly audit   '@types/webidl-conversions': [ '7.0.3' ],
+376 silly audit   '@types/whatwg-url': [ '11.0.5' ],
+376 silly audit   '@types/ws': [ '8.18.2' ],
+376 silly audit   'abort-controller': [ '3.0.0' ],
+376 silly audit   accepts: [ '1.3.9' ],
+376 silly audit   'agent-base': [ '7.1.4', '6.0.2' ],
+376 silly audit   agentkeepalive: [ '4.6.0' ],
+376 silly audit   'any-promise': [ '1.3.0' ],
+376 silly audit   anymatch: [ '3.1.3' ],
+376 silly audit   arg: [ '5.0.2' ],
+376 silly audit   'array-flatten': [ '1.1.1' ],
+376 silly audit   asynckit: [ '0.4.0' ],
+376 silly audit   autoprefixer: [ '10.7.1' ],
+376 silly audit   'base64-js': [ '1.5.1' ],
+376 silly audit   'baseline-browser-mapping': [ '2.11.43' ],
+376 silly audit   bcryptjs: [ '2.4.3' ],
+376 silly audit   'bignumber.js': [ '9.3.1' ],
+376 silly audit   'binary-extensions': [ '2.3.0' ],
+376 silly audit   'body-parser': [ '1.20.9' ],
+376 silly audit   braces: [ '3.0.3' ],
+376 silly audit   browserslist: [ '4.29.6' ],
+376 silly audit   bson: [ '6.10.4' ],
+376 silly audit   'buffer-equal-constant-time': [ '1.0.1' ],
+376 silly audit   busboy: [ '1.6.0' ],
+376 silly audit   bytes: [ '3.1.2' ],
+376 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+376 silly audit   'call-bound': [ '1.0.4' ],
+376 silly audit   'camelcase-css': [ '2.0.1' ],
+376 silly audit   'caniuse-lite': [ '1.0.30001832' ],
+376 silly audit   'canvas-confetti': [ '1.9.4' ],
+376 silly audit   chokidar: [ '3.6.0' ],
+376 silly audit   'glob-parent': [ '5.1.2', '6.0.2' ],
+376 silly audit   'client-only': [ '0.0.1' ],
+376 silly audit   clsx: [ '2.1.1' ],
+376 silly audit   'combined-stream': [ '1.0.8' ],
+376 silly audit   commander: [ '4.1.1' ],
+376 silly audit   'content-disposition': [ '0.5.4' ],
+376 silly audit   'content-type': [ '1.0.5' ],
+376 silly audit   cookie: [ '0.7.2' ],
+376 silly audit   'cookie-signature': [ '1.0.7' ],
+376 silly audit   cors: [ '2.8.6' ],
+376 silly audit   'cross-env': [ '7.0.3' ],
+376 silly audit   'cross-spawn': [ '7.1.2' ],
+376 silly audit   csstype: [ '3.2.4' ],
+376 silly audit   'data-uri-to-buffer': [ '4.0.1' ],
+376 silly audit   debug: [ '2.6.9', '4.4.3' ],
+376 silly audit   'delayed-stream': [ '1.0.0' ],
+376 silly audit   depd: [ '2.0.0' ],
+376 silly audit   destroy: [ '1.2.0' ],
+376 silly audit   didyoumean: [ '1.2.2' ],
+376 silly audit   dlv: [ '1.1.3' ],
+376 silly audit   'dunder-proto': [ '1.0.1' ],
+376 silly audit   'ecdsa-sig-formatter': [ '1.0.11' ],
+376 silly audit   'ee-first': [ '1.1.1' ],
+376 silly audit   'electron-to-chromium': [ '1.5.505' ],
+376 silly audit   encodeurl: [ '2.0.3' ],
+376 silly audit   'engine.io': [ '6.6.13' ],
+376 silly audit   'engine.io-client': [ '6.6.8' ],
+376 silly audit   ms: [ '2.1.3', '2.0.0' ],
+376 silly audit   ws: [ '8.21.3', '8.23.2' ],
+376 silly audit   'engine.io-parser': [ '5.2.3' ],
+376 silly audit   'es-define-property': [ '1.0.1' ],
+376 silly audit   'es-errors': [ '1.3.0' ],
+376 silly audit   'es-object-atoms': [ '1.1.2' ],
+376 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+376 silly audit   esbuild: [ '0.28.2' ],
+376 silly audit   escalade: [ '3.2.0' ],
+376 silly audit   'escape-html': [ '1.0.3' ],
+376 silly audit   etag: [ '1.8.1' ],
+376 silly audit   'event-target-shim': [ '5.0.1' ],
+376 silly audit   express: [ '4.22.3' ],
+376 silly audit   extend: [ '3.0.2' ],
+376 silly audit   'fast-glob': [ '3.3.3' ],
+376 silly audit   fastq: [ '1.20.3' ],
+376 silly audit   'fetch-blob': [ '3.2.0' ],
+376 silly audit   'fill-range': [ '7.1.1' ],
+376 silly audit   finalhandler: [ '1.3.2' ],
+376 silly audit   'form-data': [ '4.0.7' ],
+376 silly audit   'form-data-encoder': [ '1.7.2' ],
+376 silly audit   'formdata-node': [ '4.4.1' ],
+376 silly audit   'web-streams-polyfill': [ '4.0.0-beta.3', '3.3.3' ],
+376 silly audit   'formdata-polyfill': [ '4.0.10' ],
+376 silly audit   forwarded: [ '0.2.0' ],
+376 silly audit   'fraction.js': [ '5.3.4' ],
+376 silly audit   'framer-motion': [ '11.18.2' ],
+376 silly audit   fresh: [ '0.5.2' ],
+376 silly audit   fsevents: [ '2.3.3' ],
+376 silly audit   'function-bind': [ '1.1.2' ],
+376 silly audit   gaxios: [ '7.3.1', '5.1.3' ],
+376 silly audit   'gcp-metadata': [ '8.1.2', '5.3.0' ],
+376 silly audit   'get-intrinsic': [ '1.3.0' ],
+376 silly audit   'get-proto': [ '1.0.1' ],
+376 silly audit   'google-auth-library': [ '10.9.1' ],
+376 silly audit   'google-logging-utils': [ '1.1.3' ],
+376 silly audit   gopd: [ '1.2.0' ],
+376 silly audit   'graceful-fs': [ '4.2.12' ],
+376 silly audit   'has-symbols': [ '1.1.0' ],
+376 silly audit   'has-tostringtag': [ '1.0.2' ],
+376 silly audit   hasown: [ '2.0.4' ],
+376 silly audit   'http-errors': [ '2.0.1' ],
+376 silly audit   'https-proxy-agent': [ '7.0.6', '5.0.1' ],
+376 silly audit   'humanize-ms': [ '1.2.1' ],
+376 silly audit   'iconv-lite': [ '0.4.24' ],
+376 silly audit   inherits: [ '2.0.4' ],
+376 silly audit   'ipaddr.js': [ '1.9.1' ],
+376 silly audit   'is-binary-path': [ '2.1.0' ],
+376 silly audit   'is-core-module': [ '2.18.0' ],
+376 silly audit   'is-extglob': [ '2.1.1' ],
+376 silly audit   'is-glob': [ '4.0.3' ],
+376 silly audit   'is-number': [ '7.0.0' ],
+376 silly audit   'is-stream': [ '2.0.1' ],
+376 silly audit   isexe: [ '2.0.0' ],
+376 silly audit   jiti: [ '1.21.7' ],
+376 silly audit   jose: [ '5.10.0' ],
+376 silly audit   'js-tokens': [ '4.0.0' ],
+376 silly audit   'json-bigint': [ '1.0.0' ],
+376 silly audit   jwa: [ '2.0.1' ],
+376 silly audit   jws: [ '4.0.1' ],
+376 silly audit   kareem: [ '2.6.3' ],
+376 silly audit   lilconfig: [ '3.1.5' ],
+376 silly audit   'lines-and-columns': [ '1.2.4' ],
+376 silly audit   long: [ '5.3.2' ],
+376 silly audit   'loose-envify': [ '1.4.0' ],
+376 silly audit   'lucide-react': [ '0.460.0' ],
+376 silly audit   'math-intrinsics': [ '1.1.0' ],
+376 silly audit   'media-typer': [ '0.3.0' ],
+376 silly audit   'memory-pager': [ '1.5.0' ],
+376 silly audit   'merge-descriptors': [ '1.0.3' ],
+376 silly audit   merge2: [ '1.4.1' ],
+376 silly audit   methods: [ '1.1.2' ],
+376 silly audit   micromatch: [ '4.0.8' ],
+376 silly audit   mime: [ '1.6.0' ],
+376 silly audit   'mime-db': [ '1.52.0' ],
+376 silly audit   'mime-types': [ '2.1.35' ],
+376 silly audit   'mongodb-connection-string-url': [ '3.0.2' ],
+376 silly audit   mongoose: [ '8.24.13' ],
+376 silly audit   mongodb: [ '6.20.0' ],
+376 silly audit   'node-fetch': [ '2.7.0', '3.3.2' ],
+376 silly audit   tr46: [ '0.0.3', '5.1.1' ],
+376 silly audit   'webidl-conversions': [ '3.0.1', '7.0.0' ],
+376 silly audit   'whatwg-url': [ '5.0.0', '14.2.0' ],
+376 silly audit   'motion-dom': [ '11.18.1' ],
+376 silly audit   'motion-utils': [ '11.18.1' ],
+376 silly audit   mpath: [ '0.9.0' ],
+376 silly audit   mquery: [ '5.0.1' ],
+376 silly audit   mz: [ '2.7.0' ],
+376 silly audit   nanoid: [ '3.3.20' ],
+376 silly audit   negotiator: [ '0.6.5' ],
+376 silly audit   next: [ '14.2.35' ],
+376 silly audit   postcss: [ '8.4.31', '8.5.34' ],
+376 silly audit   'node-domexception': [ '1.0.0' ],
+376 silly audit   'node-releases': [ '2.0.68' ],
+376 silly audit   'normalize-path': [ '3.0.0' ],
+376 silly audit   'object-assign': [ '4.1.1' ],
+376 silly audit   'object-hash': [ '3.0.0' ],
+376 silly audit   'object-inspect': [ '1.14.0' ],
+376 silly audit   'on-finished': [ '2.4.2' ],
+376 silly audit   openai: [ '4.104.0' ],
+376 silly audit   'undici-types': [ '5.26.5', '6.21.0' ],
+376 silly audit   'p-retry': [ '4.6.2' ],
+376 silly audit   parseurl: [ '1.3.3' ],
+376 silly audit   'path-key': [ '3.1.1' ],
+376 silly audit   'path-parse': [ '1.0.7' ],
+376 silly audit   'path-to-regexp': [ '0.1.13' ],
+376 silly audit   picocolors: [ '1.1.1' ],
+376 silly audit   picomatch: [ '2.3.2', '4.0.7' ],
+376 silly audit   pirates: [ '4.0.7' ],
+376 silly audit   'postcss-import': [ '15.1.0' ],
+376 silly audit   'postcss-js': [ '4.1.0' ],
+376 silly audit   'postcss-load-config': [ '6.0.1' ],
+376 silly audit   'postcss-nested': [ '6.2.0' ],
+376 silly audit   'postcss-selector-parser': [ '6.1.6' ],
+376 silly audit   'postcss-value-parser': [ '4.2.0' ],
+376 silly audit   protobufjs: [ '7.6.6' ],
+376 silly audit   'proxy-addr': [ '2.0.8' ],
+376 silly audit   punycode: [ '2.3.1' ],
+376 silly audit   'qrcode.react': [ '4.2.0' ],
+376 silly audit   qs: [ '6.16.3' ],
+376 silly audit   'queue-microtask': [ '1.2.3' ],
+376 silly audit   'range-parser': [ '1.2.1' ],
+376 silly audit   'raw-body': [ '2.5.3' ],
+376 silly audit   react: [ '18.3.1' ],
+376 silly audit   'react-dom': [ '18.3.1' ],
+376 silly audit   'read-cache': [ '1.0.2' ],
+376 silly audit   readdirp: [ '3.6.0' ],
+376 silly audit   resolve: [ '1.22.14' ],
+376 silly audit   retry: [ '0.13.1' ],
+376 silly audit   reusify: [ '1.1.0' ],
+376 silly audit   'run-parallel': [ '1.2.0' ],
+376 silly audit   'safe-buffer': [ '5.2.1', '5.1.2' ],
+376 silly audit   'safer-buffer': [ '2.1.2' ],
+376 silly audit   scheduler: [ '0.23.2' ],
+376 silly audit   send: [ '0.19.2' ],
+376 silly audit   'serve-static': [ '1.16.3' ],
+376 silly audit   setprototypeof: [ '1.2.0' ],
+376 silly audit   'shebang-command': [ '2.0.0' ],
+376 silly audit   'shebang-regex': [ '3.0.0' ],
+376 silly audit   'side-channel': [ '1.1.1' ],
+376 silly audit   'side-channel-list': [ '1.0.1' ],
+376 silly audit   'side-channel-map': [ '1.0.1' ],
+376 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+376 silly audit   sift: [ '17.1.3' ],
+376 silly audit   'socket.io': [ '4.8.4' ],
+376 silly audit   'socket.io-adapter': [ '2.5.9' ],
+376 silly audit   'socket.io-client': [ '4.8.4' ],
+376 silly audit   'socket.io-parser': [ '4.2.7' ],
+376 silly audit   'source-map-js': [ '1.3.0' ],
+376 silly audit   'sparse-bitfield': [ '3.0.3' ],
+376 silly audit   statuses: [ '2.0.2' ],
+376 silly audit   streamsearch: [ '1.1.0' ],
+376 silly audit   'styled-jsx': [ '5.1.1' ],
+376 silly audit   sucrase: [ '3.35.1' ],
+376 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+376 silly audit   'tailwind-merge': [ '2.6.2' ],
+376 silly audit   tailwindcss: [ '3.4.19' ],
+376 silly audit   thenify: [ '3.3.1' ],
+376 silly audit   'thenify-all': [ '1.6.0' ],
+376 silly audit   tinyglobby: [ '0.2.17' ],
+376 silly audit   fdir: [ '6.5.0' ],
+376 silly audit   'to-regex-range': [ '5.0.1' ],
+376 silly audit   toidentifier: [ '1.0.1' ],
+376 silly audit   'ts-interface-checker': [ '0.1.13' ],
+376 silly audit   tslib: [ '2.9.1' ],
+376 silly audit   tsx: [ '4.23.15' ],
+376 silly audit   'type-is': [ '1.6.18' ],
+376 silly audit   typescript: [ '5.9.3' ],
+376 silly audit   unpipe: [ '1.0.0' ],
+376 silly audit   'update-browserslist-db': [ '1.4.0' ],
+376 silly audit   'util-deprecate': [ '1.0.2' ],
+376 silly audit   'utils-merge': [ '1.0.1' ],
+376 silly audit   uuid: [ '11.1.1' ],
+376 silly audit   vary: [ '1.1.2' ],
+376 silly audit   which: [ '2.0.2' ],
+376 silly audit   'xmlhttprequest-ssl': [ '2.1.2' ],
+376 silly audit   zod: [ '3.25.76' ],
+376 silly audit   'disposable-email-domains': [ '1.0.62' ],
+376 silly audit   jszip: [ '3.10.2' ],
+376 silly audit   nodemailer: [ '10.6.6' ],
+376 silly audit   officeparser: [ '8.9.0' ],
+376 silly audit   papaparse: [ '5.7.1' ],
+376 silly audit   'pdf-parse': [ '2.4.5' ],
+376 silly audit   lie: [ '3.3.0' ],
+376 silly audit   pako: [ '1.0.11' ],
+376 silly audit   'readable-stream': [ '2.3.8' ],
+376 silly audit   setimmediate: [ '1.0.5' ],
+376 silly audit   immediate: [ '3.0.6' ],
+376 silly audit   '@xmldom/xmldom': [ '0.9.12' ],
+376 silly audit   fflate: [ '0.8.4' ],
+376 silly audit   'file-type': [ '22.3.0' ],
+376 silly audit   'pdfjs-dist': [ '6.5.438', '5.4.296' ],
+376 silly audit   'tesseract.js': [ '7.0.0' ],
+376 silly audit   '@tokenizer/inflate': [ '0.6.1' ],
+376 silly audit   strtok3: [ '10.8.0' ],
+376 silly audit   'token-types': [ '6.2.0' ],
+376 silly audit   'uint8array-extras': [ '1.6.0' ],
+376 silly audit   '@napi-rs/canvas': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-android-arm64': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-darwin-arm64': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-darwin-x64': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-linux-arm-gnueabihf': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-linux-arm64-gnu': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-linux-arm64-musl': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-linux-riscv64-gnu': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-linux-x64-gnu': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-linux-x64-musl': [ '0.1.80', '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-win32-x64-msvc': [ '0.1.80', '1.2.1' ],
+376 silly audit   'core-util-is': [ '1.0.3' ],
+376 silly audit   isarray: [ '1.0.0' ],
+376 silly audit   'process-nextick-args': [ '2.0.1' ],
+376 silly audit   string_decoder: [ '1.1.1' ],
+376 silly audit   '@tokenizer/token': [ '0.3.0' ],
+376 silly audit   'bmp-js': [ '0.1.0' ],
+376 silly audit   'idb-keyval': [ '6.3.0' ],
+376 silly audit   'is-url': [ '1.2.4' ],
+376 silly audit   'opencollective-postinstall': [ '2.0.3' ],
+376 silly audit   'regenerator-runtime': [ '0.13.11' ],
+376 silly audit   'tesseract.js-core': [ '7.0.0' ],
+376 silly audit   'wasm-feature-detect': [ '1.10.1' ],
+376 silly audit   zlibjs: [ '0.3.1' ],
+376 silly audit   '@borewit/text-codec': [ '0.2.3' ],
+376 silly audit   ieee754: [ '1.2.1' ],
+376 silly audit   '@napi-rs/canvas-win32-arm64-msvc': [ '1.2.1' ]
+376 silly audit }
+377 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-win32-arm64-msvc
+378 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-win32-arm64-msvc' ]
+379 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-x64-musl
+380 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-x64-musl' ]
+381 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-x64-gnu
+382 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-x64-gnu' ]
+383 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-riscv64-gnu
+384 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-riscv64-gnu' ]
+385 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-arm64-musl
+386 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-arm64-musl' ]
+387 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-arm64-gnu
+388 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-arm64-gnu' ]
+389 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-arm-gnueabihf
+390 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-arm-gnueabihf' ]
+391 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-darwin-x64
+392 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-darwin-x64' ]
+393 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-darwin-arm64
+394 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-darwin-arm64' ]
+395 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-android-arm64
+396 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-android-arm64' ]
+397 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-x64-musl
+398 silly reify mark deleted [
+398 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-x64-musl'
+398 silly reify ]
+399 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-x64-gnu
+400 silly reify mark deleted [
+400 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-x64-gnu'
+400 silly reify ]
+401 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-riscv64-gnu
+402 silly reify mark deleted [
+402 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-riscv64-gnu'
+402 silly reify ]
+403 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-arm64-musl
+404 silly reify mark deleted [
+404 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-arm64-musl'
+404 silly reify ]
+405 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-arm64-gnu
+406 silly reify mark deleted [
+406 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-arm64-gnu'
+406 silly reify ]
+407 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-arm-gnueabihf
+408 silly reify mark deleted [
+408 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-arm-gnueabihf'
+408 silly reify ]
+409 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-darwin-x64
+410 silly reify mark deleted [
+410 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-darwin-x64'
+410 silly reify ]
+411 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-darwin-arm64
+412 silly reify mark deleted [
+412 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-darwin-arm64'
+412 silly reify ]
+413 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-android-arm64
+414 silly reify mark deleted [
+414 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-android-arm64'
+414 silly reify ]
+415 verbose reify failed optional dependency D:\quizpulse\node_modules\fsevents
+416 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\fsevents' ]
+417 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-win32-ia32-msvc
+418 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-win32-ia32-msvc' ]
+419 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-win32-arm64-msvc
+420 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-win32-arm64-msvc' ]
+421 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-x64-musl
+422 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-x64-musl' ]
+423 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-x64-gnu
+424 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-x64-gnu' ]
+425 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-arm64-musl
+426 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-arm64-musl' ]
+427 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-arm64-gnu
+428 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-arm64-gnu' ]
+429 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-darwin-x64
+430 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-darwin-x64' ]
+431 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-darwin-arm64
+432 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-darwin-arm64' ]
+433 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\win32-ia32
+434 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\win32-ia32' ]
+435 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\win32-arm64
+436 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\win32-arm64' ]
+437 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\sunos-x64
+438 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\sunos-x64' ]
+439 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\openharmony-arm64
+440 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\openharmony-arm64' ]
+441 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\openbsd-x64
+442 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\openbsd-x64' ]
+443 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\openbsd-arm64
+444 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\openbsd-arm64' ]
+445 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\netbsd-x64
+446 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\netbsd-x64' ]
+447 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\netbsd-arm64
+448 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\netbsd-arm64' ]
+449 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-x64
+450 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-x64' ]
+451 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-s390x
+452 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-s390x' ]
+453 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-riscv64
+454 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-riscv64' ]
+455 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-ppc64
+456 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-ppc64' ]
+457 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-mips64el
+458 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-mips64el' ]
+459 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-loong64
+460 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-loong64' ]
+461 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-ia32
+462 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-ia32' ]
+463 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-arm64
+464 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-arm64' ]
+465 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-arm
+466 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-arm' ]
+467 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\freebsd-x64
+468 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\freebsd-x64' ]
+469 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\freebsd-arm64
+470 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\freebsd-arm64' ]
+471 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\darwin-x64
+472 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\darwin-x64' ]
+473 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\darwin-arm64
+474 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\darwin-arm64' ]
+475 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\android-x64
+476 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\android-x64' ]
+477 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\android-arm64
+478 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\android-arm64' ]
+479 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\android-arm
+480 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\android-arm' ]
+481 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\aix-ppc64
+482 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\aix-ppc64' ]
+483 http cache tesseract.js-core@https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz 0ms (cache hit)
+484 http cache ieee754@https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz 0ms (cache hit)
+485 http cache idb-keyval@https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz 0ms (cache hit)
+486 http cache regenerator-runtime@https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz 0ms (cache hit)
+487 http cache wasm-feature-detect@https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.10.1.tgz 0ms (cache hit)
+488 http cache zlibjs@https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz 0ms (cache hit)
+489 http cache bmp-js@https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz 0ms (cache hit)
+490 http cache is-url@https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz 0ms (cache hit)
+491 http cache @borewit/text-codec@https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz 0ms (cache hit)
+492 http cache @tokenizer/token@https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz 0ms (cache hit)
+493 http cache process-nextick-args@https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz 0ms (cache hit)
+494 http cache opencollective-postinstall@https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz 0ms (cache hit)
+495 http cache isarray@https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz 0ms (cache hit)
+496 http cache core-util-is@https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz 0ms (cache hit)
+497 http cache string_decoder@https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz 0ms (cache hit)
+498 http cache @napi-rs/canvas-win32-x64-msvc@https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.80.tgz 0ms (cache hit)
+499 http cache uint8array-extras@https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.6.0.tgz 0ms (cache hit)
+500 http cache @napi-rs/canvas@https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz 0ms (cache hit)
+501 http cache strtok3@https://registry.npmjs.org/strtok3/-/strtok3-10.8.0.tgz 0ms (cache hit)
+502 http cache token-types@https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz 0ms (cache hit)
+503 http cache @tokenizer/inflate@https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.6.1.tgz 0ms (cache hit)
+504 http cache @xmldom/xmldom@https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.9.12.tgz 0ms (cache hit)
+505 http cache setimmediate@https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz 0ms (cache hit)
+506 http cache pdfjs-dist@https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz 0ms (cache hit)
+507 http cache pako@https://registry.npmjs.org/pako/-/pako-1.0.11.tgz 0ms (cache hit)
+508 http cache fflate@https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz 0ms (cache hit)
+509 http cache immediate@https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz 0ms (cache hit)
+510 http cache file-type@https://registry.npmjs.org/file-type/-/file-type-22.3.0.tgz 0ms (cache hit)
+511 http cache tesseract.js@https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz 0ms (cache hit)
+512 http cache officeparser@https://registry.npmjs.org/officeparser/-/officeparser-8.9.0.tgz 0ms (cache hit)
+513 http cache pdf-parse@https://registry.npmjs.org/pdf-parse/-/pdf-parse-2.4.5.tgz 0ms (cache hit)
+514 http cache readable-stream@https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz 0ms (cache hit)
+515 http cache papaparse@https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz 0ms (cache hit)
+516 http cache nodemailer@https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.6.tgz 0ms (cache hit)
+517 http cache lie@https://registry.npmjs.org/lie/-/lie-3.3.0.tgz 0ms (cache hit)
+518 http cache safe-buffer@https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz 0ms (cache hit)
+519 http cache jszip@https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz 0ms (cache hit)
+520 http cache disposable-email-domains@https://registry.npmjs.org/disposable-email-domains/-/disposable-email-domains-1.0.62.tgz 0ms (cache hit)
+521 http cache whatwg-url@https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz 0ms (cache hit)
+522 http cache webidl-conversions@https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz 0ms (cache hit)
+523 http cache tr46@https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz 0ms (cache hit)
+524 http cache debug@https://registry.npmjs.org/debug/-/debug-4.4.3.tgz 0ms (cache hit)
+525 http cache @napi-rs/canvas@https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.2.1.tgz 0ms (cache hit)
+526 http cache safe-buffer@https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz 0ms (cache hit)
+527 http cache ms@https://registry.npmjs.org/ms/-/ms-2.1.3.tgz 0ms (cache hit)
+528 http cache pdfjs-dist@https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.4.296.tgz 0ms (cache hit)
+529 http cache @napi-rs/canvas-win32-x64-msvc@https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.2.1.tgz 0ms (cache hit)
+530 http cache node-fetch@https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz 0ms (cache hit)
+531 silly tarball no local data for tesseract.js-core@https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz. Extracting by manifest.
+532 silly tarball no local data for ieee754@https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz. Extracting by manifest.
+533 silly tarball no local data for regenerator-runtime@https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz. Extracting by manifest.
+534 silly tarball no local data for idb-keyval@https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz. Extracting by manifest.
+535 silly tarball no local data for wasm-feature-detect@https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.10.1.tgz. Extracting by manifest.
+536 silly tarball no local data for bmp-js@https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz. Extracting by manifest.
+537 silly tarball no local data for zlibjs@https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz. Extracting by manifest.
+538 silly tarball no local data for is-url@https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz. Extracting by manifest.
+539 silly tarball no local data for @borewit/text-codec@https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz. Extracting by manifest.
+540 silly tarball no local data for @tokenizer/token@https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz. Extracting by manifest.
+541 silly tarball no local data for process-nextick-args@https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz. Extracting by manifest.
+542 silly tarball no local data for opencollective-postinstall@https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz. Extracting by manifest.
+543 silly tarball no local data for @napi-rs/canvas-win32-x64-msvc@https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.80.tgz. Extracting by manifest.
+544 silly tarball no local data for string_decoder@https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz. Extracting by manifest.
+545 silly tarball no local data for uint8array-extras@https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.6.0.tgz. Extracting by manifest.
+546 silly tarball no local data for core-util-is@https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz. Extracting by manifest.
+547 silly tarball no local data for isarray@https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz. Extracting by manifest.
+548 silly tarball no local data for token-types@https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz. Extracting by manifest.
+549 silly tarball no local data for @napi-rs/canvas@https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz. Extracting by manifest.
+550 silly tarball no local data for strtok3@https://registry.npmjs.org/strtok3/-/strtok3-10.8.0.tgz. Extracting by manifest.
+551 silly tarball no local data for setimmediate@https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz. Extracting by manifest.
+552 silly tarball no local data for @xmldom/xmldom@https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.9.12.tgz. Extracting by manifest.
+553 silly tarball no local data for pako@https://registry.npmjs.org/pako/-/pako-1.0.11.tgz. Extracting by manifest.
+554 silly tarball no local data for @tokenizer/inflate@https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.6.1.tgz. Extracting by manifest.
+555 silly tarball no local data for pdfjs-dist@https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz. Extracting by manifest.
+556 silly tarball no local data for fflate@https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz. Extracting by manifest.
+557 silly tarball no local data for immediate@https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz. Extracting by manifest.
+558 silly tarball no local data for file-type@https://registry.npmjs.org/file-type/-/file-type-22.3.0.tgz. Extracting by manifest.
+559 silly tarball no local data for tesseract.js@https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz. Extracting by manifest.
+560 silly tarball no local data for readable-stream@https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz. Extracting by manifest.
+561 silly tarball no local data for officeparser@https://registry.npmjs.org/officeparser/-/officeparser-8.9.0.tgz. Extracting by manifest.
+562 silly tarball no local data for pdf-parse@https://registry.npmjs.org/pdf-parse/-/pdf-parse-2.4.5.tgz. Extracting by manifest.
+563 silly tarball no local data for nodemailer@https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.6.tgz. Extracting by manifest.
+564 silly tarball no local data for papaparse@https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz. Extracting by manifest.
+565 silly tarball no local data for lie@https://registry.npmjs.org/lie/-/lie-3.3.0.tgz. Extracting by manifest.
+566 silly tarball no local data for jszip@https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz. Extracting by manifest.
+567 silly tarball no local data for safe-buffer@https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz. Extracting by manifest.
+568 silly tarball no local data for disposable-email-domains@https://registry.npmjs.org/disposable-email-domains/-/disposable-email-domains-1.0.62.tgz. Extracting by manifest.
+569 silly tarball no local data for @napi-rs/canvas@https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.2.1.tgz. Extracting by manifest.
+570 silly tarball no local data for safe-buffer@https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz. Extracting by manifest.
+571 silly tarball no local data for @napi-rs/canvas-win32-x64-msvc@https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.2.1.tgz. Extracting by manifest.
+572 silly tarball no local data for pdfjs-dist@https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.4.296.tgz. Extracting by manifest.
+573 http fetch GET 200 https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz 269ms (cache miss)
+574 http fetch GET 200 https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz 395ms (cache miss)
+575 http fetch GET 200 https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz 417ms (cache miss)
+576 http fetch GET 200 https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz 521ms (cache miss)
+577 http fetch GET 200 https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz 525ms (cache miss)
+578 http fetch GET 200 https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz 553ms (cache miss)
+579 http fetch GET 200 https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz 714ms (cache miss)
+580 http fetch GET 200 https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz 724ms (cache miss)
+581 http fetch GET 200 https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz 742ms (cache miss)
+582 http fetch GET 200 https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.10.1.tgz 767ms (cache miss)
+583 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 852ms
+584 silly audit report {
+584 silly audit report   ws: [
+584 silly audit report     {
+584 silly audit report       id: 1251030,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-37g9-w4hg-h9qr',
+584 silly audit report       title: 'ws: Memory exhaustion DoS via unbounded automatic pong responses',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=8.0.0 <8.23.0',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     }
+584 silly audit report   ],
+584 silly audit report   mongodb: [
+584 silly audit report     {
+584 silly audit report       id: 1252398,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-qmhq-mh7j-xr7c',
+584 silly audit report       title: 'MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain',
+584 silly audit report       severity: 'critical',
+584 silly audit report       vulnerable_versions: '>=3.3.3 <7.8.0',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1252400,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-77w5-j825-v4qm',
+584 silly audit report       title: 'MongoDB Node.js driver timeout can expose other users’ database replies',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=6.11.0 <6.22.0',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1252655,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-c5cf-gf4q-92vj',
+584 silly audit report       title: 'MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=6.7.0 <7.9.0',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     }
+584 silly audit report   ],
+584 silly audit report   next: [
+584 silly audit report     {
+584 silly audit report       id: 1117931,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-8h8q-6873-q5fj',
+584 silly audit report       title: 'Next.js Vulnerable to Denial of Service with Server Components',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118942,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-3g8h-86w9-wvmq',
+584 silly audit report       title: "Next.js's Middleware / Proxy redirects can be cache-poisoned",
+584 silly audit report       severity: 'low',
+584 silly audit report       vulnerable_versions: '>=12.2.0 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118944,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-ffhc-5mcf-pf4q',
+584 silly audit report       title: 'Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=13.4.0 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118946,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-vfv6-92ff-j949',
+584 silly audit report       title: 'Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting',
+584 silly audit report       severity: 'low',
+584 silly audit report       vulnerable_versions: '>=13.4.6 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118948,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-gx5p-jg67-6x7h',
+584 silly audit report       title: 'Next.js has cross-site scripting in beforeInteractive scripts with untrusted input',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118952,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-h64f-5h5j-jqjh',
+584 silly audit report       title: 'Next.js has a Denial of Service in the Image Optimization API',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118954,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-c4j6-fc7j-m34r',
+584 silly audit report       title: 'Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=13.4.13 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118958,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-wfc6-r584-vfw7',
+584 silly audit report       title: 'Next.js vulnerable to cache poisoning in React Server Component responses',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=14.2.0 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1118962,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-36qx-fr4f-26g5',
+584 silly audit report       title: 'Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=12.2.0 <15.5.16',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1112593,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-9g9p-9gw9-jx7f',
+584 silly audit report       title: 'Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.10',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1112653,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-h25m-26qc-wcjf',
+584 silly audit report       title: 'Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.0.8',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1114897,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-ggv3-7p47-pfv8',
+584 silly audit report       title: 'Next.js: HTTP request smuggling in rewrites',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=9.5.0 <15.5.13',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1114940,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-3x4c-7xq6-9pq8',
+584 silly audit report       title: 'Next.js: Unbounded next/image disk cache growth can exhaust storage',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.14',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1116376,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-q4gf-8mx6-v5v3',
+584 silly audit report       title: 'Next.js has a Denial of Service with Server Components',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.15',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124185,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-89xv-2m56-2m9x',
+584 silly audit report       title: 'Next.js: Server-Side Request Forgery in Server Actions on custom servers',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=14.1.1 <15.5.21',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124172,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-m99w-x7hq-7vfj',
+584 silly audit report       title: 'Next.js: Denial of Service in App Router using Server Actions',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124187,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-68g3-v927-f742',
+584 silly audit report       title: 'Next.js: Cache confusion of response bodies for requests with bodies',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124189,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-4633-3j49-mh5q',
+584 silly audit report       title: 'Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124191,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-4c39-4ccg-62r3',
+584 silly audit report       title: 'Next.js: Unbounded Server Action payload in Edge runtime',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124193,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-p9j2-gv94-2wf4',
+584 silly audit report       title: 'Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=12.0.0 <15.5.21',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124197,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-955p-x3mx-jcvp',
+584 silly audit report       title: 'Next.js: Unauthenticated disclosure of internal Server Function endpoints',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1193677,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-p293-qw3h-jr36',
+584 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution on windows-hosted servers',
+584 silly audit report       severity: 'critical',
+584 silly audit report       vulnerable_versions: '>=13.4.0 <15.5.24',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1193733,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-2xp9-vwfh-vxw4',
+584 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used',
+584 silly audit report       severity: 'critical',
+584 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.24',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1242819,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-p3m5-59mp-jv5r',
+584 silly audit report       title: 'Next.js: Denial of Service in App Router using Server Actions',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '>=13.0.0 <=15.5.27',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1242817,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-2464-fhr4-w9xw',
+584 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used',
+584 silly audit report       severity: 'critical',
+584 silly audit report       vulnerable_versions: '>=10.0.0 <=15.5.27',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1248082,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-pc58-hwjq-p385',
+584 silly audit report       title: 'Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '<=15.5.28',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     }
+584 silly audit report   ],
+584 silly audit report   postcss: [
+584 silly audit report     {
+584 silly audit report       id: 1130709,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-fxqj-rqcc-2cmp',
+584 silly audit report       title: 'PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '<=8.5.22',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1117015,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-qx2v-qp2m-jg93',
+584 silly audit report       title: 'PostCSS has XSS via Unescaped </style> in its CSS Stringify Output',
+584 silly audit report       severity: 'moderate',
+584 silly audit report       vulnerable_versions: '<8.5.10',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1124252,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-6g55-p6wh-862q',
+584 silly audit report       title: 'PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '<=8.5.11',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     },
+584 silly audit report     {
+584 silly audit report       id: 1139510,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-r28c-9q8g-f849',
+584 silly audit report       title: 'PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '<=8.5.17',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     }
+584 silly audit report   ],
+584 silly audit report   zod: [
+584 silly audit report     {
+584 silly audit report       id: 1243066,
+584 silly audit report       url: 'https://github.com/advisories/GHSA-mrhx-c7xc-m3w5',
+584 silly audit report       title: 'Zod can exhaust memory while validating oversized constrained collections',
+584 silly audit report       severity: 'high',
+584 silly audit report       vulnerable_versions: '<4.6.6',
+584 silly audit report       cwe: [Array],
+584 silly audit report       cvss: [Object]
+584 silly audit report     }
+584 silly audit report   ]
+584 silly audit report }
+585 silly packumentCache corgi:https://registry.npmjs.org/ws cache-miss
+586 silly packumentCache corgi:https://registry.npmjs.org/mongodb cache-miss
+587 silly packumentCache corgi:https://registry.npmjs.org/next cache-miss
+588 silly packumentCache corgi:https://registry.npmjs.org/postcss cache-miss
+589 silly packumentCache corgi:https://registry.npmjs.org/zod cache-miss
+590 http fetch GET 200 https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz 939ms (cache miss)
+591 http fetch GET 200 https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz 940ms (cache miss)
+592 http fetch GET 200 https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz 957ms (cache miss)
+593 http fetch GET 200 https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.6.0.tgz 971ms (cache miss)
+594 http fetch GET 200 https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz 989ms (cache miss)
+595 http fetch GET 200 https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz 1054ms (cache miss)
+596 http fetch GET 200 https://registry.npmjs.org/strtok3/-/strtok3-10.8.0.tgz 1169ms (cache miss)
+597 http fetch GET 200 https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.6.1.tgz 1230ms (cache miss)
+598 http fetch GET 200 https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz 1729ms (cache miss)
+599 http fetch GET 200 https://registry.npmjs.org/pako/-/pako-1.0.11.tgz 1767ms (cache miss)
+600 http fetch GET 200 https://registry.npmjs.org/file-type/-/file-type-22.3.0.tgz 1821ms (cache miss)
+601 http fetch GET 200 https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz 2354ms (cache miss)
+602 http fetch GET 200 https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz 3054ms (cache miss)
+603 http fetch GET 200 https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz 3606ms (cache miss)
+604 http fetch GET 200 https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.9.12.tgz 3633ms (cache miss)
+605 http fetch GET 200 https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz 3702ms (cache miss)
+606 http fetch GET 200 https://registry.npmjs.org/lie/-/lie-3.3.0.tgz 4373ms (cache miss)
+607 http fetch GET 200 https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz 4428ms (cache miss)
+608 http fetch GET 200 https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.2.1.tgz 4558ms (cache miss)
+609 http fetch GET 200 https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz 4748ms (cache miss)
+610 http fetch GET 200 https://registry.npmjs.org/ws 5722ms (cache revalidated)
+611 silly packumentCache corgi:https://registry.npmjs.org/ws set size:220758 disposed:false
+612 http fetch GET 200 https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz 7976ms (cache miss)
+613 http fetch GET 200 https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.6.tgz 8078ms (cache miss)
+614 http fetch GET 200 https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz 8357ms (cache miss)
+615 http fetch GET 200 https://registry.npmjs.org/postcss 7698ms (cache revalidated)
+616 silly packumentCache corgi:https://registry.npmjs.org/postcss set size:363656 disposed:false
+617 http fetch GET 200 https://registry.npmjs.org/zod 8441ms (cache revalidated)
+618 silly packumentCache corgi:https://registry.npmjs.org/zod set size:1153467 disposed:false
+619 http fetch GET 200 https://registry.npmjs.org/disposable-email-domains/-/disposable-email-domains-1.0.62.tgz 9731ms (cache miss)
+620 http fetch GET 200 https://registry.npmjs.org/mongodb 11526ms (cache updated)
+621 silly packumentCache corgi:https://registry.npmjs.org/mongodb set size:undefined disposed:false
+622 http fetch GET 200 https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz 13397ms (cache miss)
+623 http fetch GET 200 https://registry.npmjs.org/next 16892ms (cache updated)
+624 silly packumentCache corgi:https://registry.npmjs.org/next set size:undefined disposed:false
+625 silly packumentCache corgi:https://registry.npmjs.org/engine.io-client cache-miss
+626 http fetch GET 200 https://registry.npmjs.org/engine.io-client 188ms (cache revalidated)
+627 silly packumentCache corgi:https://registry.npmjs.org/engine.io-client set size:226274 disposed:false
+628 silly packumentCache corgi:https://registry.npmjs.org/mongoose cache-miss
+629 http fetch GET 200 https://registry.npmjs.org/mongoose 339ms (cache revalidated)
+630 silly packumentCache corgi:https://registry.npmjs.org/mongoose set size:1729420 disposed:false
+631 silly packumentCache corgi:https://registry.npmjs.org/openai cache-miss
+632 http fetch GET 200 https://registry.npmjs.org/openai 517ms (cache revalidated)
+633 silly packumentCache corgi:https://registry.npmjs.org/openai set size:403021 disposed:false
+634 silly packumentCache corgi:https://registry.npmjs.org/socket.io-client cache-miss
+635 http fetch GET 200 https://registry.npmjs.org/socket.io-client 448ms (cache revalidated)
+636 silly packumentCache corgi:https://registry.npmjs.org/socket.io-client set size:196251 disposed:false
+637 http fetch GET 200 https://registry.npmjs.org/pdf-parse/-/pdf-parse-2.4.5.tgz 30421ms (cache miss)
+638 http fetch GET 200 https://registry.npmjs.org/officeparser/-/officeparser-8.9.0.tgz 68276ms (cache miss)
+639 http fetch GET 200 https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz 80759ms (cache miss)
+640 http fetch GET 200 https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.4.296.tgz 82435ms (cache miss)
+641 http fetch GET 200 https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz 92538ms (cache miss)
+642 http fetch GET 200 https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.80.tgz 92593ms (cache miss)
+643 http fetch GET 200 https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.2.1.tgz 93145ms (cache miss)
+644 info run tesseract.js@7.0.0 postinstall node_modules/tesseract.js opencollective-postinstall || true
+645 info run tesseract.js@7.0.0 postinstall { code: 0, signal: null }
+646 silly ADD
+647 silly ADD node_modules/ieee754
+648 silly ADD node_modules/@borewit/text-codec
+649 silly ADD node_modules/zlibjs
+650 silly ADD node_modules/wasm-feature-detect
+651 silly ADD node_modules/tesseract.js-core
+652 silly ADD node_modules/regenerator-runtime
+653 silly ADD node_modules/opencollective-postinstall
+654 silly ADD node_modules/is-url
+655 silly ADD node_modules/idb-keyval
+656 silly ADD node_modules/bmp-js
+657 silly ADD node_modules/@tokenizer/token
+658 silly ADD node_modules/string_decoder
+659 silly ADD node_modules/string_decoder/node_modules/safe-buffer
+660 silly ADD node_modules/process-nextick-args
+661 silly ADD node_modules/isarray
+662 silly ADD node_modules/core-util-is
+663 silly ADD node_modules/@napi-rs/canvas-win32-x64-msvc
+664 silly ADD
+665 silly ADD
+666 silly ADD
+667 silly ADD
+668 silly ADD
+669 silly ADD
+670 silly ADD
+671 silly ADD
+672 silly ADD
+673 silly ADD node_modules/@napi-rs/canvas
+674 silly ADD node_modules/uint8array-extras
+675 silly ADD node_modules/token-types
+676 silly ADD node_modules/strtok3
+677 silly ADD node_modules/@tokenizer/inflate
+678 silly ADD node_modules/@tokenizer/inflate/node_modules/ms
+679 silly ADD node_modules/@tokenizer/inflate/node_modules/debug
+680 silly ADD node_modules/tesseract.js
+681 silly ADD node_modules/tesseract.js/node_modules/webidl-conversions
+682 silly ADD node_modules/tesseract.js/node_modules/tr46
+683 silly ADD node_modules/tesseract.js/node_modules/whatwg-url
+684 silly ADD node_modules/tesseract.js/node_modules/node-fetch
+685 silly ADD node_modules/pdfjs-dist
+686 silly ADD node_modules/pdfjs-dist/node_modules/@napi-rs/canvas-win32-x64-msvc
+687 silly ADD
+688 silly ADD
+689 silly ADD
+690 silly ADD
+691 silly ADD
+692 silly ADD
+693 silly ADD
+694 silly ADD
+695 silly ADD
+696 silly ADD node_modules/pdfjs-dist/node_modules/@napi-rs/canvas
+697 silly ADD node_modules/file-type
+698 silly ADD node_modules/fflate
+699 silly ADD node_modules/@xmldom/xmldom
+700 silly ADD node_modules/immediate
+701 silly ADD node_modules/setimmediate
+702 silly ADD node_modules/readable-stream
+703 silly ADD node_modules/readable-stream/node_modules/safe-buffer
+704 silly ADD node_modules/pako
+705 silly ADD node_modules/lie
+706 silly ADD node_modules/pdf-parse
+707 silly ADD node_modules/pdf-parse/node_modules/pdfjs-dist
+708 silly ADD node_modules/papaparse
+709 silly ADD node_modules/officeparser
+710 silly ADD node_modules/nodemailer
+711 silly ADD node_modules/jszip
+712 silly ADD node_modules/disposable-email-domains
+713 silly ADD
+714 silly ADD
+715 silly ADD
+716 silly ADD
+717 silly ADD
+718 silly ADD
+719 silly ADD
+720 silly ADD
+721 silly ADD
+722 silly ADD
+723 silly ADD
+724 silly ADD
+725 silly ADD
+726 silly ADD
+727 silly ADD
+728 silly ADD
+729 silly ADD
+730 silly ADD
+731 silly ADD
+732 silly ADD
+733 silly ADD
+734 silly ADD
+735 silly ADD
+736 silly ADD
+737 silly ADD
+738 silly ADD
+739 silly ADD
+740 silly ADD
+741 silly ADD
+742 silly ADD
+743 silly ADD
+744 silly ADD
+745 silly ADD
+746 silly ADD
+747 verbose cwd D:\quizpulse
+748 verbose os Windows_NT 10.0.26300
+749 verbose node v22.24.0
+750 verbose npm  v10.9.9
+751 verbose exit 0
+752 info ok

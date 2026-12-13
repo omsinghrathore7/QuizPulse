@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#F2F2F2] text-slate-900 antialiased selection:bg-kahoot-purple selection:text-white;
+  }
+}
+
+.kahoot-bg-pattern {
+  background-color: #46178f;
+  background-image: radial-gradient(circle at 20% 20%, rgba(134, 76, 191, 0.45) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(19, 104, 206, 0.35) 0%, transparent 45%);
+}

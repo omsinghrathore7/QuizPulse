@@ -1,0 +1,944 @@
+0 verbose cli C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\node.exe C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.9
+2 info using node@v22.24.0
+3 silly config load:file:C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\node_modules\npm\npmrc
+4 silly config load:file:D:\quizpulse\.npmrc
+5 silly config load:file:C:\Users\HP\.npmrc
+6 silly config load:file:C:\Users\HP\AppData\Roaming\fnm\node-versions\v22.24.0\installation\etc\npmrc
+7 verbose title npm install @types/nodemailer @types/pdf-parse @types/papaparse
+8 verbose argv "install" "--save-dev" "@types/nodemailer" "@types/pdf-parse" "@types/papaparse"
+9 verbose logfile logs-max:10 dir:D:\npm-cache\_logs\2026-12-11T08_20_23_212Z-
+10 verbose logfile D:\npm-cache\_logs\2026-12-11T08_20_23_212Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest @types/nodemailer@*
+15 silly packumentCache full:https://registry.npmjs.org/@types%2fnodemailer cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/@types%2fnodemailer 678ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/@types%2fnodemailer set size:undefined disposed:false
+18 silly fetch manifest @types/pdf-parse@*
+19 silly packumentCache full:https://registry.npmjs.org/@types%2fpdf-parse cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/@types%2fpdf-parse 150ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/@types%2fpdf-parse set size:undefined disposed:false
+22 silly fetch manifest @types/papaparse@*
+23 silly packumentCache full:https://registry.npmjs.org/@types%2fpapaparse cache-miss
+24 http fetch GET 200 https://registry.npmjs.org/@types%2fpapaparse 221ms (cache miss)
+25 silly packumentCache full:https://registry.npmjs.org/@types%2fpapaparse set size:undefined disposed:false
+26 silly placeDep ROOT @types/nodemailer@8.0.2 OK for: quizpulse@1.0.0 want: *
+27 silly placeDep ROOT @types/papaparse@5.5.2 OK for: quizpulse@1.0.0 want: *
+28 silly placeDep ROOT @types/pdf-parse@1.1.5 OK for: quizpulse@1.0.0 want: *
+29 silly reify moves {}
+30 silly audit bulk request {
+30 silly audit   '@alloc/quick-lru': [ '5.3.0' ],
+30 silly audit   '@borewit/text-codec': [ '0.2.3' ],
+30 silly audit   '@esbuild/aix-ppc64': [ '0.28.2' ],
+30 silly audit   '@esbuild/android-arm': [ '0.28.2' ],
+30 silly audit   '@esbuild/android-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/android-x64': [ '0.28.2' ],
+30 silly audit   '@esbuild/darwin-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/darwin-x64': [ '0.28.2' ],
+30 silly audit   '@esbuild/freebsd-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/freebsd-x64': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-arm': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-ia32': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-loong64': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-mips64el': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-ppc64': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-riscv64': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-s390x': [ '0.28.2' ],
+30 silly audit   '@esbuild/linux-x64': [ '0.28.2' ],
+30 silly audit   '@esbuild/netbsd-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/netbsd-x64': [ '0.28.2' ],
+30 silly audit   '@esbuild/openbsd-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/openbsd-x64': [ '0.28.2' ],
+30 silly audit   '@esbuild/openharmony-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/sunos-x64': [ '0.28.2' ],
+30 silly audit   '@esbuild/win32-arm64': [ '0.28.2' ],
+30 silly audit   '@esbuild/win32-ia32': [ '0.28.2' ],
+30 silly audit   '@esbuild/win32-x64': [ '0.28.2' ],
+30 silly audit   '@google/genai': [ '1.52.0' ],
+30 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+30 silly audit   '@jridgewell/resolve-uri': [ '3.1.3' ],
+30 silly audit   '@jridgewell/sourcemap-codec': [ '1.6.0' ],
+30 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+30 silly audit   '@mongodb-js/saslprep': [ '1.6.5' ],
+30 silly audit   '@napi-rs/canvas': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-android-arm64': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-darwin-arm64': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-darwin-x64': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-linux-arm-gnueabihf': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-linux-arm64-gnu': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-linux-arm64-musl': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-linux-riscv64-gnu': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-linux-x64-gnu': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-linux-x64-musl': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-win32-arm64-msvc': [ '1.2.1' ],
+30 silly audit   '@napi-rs/canvas-win32-x64-msvc': [ '0.1.80', '1.2.1' ],
+30 silly audit   '@next/env': [ '14.2.35' ],
+30 silly audit   '@next/swc-darwin-arm64': [ '14.2.33' ],
+30 silly audit   '@next/swc-darwin-x64': [ '14.2.33' ],
+30 silly audit   '@next/swc-linux-arm64-gnu': [ '14.2.33' ],
+30 silly audit   '@next/swc-linux-arm64-musl': [ '14.2.33' ],
+30 silly audit   '@next/swc-linux-x64-gnu': [ '14.2.33' ],
+30 silly audit   '@next/swc-linux-x64-musl': [ '14.2.33' ],
+30 silly audit   '@next/swc-win32-arm64-msvc': [ '14.2.33' ],
+30 silly audit   '@next/swc-win32-ia32-msvc': [ '14.2.33' ],
+30 silly audit   '@next/swc-win32-x64-msvc': [ '14.2.33' ],
+30 silly audit   '@nodelib/fs.scandir': [ '2.1.5' ],
+30 silly audit   '@nodelib/fs.stat': [ '2.0.5' ],
+30 silly audit   '@nodelib/fs.walk': [ '1.2.8' ],
+30 silly audit   '@protobufjs/aspromise': [ '1.1.2' ],
+30 silly audit   '@protobufjs/base64': [ '1.1.2' ],
+30 silly audit   '@protobufjs/codegen': [ '2.0.5' ],
+30 silly audit   '@protobufjs/eventemitter': [ '1.1.1' ],
+30 silly audit   '@protobufjs/fetch': [ '1.1.1' ],
+30 silly audit   '@protobufjs/float': [ '1.0.2' ],
+30 silly audit   '@protobufjs/path': [ '1.1.2' ],
+30 silly audit   '@protobufjs/pool': [ '1.1.0' ],
+30 silly audit   '@protobufjs/utf8': [ '1.1.2' ],
+30 silly audit   '@socket.io/component-emitter': [ '3.1.2' ],
+30 silly audit   '@swc/counter': [ '0.1.3' ],
+30 silly audit   '@swc/helpers': [ '0.5.5' ],
+30 silly audit   '@tokenizer/inflate': [ '0.6.1' ],
+30 silly audit   debug: [ '4.4.3', '2.6.9' ],
+30 silly audit   ms: [ '2.1.3', '2.0.0' ],
+30 silly audit   '@tokenizer/token': [ '0.3.0' ],
+30 silly audit   '@types/bcryptjs': [ '2.4.6' ],
+30 silly audit   '@types/body-parser': [ '2.2.0' ],
+30 silly audit   '@types/canvas-confetti': [ '1.9.0' ],
+30 silly audit   '@types/connect': [ '3.4.38' ],
+30 silly audit   '@types/cors': [ '2.8.19' ],
+30 silly audit   '@types/express': [ '5.0.6' ],
+30 silly audit   '@types/express-serve-static-core': [ '5.1.3' ],
+30 silly audit   '@types/http-errors': [ '2.0.5' ],
+30 silly audit   '@types/node': [ '22.20.7', '18.19.130' ],
+30 silly audit   '@types/node-fetch': [ '2.6.13' ],
+30 silly audit   '@types/prop-types': [ '15.7.15' ],
+30 silly audit   '@types/qs': [ '6.15.1' ],
+30 silly audit   '@types/range-parser': [ '1.2.7' ],
+30 silly audit   '@types/react': [ '18.3.32' ],
+30 silly audit   '@types/react-dom': [ '18.3.7' ],
+30 silly audit   '@types/retry': [ '0.12.0' ],
+30 silly audit   '@types/send': [ '1.2.1' ],
+30 silly audit   '@types/serve-static': [ '2.2.0' ],
+30 silly audit   '@types/uuid': [ '10.0.0' ],
+30 silly audit   '@types/webidl-conversions': [ '7.0.3' ],
+30 silly audit   '@types/whatwg-url': [ '11.0.5' ],
+30 silly audit   '@types/ws': [ '8.18.2' ],
+30 silly audit   '@xmldom/xmldom': [ '0.9.12' ],
+30 silly audit   'abort-controller': [ '3.0.0' ],
+30 silly audit   accepts: [ '1.3.9' ],
+30 silly audit   'agent-base': [ '7.1.4', '6.0.2' ],
+30 silly audit   agentkeepalive: [ '4.6.0' ],
+30 silly audit   'any-promise': [ '1.3.0' ],
+30 silly audit   anymatch: [ '3.1.3' ],
+30 silly audit   arg: [ '5.0.2' ],
+30 silly audit   'array-flatten': [ '1.1.1' ],
+30 silly audit   asynckit: [ '0.4.0' ],
+30 silly audit   autoprefixer: [ '10.7.1' ],
+30 silly audit   'base64-js': [ '1.5.1' ],
+30 silly audit   'baseline-browser-mapping': [ '2.11.43' ],
+30 silly audit   bcryptjs: [ '2.4.3' ],
+30 silly audit   'bignumber.js': [ '9.3.1' ],
+30 silly audit   'binary-extensions': [ '2.3.0' ],
+30 silly audit   'bmp-js': [ '0.1.0' ],
+30 silly audit   'body-parser': [ '1.20.9' ],
+30 silly audit   braces: [ '3.0.3' ],
+30 silly audit   browserslist: [ '4.29.6' ],
+30 silly audit   bson: [ '6.10.4' ],
+30 silly audit   'buffer-equal-constant-time': [ '1.0.1' ],
+30 silly audit   busboy: [ '1.6.0' ],
+30 silly audit   bytes: [ '3.1.2' ],
+30 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+30 silly audit   'call-bound': [ '1.0.4' ],
+30 silly audit   'camelcase-css': [ '2.0.1' ],
+30 silly audit   'caniuse-lite': [ '1.0.30001832' ],
+30 silly audit   'canvas-confetti': [ '1.9.4' ],
+30 silly audit   chokidar: [ '3.6.0' ],
+30 silly audit   'glob-parent': [ '5.1.2', '6.0.2' ],
+30 silly audit   'client-only': [ '0.0.1' ],
+30 silly audit   clsx: [ '2.1.1' ],
+30 silly audit   'combined-stream': [ '1.0.8' ],
+30 silly audit   commander: [ '4.1.1' ],
+30 silly audit   'content-disposition': [ '0.5.4' ],
+30 silly audit   'content-type': [ '1.0.5' ],
+30 silly audit   cookie: [ '0.7.2' ],
+30 silly audit   'cookie-signature': [ '1.0.7' ],
+30 silly audit   'core-util-is': [ '1.0.3' ],
+30 silly audit   cors: [ '2.8.6' ],
+30 silly audit   'cross-env': [ '7.0.3' ],
+30 silly audit   'cross-spawn': [ '7.1.2' ],
+30 silly audit   csstype: [ '3.2.4' ],
+30 silly audit   'data-uri-to-buffer': [ '4.0.1' ],
+30 silly audit   'delayed-stream': [ '1.0.0' ],
+30 silly audit   depd: [ '2.0.0' ],
+30 silly audit   destroy: [ '1.2.0' ],
+30 silly audit   didyoumean: [ '1.2.2' ],
+30 silly audit   'disposable-email-domains': [ '1.0.62' ],
+30 silly audit   dlv: [ '1.1.3' ],
+30 silly audit   'dunder-proto': [ '1.0.1' ],
+30 silly audit   'ecdsa-sig-formatter': [ '1.0.11' ],
+30 silly audit   'ee-first': [ '1.1.1' ],
+30 silly audit   'electron-to-chromium': [ '1.5.505' ],
+30 silly audit   encodeurl: [ '2.0.3' ],
+30 silly audit   'engine.io': [ '6.6.13' ],
+30 silly audit   'engine.io-client': [ '6.6.8' ],
+30 silly audit   ws: [ '8.21.3', '8.23.2' ],
+30 silly audit   'engine.io-parser': [ '5.2.3' ],
+30 silly audit   'es-define-property': [ '1.0.1' ],
+30 silly audit   'es-errors': [ '1.3.0' ],
+30 silly audit   'es-object-atoms': [ '1.1.2' ],
+30 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+30 silly audit   esbuild: [ '0.28.2' ],
+30 silly audit   escalade: [ '3.2.0' ],
+30 silly audit   'escape-html': [ '1.0.3' ],
+30 silly audit   etag: [ '1.8.1' ],
+30 silly audit   'event-target-shim': [ '5.0.1' ],
+30 silly audit   express: [ '4.22.3' ],
+30 silly audit   extend: [ '3.0.2' ],
+30 silly audit   'fast-glob': [ '3.3.3' ],
+30 silly audit   fastq: [ '1.20.3' ],
+30 silly audit   'fetch-blob': [ '3.2.0' ],
+30 silly audit   fflate: [ '0.8.4' ],
+30 silly audit   'file-type': [ '22.3.0' ],
+30 silly audit   'fill-range': [ '7.1.1' ],
+30 silly audit   finalhandler: [ '1.3.2' ],
+30 silly audit   'form-data': [ '4.0.7' ],
+30 silly audit   'form-data-encoder': [ '1.7.2' ],
+30 silly audit   'formdata-node': [ '4.4.1' ],
+30 silly audit   'web-streams-polyfill': [ '4.0.0-beta.3', '3.3.3' ],
+30 silly audit   'formdata-polyfill': [ '4.0.10' ],
+30 silly audit   forwarded: [ '0.2.0' ],
+30 silly audit   'fraction.js': [ '5.3.4' ],
+30 silly audit   'framer-motion': [ '11.18.2' ],
+30 silly audit   fresh: [ '0.5.2' ],
+30 silly audit   fsevents: [ '2.3.3' ],
+30 silly audit   'function-bind': [ '1.1.2' ],
+30 silly audit   gaxios: [ '7.3.1', '5.1.3' ],
+30 silly audit   'gcp-metadata': [ '8.1.2', '5.3.0' ],
+30 silly audit   'get-intrinsic': [ '1.3.0' ],
+30 silly audit   'get-proto': [ '1.0.1' ],
+30 silly audit   'google-auth-library': [ '10.9.1' ],
+30 silly audit   'google-logging-utils': [ '1.1.3' ],
+30 silly audit   gopd: [ '1.2.0' ],
+30 silly audit   'graceful-fs': [ '4.2.12' ],
+30 silly audit   'has-symbols': [ '1.1.0' ],
+30 silly audit   'has-tostringtag': [ '1.0.2' ],
+30 silly audit   hasown: [ '2.0.4' ],
+30 silly audit   'http-errors': [ '2.0.1' ],
+30 silly audit   'https-proxy-agent': [ '7.0.6', '5.0.1' ],
+30 silly audit   'humanize-ms': [ '1.2.1' ],
+30 silly audit   'iconv-lite': [ '0.4.24' ],
+30 silly audit   'idb-keyval': [ '6.3.0' ],
+30 silly audit   ieee754: [ '1.2.1' ],
+30 silly audit   immediate: [ '3.0.6' ],
+30 silly audit   inherits: [ '2.0.4' ],
+30 silly audit   'ipaddr.js': [ '1.9.1' ],
+30 silly audit   'is-binary-path': [ '2.1.0' ],
+30 silly audit   'is-core-module': [ '2.18.0' ],
+30 silly audit   'is-extglob': [ '2.1.1' ],
+30 silly audit   'is-glob': [ '4.0.3' ],
+30 silly audit   'is-number': [ '7.0.0' ],
+30 silly audit   'is-stream': [ '2.0.1' ],
+30 silly audit   'is-url': [ '1.2.4' ],
+30 silly audit   isarray: [ '1.0.0' ],
+30 silly audit   isexe: [ '2.0.0' ],
+30 silly audit   jiti: [ '1.21.7' ],
+30 silly audit   jose: [ '5.10.0' ],
+30 silly audit   'js-tokens': [ '4.0.0' ],
+30 silly audit   'json-bigint': [ '1.0.0' ],
+30 silly audit   jszip: [ '3.10.2' ],
+30 silly audit   jwa: [ '2.0.1' ],
+30 silly audit   jws: [ '4.0.1' ],
+30 silly audit   kareem: [ '2.6.3' ],
+30 silly audit   lie: [ '3.3.0' ],
+30 silly audit   lilconfig: [ '3.1.5' ],
+30 silly audit   'lines-and-columns': [ '1.2.4' ],
+30 silly audit   long: [ '5.3.2' ],
+30 silly audit   'loose-envify': [ '1.4.0' ],
+30 silly audit   'lucide-react': [ '0.460.0' ],
+30 silly audit   'math-intrinsics': [ '1.1.0' ],
+30 silly audit   'media-typer': [ '0.3.0' ],
+30 silly audit   'memory-pager': [ '1.5.0' ],
+30 silly audit   'merge-descriptors': [ '1.0.3' ],
+30 silly audit   merge2: [ '1.4.1' ],
+30 silly audit   methods: [ '1.1.2' ],
+30 silly audit   micromatch: [ '4.0.8' ],
+30 silly audit   mime: [ '1.6.0' ],
+30 silly audit   'mime-db': [ '1.52.0' ],
+30 silly audit   'mime-types': [ '2.1.35' ],
+30 silly audit   'mongodb-connection-string-url': [ '3.0.2' ],
+30 silly audit   mongoose: [ '8.24.13' ],
+30 silly audit   mongodb: [ '6.20.0' ],
+30 silly audit   'node-fetch': [ '2.7.0', '3.3.2' ],
+30 silly audit   tr46: [ '0.0.3', '5.1.1' ],
+30 silly audit   'webidl-conversions': [ '3.0.1', '7.0.0' ],
+30 silly audit   'whatwg-url': [ '5.0.0', '14.2.0' ],
+30 silly audit   'motion-dom': [ '11.18.1' ],
+30 silly audit   'motion-utils': [ '11.18.1' ],
+30 silly audit   mpath: [ '0.9.0' ],
+30 silly audit   mquery: [ '5.0.1' ],
+30 silly audit   mz: [ '2.7.0' ],
+30 silly audit   nanoid: [ '3.3.20' ],
+30 silly audit   negotiator: [ '0.6.5' ],
+30 silly audit   next: [ '14.2.35' ],
+30 silly audit   postcss: [ '8.4.31', '8.5.34' ],
+30 silly audit   'node-domexception': [ '1.0.0' ],
+30 silly audit   'node-releases': [ '2.0.68' ],
+30 silly audit   nodemailer: [ '10.6.6' ],
+30 silly audit   'normalize-path': [ '3.0.0' ],
+30 silly audit   'object-assign': [ '4.1.1' ],
+30 silly audit   'object-hash': [ '3.0.0' ],
+30 silly audit   'object-inspect': [ '1.14.0' ],
+30 silly audit   officeparser: [ '8.9.0' ],
+30 silly audit   'on-finished': [ '2.4.2' ],
+30 silly audit   openai: [ '4.104.0' ],
+30 silly audit   'undici-types': [ '5.26.5', '6.21.0' ],
+30 silly audit   'opencollective-postinstall': [ '2.0.3' ],
+30 silly audit   'p-retry': [ '4.6.2' ],
+30 silly audit   pako: [ '1.0.11' ],
+30 silly audit   papaparse: [ '5.7.1' ],
+30 silly audit   parseurl: [ '1.3.3' ],
+30 silly audit   'path-key': [ '3.1.1' ],
+30 silly audit   'path-parse': [ '1.0.7' ],
+30 silly audit   'path-to-regexp': [ '0.1.13' ],
+30 silly audit   'pdf-parse': [ '2.4.5' ],
+30 silly audit   'pdfjs-dist': [ '5.4.296', '6.5.438' ],
+30 silly audit   picocolors: [ '1.1.1' ],
+30 silly audit   picomatch: [ '2.3.2', '4.0.7' ],
+30 silly audit   pirates: [ '4.0.7' ],
+30 silly audit   'postcss-import': [ '15.1.0' ],
+30 silly audit   'postcss-js': [ '4.1.0' ],
+30 silly audit   'postcss-load-config': [ '6.0.1' ],
+30 silly audit   'postcss-nested': [ '6.2.0' ],
+30 silly audit   'postcss-selector-parser': [ '6.1.6' ],
+30 silly audit   'postcss-value-parser': [ '4.2.0' ],
+30 silly audit   'process-nextick-args': [ '2.0.1' ],
+30 silly audit   protobufjs: [ '7.6.6' ],
+30 silly audit   'proxy-addr': [ '2.0.8' ],
+30 silly audit   punycode: [ '2.3.1' ],
+30 silly audit   'qrcode.react': [ '4.2.0' ],
+30 silly audit   qs: [ '6.16.3' ],
+30 silly audit   'queue-microtask': [ '1.2.3' ],
+30 silly audit   'range-parser': [ '1.2.1' ],
+30 silly audit   'raw-body': [ '2.5.3' ],
+30 silly audit   react: [ '18.3.1' ],
+30 silly audit   'react-dom': [ '18.3.1' ],
+30 silly audit   'read-cache': [ '1.0.2' ],
+30 silly audit   'readable-stream': [ '2.3.8' ],
+30 silly audit   'safe-buffer': [ '5.1.2', '5.2.1' ],
+30 silly audit   readdirp: [ '3.6.0' ],
+30 silly audit   'regenerator-runtime': [ '0.13.11' ],
+30 silly audit   resolve: [ '1.22.14' ],
+30 silly audit   retry: [ '0.13.1' ],
+30 silly audit   reusify: [ '1.1.0' ],
+30 silly audit   'run-parallel': [ '1.2.0' ],
+30 silly audit   'safer-buffer': [ '2.1.2' ],
+30 silly audit   scheduler: [ '0.23.2' ],
+30 silly audit   send: [ '0.19.2' ],
+30 silly audit   'serve-static': [ '1.16.3' ],
+30 silly audit   setimmediate: [ '1.0.5' ],
+30 silly audit   setprototypeof: [ '1.2.0' ],
+30 silly audit   'shebang-command': [ '2.0.0' ],
+30 silly audit   'shebang-regex': [ '3.0.0' ],
+30 silly audit   'side-channel': [ '1.1.1' ],
+30 silly audit   'side-channel-list': [ '1.0.1' ],
+30 silly audit   'side-channel-map': [ '1.0.1' ],
+30 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+30 silly audit   sift: [ '17.1.3' ],
+30 silly audit   'socket.io': [ '4.8.4' ],
+30 silly audit   'socket.io-adapter': [ '2.5.9' ],
+30 silly audit   'socket.io-client': [ '4.8.4' ],
+30 silly audit   'socket.io-parser': [ '4.2.7' ],
+30 silly audit   'source-map-js': [ '1.3.0' ],
+30 silly audit   'sparse-bitfield': [ '3.0.3' ],
+30 silly audit   statuses: [ '2.0.2' ],
+30 silly audit   streamsearch: [ '1.1.0' ],
+30 silly audit   string_decoder: [ '1.1.1' ],
+30 silly audit   strtok3: [ '10.8.0' ],
+30 silly audit   'styled-jsx': [ '5.1.1' ],
+30 silly audit   sucrase: [ '3.35.1' ],
+30 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+30 silly audit   'tailwind-merge': [ '2.6.2' ],
+30 silly audit   tailwindcss: [ '3.4.19' ],
+30 silly audit   'tesseract.js': [ '7.0.0' ],
+30 silly audit   'tesseract.js-core': [ '7.0.0' ],
+30 silly audit   thenify: [ '3.3.1' ],
+30 silly audit   'thenify-all': [ '1.6.0' ],
+30 silly audit   tinyglobby: [ '0.2.17' ],
+30 silly audit   fdir: [ '6.5.0' ],
+30 silly audit   'to-regex-range': [ '5.0.1' ],
+30 silly audit   toidentifier: [ '1.0.1' ],
+30 silly audit   'token-types': [ '6.2.0' ],
+30 silly audit   'ts-interface-checker': [ '0.1.13' ],
+30 silly audit   tslib: [ '2.9.1' ],
+30 silly audit   tsx: [ '4.23.15' ],
+30 silly audit   'type-is': [ '1.6.18' ],
+30 silly audit   typescript: [ '5.9.3' ],
+30 silly audit   'uint8array-extras': [ '1.6.0' ],
+30 silly audit   unpipe: [ '1.0.0' ],
+30 silly audit   'update-browserslist-db': [ '1.4.0' ],
+30 silly audit   'util-deprecate': [ '1.0.2' ],
+30 silly audit   'utils-merge': [ '1.0.1' ],
+30 silly audit   uuid: [ '11.1.1' ],
+30 silly audit   vary: [ '1.1.2' ],
+30 silly audit   'wasm-feature-detect': [ '1.10.1' ],
+30 silly audit   which: [ '2.0.2' ],
+30 silly audit   'xmlhttprequest-ssl': [ '2.1.2' ],
+30 silly audit   zlibjs: [ '0.3.1' ],
+30 silly audit   zod: [ '3.25.76' ],
+30 silly audit   '@types/nodemailer': [ '8.0.2' ],
+30 silly audit   '@types/papaparse': [ '5.5.2' ],
+30 silly audit   '@types/pdf-parse': [ '1.1.5' ]
+30 silly audit }
+31 verbose reify failed optional dependency D:\quizpulse\node_modules\fsevents
+32 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\fsevents' ]
+33 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-win32-ia32-msvc
+34 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-win32-ia32-msvc' ]
+35 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-win32-arm64-msvc
+36 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-win32-arm64-msvc' ]
+37 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-x64-musl
+38 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-x64-musl' ]
+39 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-x64-gnu
+40 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-x64-gnu' ]
+41 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-arm64-musl
+42 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-arm64-musl' ]
+43 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-linux-arm64-gnu
+44 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-linux-arm64-gnu' ]
+45 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-darwin-x64
+46 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-darwin-x64' ]
+47 verbose reify failed optional dependency D:\quizpulse\node_modules\@next\swc-darwin-arm64
+48 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@next\\swc-darwin-arm64' ]
+49 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-win32-arm64-msvc
+50 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-win32-arm64-msvc' ]
+51 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-x64-musl
+52 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-x64-musl' ]
+53 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-x64-gnu
+54 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-x64-gnu' ]
+55 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-riscv64-gnu
+56 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-riscv64-gnu' ]
+57 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-arm64-musl
+58 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-arm64-musl' ]
+59 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-arm64-gnu
+60 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-arm64-gnu' ]
+61 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-linux-arm-gnueabihf
+62 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-linux-arm-gnueabihf' ]
+63 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-darwin-x64
+64 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-darwin-x64' ]
+65 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-darwin-arm64
+66 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-darwin-arm64' ]
+67 verbose reify failed optional dependency D:\quizpulse\node_modules\@napi-rs\canvas-android-arm64
+68 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@napi-rs\\canvas-android-arm64' ]
+69 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\win32-ia32
+70 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\win32-ia32' ]
+71 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\win32-arm64
+72 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\win32-arm64' ]
+73 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\sunos-x64
+74 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\sunos-x64' ]
+75 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\openharmony-arm64
+76 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\openharmony-arm64' ]
+77 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\openbsd-x64
+78 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\openbsd-x64' ]
+79 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\openbsd-arm64
+80 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\openbsd-arm64' ]
+81 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\netbsd-x64
+82 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\netbsd-x64' ]
+83 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\netbsd-arm64
+84 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\netbsd-arm64' ]
+85 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-x64
+86 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-x64' ]
+87 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-s390x
+88 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-s390x' ]
+89 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-riscv64
+90 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-riscv64' ]
+91 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-ppc64
+92 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-ppc64' ]
+93 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-mips64el
+94 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-mips64el' ]
+95 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-loong64
+96 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-loong64' ]
+97 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-ia32
+98 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-ia32' ]
+99 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-arm64
+100 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-arm64' ]
+101 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\linux-arm
+102 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\linux-arm' ]
+103 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\freebsd-x64
+104 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\freebsd-x64' ]
+105 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\freebsd-arm64
+106 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\freebsd-arm64' ]
+107 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\darwin-x64
+108 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\darwin-x64' ]
+109 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\darwin-arm64
+110 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\darwin-arm64' ]
+111 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\android-x64
+112 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\android-x64' ]
+113 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\android-arm64
+114 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\android-arm64' ]
+115 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\android-arm
+116 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\android-arm' ]
+117 verbose reify failed optional dependency D:\quizpulse\node_modules\@esbuild\aix-ppc64
+118 silly reify mark deleted [ 'D:\\quizpulse\\node_modules\\@esbuild\\aix-ppc64' ]
+119 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-x64-musl
+120 silly reify mark deleted [
+120 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-x64-musl'
+120 silly reify ]
+121 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-x64-gnu
+122 silly reify mark deleted [
+122 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-x64-gnu'
+122 silly reify ]
+123 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-riscv64-gnu
+124 silly reify mark deleted [
+124 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-riscv64-gnu'
+124 silly reify ]
+125 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-arm64-musl
+126 silly reify mark deleted [
+126 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-arm64-musl'
+126 silly reify ]
+127 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-arm64-gnu
+128 silly reify mark deleted [
+128 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-arm64-gnu'
+128 silly reify ]
+129 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-linux-arm-gnueabihf
+130 silly reify mark deleted [
+130 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-linux-arm-gnueabihf'
+130 silly reify ]
+131 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-darwin-x64
+132 silly reify mark deleted [
+132 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-darwin-x64'
+132 silly reify ]
+133 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-darwin-arm64
+134 silly reify mark deleted [
+134 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-darwin-arm64'
+134 silly reify ]
+135 verbose reify failed optional dependency D:\quizpulse\node_modules\pdfjs-dist\node_modules\@napi-rs\canvas-android-arm64
+136 silly reify mark deleted [
+136 silly reify   'D:\\quizpulse\\node_modules\\pdfjs-dist\\node_modules\\@napi-rs\\canvas-android-arm64'
+136 silly reify ]
+137 http cache @types/pdf-parse@https://registry.npmjs.org/@types/pdf-parse/-/pdf-parse-1.1.5.tgz 0ms (cache hit)
+138 http cache @types/papaparse@https://registry.npmjs.org/@types/papaparse/-/papaparse-5.5.2.tgz 0ms (cache hit)
+139 http cache @types/nodemailer@https://registry.npmjs.org/@types/nodemailer/-/nodemailer-8.0.2.tgz 0ms (cache hit)
+140 silly tarball no local data for @types/pdf-parse@https://registry.npmjs.org/@types/pdf-parse/-/pdf-parse-1.1.5.tgz. Extracting by manifest.
+141 silly tarball no local data for @types/papaparse@https://registry.npmjs.org/@types/papaparse/-/papaparse-5.5.2.tgz. Extracting by manifest.
+142 silly tarball no local data for @types/nodemailer@https://registry.npmjs.org/@types/nodemailer/-/nodemailer-8.0.2.tgz. Extracting by manifest.
+143 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 490ms
+144 silly audit report {
+144 silly audit report   ws: [
+144 silly audit report     {
+144 silly audit report       id: 1251030,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-37g9-w4hg-h9qr',
+144 silly audit report       title: 'ws: Memory exhaustion DoS via unbounded automatic pong responses',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=8.0.0 <8.23.0',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     }
+144 silly audit report   ],
+144 silly audit report   mongodb: [
+144 silly audit report     {
+144 silly audit report       id: 1252398,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-qmhq-mh7j-xr7c',
+144 silly audit report       title: 'MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain',
+144 silly audit report       severity: 'critical',
+144 silly audit report       vulnerable_versions: '>=3.3.3 <7.8.0',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1252400,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-77w5-j825-v4qm',
+144 silly audit report       title: 'MongoDB Node.js driver timeout can expose other users’ database replies',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=6.11.0 <6.22.0',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1252655,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-c5cf-gf4q-92vj',
+144 silly audit report       title: 'MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=6.7.0 <7.9.0',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     }
+144 silly audit report   ],
+144 silly audit report   next: [
+144 silly audit report     {
+144 silly audit report       id: 1117931,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-8h8q-6873-q5fj',
+144 silly audit report       title: 'Next.js Vulnerable to Denial of Service with Server Components',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118942,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-3g8h-86w9-wvmq',
+144 silly audit report       title: "Next.js's Middleware / Proxy redirects can be cache-poisoned",
+144 silly audit report       severity: 'low',
+144 silly audit report       vulnerable_versions: '>=12.2.0 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118944,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-ffhc-5mcf-pf4q',
+144 silly audit report       title: 'Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=13.4.0 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118946,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-vfv6-92ff-j949',
+144 silly audit report       title: 'Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting',
+144 silly audit report       severity: 'low',
+144 silly audit report       vulnerable_versions: '>=13.4.6 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118948,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-gx5p-jg67-6x7h',
+144 silly audit report       title: 'Next.js has cross-site scripting in beforeInteractive scripts with untrusted input',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118952,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-h64f-5h5j-jqjh',
+144 silly audit report       title: 'Next.js has a Denial of Service in the Image Optimization API',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118954,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-c4j6-fc7j-m34r',
+144 silly audit report       title: 'Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=13.4.13 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118958,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-wfc6-r584-vfw7',
+144 silly audit report       title: 'Next.js vulnerable to cache poisoning in React Server Component responses',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=14.2.0 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1118962,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-36qx-fr4f-26g5',
+144 silly audit report       title: 'Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=12.2.0 <15.5.16',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1112593,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-9g9p-9gw9-jx7f',
+144 silly audit report       title: 'Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.10',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1112653,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-h25m-26qc-wcjf',
+144 silly audit report       title: 'Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.0.8',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1114897,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-ggv3-7p47-pfv8',
+144 silly audit report       title: 'Next.js: HTTP request smuggling in rewrites',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=9.5.0 <15.5.13',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1114940,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-3x4c-7xq6-9pq8',
+144 silly audit report       title: 'Next.js: Unbounded next/image disk cache growth can exhaust storage',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.14',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1116376,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-q4gf-8mx6-v5v3',
+144 silly audit report       title: 'Next.js has a Denial of Service with Server Components',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.15',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124185,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-89xv-2m56-2m9x',
+144 silly audit report       title: 'Next.js: Server-Side Request Forgery in Server Actions on custom servers',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=14.1.1 <15.5.21',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124172,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-m99w-x7hq-7vfj',
+144 silly audit report       title: 'Next.js: Denial of Service in App Router using Server Actions',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124187,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-68g3-v927-f742',
+144 silly audit report       title: 'Next.js: Cache confusion of response bodies for requests with bodies',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124189,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-4633-3j49-mh5q',
+144 silly audit report       title: 'Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124191,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-4c39-4ccg-62r3',
+144 silly audit report       title: 'Next.js: Unbounded Server Action payload in Edge runtime',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124193,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-p9j2-gv94-2wf4',
+144 silly audit report       title: 'Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=12.0.0 <15.5.21',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124197,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-955p-x3mx-jcvp',
+144 silly audit report       title: 'Next.js: Unauthenticated disclosure of internal Server Function endpoints',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1193677,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-p293-qw3h-jr36',
+144 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution on windows-hosted servers',
+144 silly audit report       severity: 'critical',
+144 silly audit report       vulnerable_versions: '>=13.4.0 <15.5.24',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1193733,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-2xp9-vwfh-vxw4',
+144 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used',
+144 silly audit report       severity: 'critical',
+144 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.24',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1242819,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-p3m5-59mp-jv5r',
+144 silly audit report       title: 'Next.js: Denial of Service in App Router using Server Actions',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '>=13.0.0 <=15.5.27',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1242817,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-2464-fhr4-w9xw',
+144 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used',
+144 silly audit report       severity: 'critical',
+144 silly audit report       vulnerable_versions: '>=10.0.0 <=15.5.27',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1248082,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-pc58-hwjq-p385',
+144 silly audit report       title: 'Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '<=15.5.28',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     }
+144 silly audit report   ],
+144 silly audit report   postcss: [
+144 silly audit report     {
+144 silly audit report       id: 1130709,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-fxqj-rqcc-2cmp',
+144 silly audit report       title: 'PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '<=8.5.22',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1117015,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-qx2v-qp2m-jg93',
+144 silly audit report       title: 'PostCSS has XSS via Unescaped </style> in its CSS Stringify Output',
+144 silly audit report       severity: 'moderate',
+144 silly audit report       vulnerable_versions: '<8.5.10',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1124252,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-6g55-p6wh-862q',
+144 silly audit report       title: 'PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '<=8.5.11',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     },
+144 silly audit report     {
+144 silly audit report       id: 1139510,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-r28c-9q8g-f849',
+144 silly audit report       title: 'PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '<=8.5.17',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     }
+144 silly audit report   ],
+144 silly audit report   zod: [
+144 silly audit report     {
+144 silly audit report       id: 1243066,
+144 silly audit report       url: 'https://github.com/advisories/GHSA-mrhx-c7xc-m3w5',
+144 silly audit report       title: 'Zod can exhaust memory while validating oversized constrained collections',
+144 silly audit report       severity: 'high',
+144 silly audit report       vulnerable_versions: '<4.6.6',
+144 silly audit report       cwe: [Array],
+144 silly audit report       cvss: [Object]
+144 silly audit report     }
+144 silly audit report   ]
+144 silly audit report }
+145 silly packumentCache corgi:https://registry.npmjs.org/ws cache-miss
+146 silly packumentCache corgi:https://registry.npmjs.org/mongodb cache-miss
+147 silly packumentCache corgi:https://registry.npmjs.org/next cache-miss
+148 silly packumentCache corgi:https://registry.npmjs.org/postcss cache-miss
+149 silly packumentCache corgi:https://registry.npmjs.org/zod cache-miss
+150 http cache https://registry.npmjs.org/ws 100ms (cache hit)
+151 silly packumentCache corgi:https://registry.npmjs.org/ws set size:220758 disposed:false
+152 http fetch GET 200 https://registry.npmjs.org/@types/pdf-parse/-/pdf-parse-1.1.5.tgz 562ms (cache miss)
+153 http cache https://registry.npmjs.org/zod 102ms (cache hit)
+154 silly packumentCache corgi:https://registry.npmjs.org/zod set size:1153467 disposed:false
+155 http cache https://registry.npmjs.org/mongodb 135ms (cache hit)
+156 silly packumentCache corgi:https://registry.npmjs.org/mongodb set size:2160069 disposed:false
+157 http cache https://registry.npmjs.org/next 261ms (cache hit)
+158 silly packumentCache corgi:https://registry.npmjs.org/next set size:25822546 disposed:false
+159 http cache https://registry.npmjs.org/postcss 3329ms (cache hit)
+160 silly packumentCache corgi:https://registry.npmjs.org/postcss set size:363656 disposed:false
+161 silly packumentCache corgi:https://registry.npmjs.org/engine.io-client cache-miss
+162 http fetch GET 200 https://registry.npmjs.org/@types/papaparse/-/papaparse-5.5.2.tgz 3855ms (cache miss)
+163 http cache https://registry.npmjs.org/engine.io-client 48ms (cache hit)
+164 silly packumentCache corgi:https://registry.npmjs.org/engine.io-client set size:226274 disposed:false
+165 silly packumentCache corgi:https://registry.npmjs.org/mongoose cache-miss
+166 http cache https://registry.npmjs.org/mongoose 46ms (cache hit)
+167 silly packumentCache corgi:https://registry.npmjs.org/mongoose set size:1729420 disposed:false
+168 silly packumentCache corgi:https://registry.npmjs.org/openai cache-miss
+169 http cache https://registry.npmjs.org/openai 75ms (cache hit)
+170 silly packumentCache corgi:https://registry.npmjs.org/openai set size:403021 disposed:false
+171 silly packumentCache corgi:https://registry.npmjs.org/socket.io-client cache-miss
+172 http cache https://registry.npmjs.org/socket.io-client 24ms (cache hit)
+173 silly packumentCache corgi:https://registry.npmjs.org/socket.io-client set size:196251 disposed:false
+174 http fetch GET 200 https://registry.npmjs.org/@types/nodemailer/-/nodemailer-8.0.2.tgz 4637ms (cache miss)
+175 silly ADD node_modules/@types/pdf-parse
+176 silly ADD node_modules/@types/papaparse
+177 silly ADD node_modules/@types/nodemailer
+178 silly ADD
+179 silly ADD
+180 silly ADD
+181 silly ADD
+182 silly ADD
+183 silly ADD
+184 silly ADD
+185 silly ADD
+186 silly ADD
+187 silly ADD
+188 silly ADD
+189 silly ADD
+190 silly ADD
+191 silly ADD
+192 silly ADD
+193 silly ADD
+194 silly ADD
+195 silly ADD
+196 silly ADD
+197 silly ADD
+198 silly ADD
+199 silly ADD
+200 silly ADD
+201 silly ADD
+202 silly ADD
+203 silly ADD
+204 silly ADD
+205 silly ADD
+206 silly ADD
+207 silly ADD
+208 silly ADD
+209 silly ADD
+210 silly ADD
+211 silly ADD
+212 silly ADD
+213 silly ADD
+214 silly ADD
+215 silly ADD
+216 silly ADD
+217 silly ADD
+218 silly ADD
+219 silly ADD
+220 silly ADD
+221 silly ADD
+222 silly ADD
+223 silly ADD
+224 silly ADD
+225 silly ADD
+226 silly ADD
+227 silly ADD
+228 silly ADD
+229 silly ADD
+230 silly ADD
+231 verbose cwd D:\quizpulse
+232 verbose os Windows_NT 10.0.26300
+233 verbose node v22.24.0
+234 verbose npm  v10.9.9
+235 verbose exit 0
+236 info ok

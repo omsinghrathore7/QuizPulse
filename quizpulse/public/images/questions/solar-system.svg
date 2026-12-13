@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" rx="28" fill="#090D24"/>
+  <g fill="#FFFFFF" opacity="0.75">
+    <circle cx="95" cy="80" r="2.5"/><circle cx="220" cy="120" r="2"/><circle cx="670" cy="75" r="3"/>
+    <circle cx="720" cy="210" r="2"/><circle cx="140" cy="360" r="2.5"/><circle cx="610" cy="410" r="2.5"/>
+    <circle cx="490" cy="95" r="2"/><circle cx="330" cy="430" r="2"/>
+  </g>
+  <!-- Sun -->
+  <circle cx="160" cy="250" r="82" fill="#F59E0B"/>
+  <circle cx="160" cy="250" r="106" fill="#FDE047" opacity="0.2"/>
+  <!-- Orbits -->
+  <circle cx="160" cy="250" r="190" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 8"/>
+  <circle cx="160" cy="250" r="300" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 8"/>
+  <circle cx="160" cy="250" r="440" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 8"/>
+  <!-- Earth -->
+  <circle cx="348" cy="220" r="26" fill="#2563EB"/>
+  <path d="M336 212 Q350 205 362 218 Q350 232 336 226 Z" fill="#22C55E"/>
+  <!-- Saturn -->
+  <g transform="translate(560 270)">
+    <ellipse rx="88" ry="22" fill="none" stroke="#FDE68A" stroke-width="10" transform="rotate(-18)"/>
+    <circle r="44" fill="#D97706"/>
+  </g>
+</svg>

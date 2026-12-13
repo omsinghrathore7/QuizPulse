@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="28" fill="url(#bg)"/>
+  <circle cx="660" cy="110" r="85" fill="#38BDF8" opacity="0.16"/>
+  <circle cx="130" cy="400" r="110" fill="#34D399" opacity="0.14"/>
+  <!-- Erlenmeyer Flask -->
+  <path d="M270 110 H350 V185 L430 355 C442 380 424 408 396 408 H224 C196 408 178 380 190 355 L270 185 Z" fill="#1E293B" stroke="#93C5FD" stroke-width="8"/>
+  <path d="M214 315 H406 L422 352 C431 372 417 396 394 396 H226 C203 396 189 372 198 352 Z" fill="#10B981" opacity="0.88"/>
+  <circle cx="290" cy="280" r="11" fill="#A7F3D0"/>
+  <circle cx="330" cy="245" r="8" fill="#A7F3D0"/>
+  <circle cx="308" cy="348" r="14" fill="#6EE7B7"/>
+  <!-- Atom Orbit -->
+  <g transform="translate(540 250)" stroke="#60A5FA" stroke-width="5" fill="none">
+    <ellipse rx="115" ry="42" transform="rotate(30)"/>
+    <ellipse rx="115" ry="42" transform="rotate(-30)"/>
+    <ellipse rx="115" ry="42" transform="rotate(90)"/>
+    <circle r="18" fill="#FBBF24" stroke="none"/>
+  </g>
+</svg>

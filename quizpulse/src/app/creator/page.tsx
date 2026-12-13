@@ -1,0 +1,19 @@
+'use client';
+
+import React, { Suspense } from 'react';
+import { Loader2 } from 'lucide-react';
+import { QuizCreatorStudio } from '@/components/QuizCreatorStudio';
+
+export default function CreatorPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-screen items-center justify-center bg-[#F5F5F7]">
+          <Loader2 className="h-9 w-9 animate-spin text-kahoot-purple" />
+        </div>
+      }
+    >
+      <QuizCreatorStudio />
+    </Suspense>
+  );
+}
