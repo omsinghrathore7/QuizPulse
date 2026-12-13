@@ -472,18 +472,20 @@ export default function HostLivePage() {
           phase="countdown"
           className="flex min-h-screen flex-col items-center justify-center p-6 text-center text-white"
         >
-          <p className="text-sm font-extrabold uppercase tracking-widest text-purple-200">
-            Get Ready
-          </p>
-          <motion.div
-            key={countdownNum}
-            initial={{ scale: 0.4, opacity: 0 }}
-            animate={{ scale: 1.15, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 220 }}
-            className="mt-6 flex h-36 w-36 items-center justify-center rounded-full bg-white text-6xl font-black text-kahoot-purple shadow-2xl"
-          >
-            {countdownNum}
-          </motion.div>
+          <div className="flex flex-1 flex-col items-center justify-center">
+            <p className="text-sm font-extrabold uppercase tracking-widest text-purple-200">
+              Get Ready
+            </p>
+            <motion.div
+              key={countdownNum}
+              initial={{ scale: 0.4, opacity: 0 }}
+              animate={{ scale: 1.15, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 220 }}
+              className="mt-6 flex h-36 w-36 items-center justify-center rounded-full bg-white text-6xl font-black text-kahoot-purple shadow-2xl"
+            >
+              {countdownNum}
+            </motion.div>
+          </div>
         </StageBackground3D>
       )}
 

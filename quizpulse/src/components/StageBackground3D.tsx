@@ -31,6 +31,11 @@ export function StageBackground3D({
       ? DEFAULT_CLASSROOM_BG_URL
       : '');
 
+  const innerJustify = className.includes('justify-center')
+    ? 'justify-center'
+    : 'justify-between';
+  const innerItems = className.includes('items-center') ? 'items-center' : '';
+
   return (
     <div
       className={`relative overflow-hidden ${className}`}
@@ -44,7 +49,9 @@ export function StageBackground3D({
           : { backgroundImage: preset.gradient }
       }
     >
-      <div className="relative z-10 flex min-h-full w-full flex-1 flex-col justify-between">
+      <div
+        className={`relative z-10 flex min-h-full w-full flex-1 flex-col ${innerJustify} ${innerItems}`}
+      >
         {children}
       </div>
     </div>
