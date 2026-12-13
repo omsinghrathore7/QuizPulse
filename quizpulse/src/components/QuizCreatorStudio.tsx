@@ -220,6 +220,7 @@ export function QuizCreatorStudio() {
   const [rightTab, setRightTab] = useState<'themes' | 'properties' | 'ai_chat' | null>(
     'properties'
   );
+  const [chatExpanded, setChatExpanded] = useState(false);
   const [aiChatMessages, setAiChatMessages] = useState<AiChatMessage[]>([]);
   const [generatingAiImage, setGeneratingAiImage] = useState(false);
   const [defaultMediaCategory, setDefaultMediaCategory] = useState<string>('All');
@@ -1240,7 +1241,11 @@ export function QuizCreatorStudio() {
               onClick={() => setRightTab(null)}
               className="fixed inset-0 top-14 z-30 bg-slate-950/40 backdrop-blur-[1px] lg:hidden"
             />
-            <aside className="fixed inset-y-14 right-14 z-40 flex w-[min(22rem,calc(100vw-3.75rem))] shrink-0 flex-col overflow-hidden border-l border-slate-200 bg-white p-4 shadow-2xl sm:right-16 lg:static lg:z-auto lg:w-80 lg:shadow-none">
+            <aside
+              className={`fixed inset-y-14 right-14 z-40 flex w-[min(23rem,calc(100vw-3.75rem))] shrink-0 flex-col overflow-hidden border-l border-slate-200 bg-white p-4 shadow-2xl transition-all duration-200 sm:right-16 lg:static lg:z-auto lg:shadow-none ${
+                rightTab === 'ai_chat' && chatExpanded ? 'lg:w-[34rem]' : 'lg:w-80'
+              }`}
+            >
               <div className="mb-3 flex shrink-0 items-center justify-between border-b border-slate-100 pb-2">
                 <span className="text-sm font-black text-slate-900">
                   {rightTab === 'themes'
@@ -1271,6 +1276,8 @@ export function QuizCreatorStudio() {
                     handleGenerateAiImageForQuestion(activeIndex, promptTxt)
                   }
                   generatingImage={generatingAiImage}
+                  isExpanded={chatExpanded}
+                  onToggleExpand={() => setChatExpanded((v) => !v)}
                 />
               </div>
             ) : rightTab === 'themes' ? (

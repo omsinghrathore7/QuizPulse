@@ -1,15 +1,29 @@
 import mongoose, { Document, Model, Schema } from 'mongoose';
 
+export type RagSupportedFileType =
+  | 'pdf'
+  | 'doc'
+  | 'docx'
+  | 'txt'
+  | 'md'
+  | 'csv'
+  | 'xls'
+  | 'xlsx'
+  | 'ppt'
+  | 'pptx'
+  | 'image';
+
 export interface IRagDocument extends Document {
   ownerId: string;
   filename: string;
-  fileType: 'pdf' | 'docx' | 'txt';
+  fileType: RagSupportedFileType;
   sizeBytes: number;
   pageCount: number;
   chunkCount: number;
   totalChars: number;
   vectorDimensions: number;
   previewText: string;
+  previewImageDataUrl?: string;
   status: 'processing' | 'ready' | 'failed';
   createdAt: Date;
   updatedAt: Date;
@@ -30,7 +44,7 @@ const RagDocumentSchema = new Schema<IRagDocument>(
     },
     fileType: {
       type: String,
-      enum: ['pdf', 'docx', 'txt'],
+      enum: ['pdf', 'doc', 'docx', 'txt', 'md', 'csv', 'xls', 'xlsx', 'ppt', 'pptx', 'image'],
       required: true,
     },
     sizeBytes: {
@@ -54,6 +68,10 @@ const RagDocumentSchema = new Schema<IRagDocument>(
       default: 768,
     },
     previewText: {
+      type: String,
+      default: '',
+    },
+    previewImageDataUrl: {
       type: String,
       default: '',
     },

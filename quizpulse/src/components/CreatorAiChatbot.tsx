@@ -1,21 +1,30 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import {
-  BookOpen,
   Bot,
   Check,
+  Copy,
   Edit3,
   Eraser,
   Eye,
   FileText,
+  Globe,
+  History,
   Image as ImageIcon,
   Loader2,
+  Maximize2,
   MessageSquarePlus,
+  Minimize2,
+  Paperclip,
+  Pencil,
+  RotateCcw,
+  Search,
   Send,
   Sparkles,
   Trash2,
-  Upload,
   Wand2,
   X,
 } from 'lucide-react';
@@ -24,13 +33,14 @@ import {
   clearRagConversationMessages,
   createRagConversation,
   deleteRagConversation,
-  deleteRagDocument,
   fetchRagConversation,
   fetchRagConversations,
   fetchRagDocumentDetail,
   fetchRagDocuments,
+  removeRagDocument,
+  renameRagConversation,
   streamRagChat,
-  uploadRagDocument,
+  uploadRagDocuments,
   type RagChunkPreview,
   type RagConversationSummary,
   type RagDocumentDetail,
@@ -60,14 +70,78 @@ interface CreatorAiChatbotProps {
   ) => void;
   onGenerateAiImageForActive: (customPrompt?: string) => Promise<void>;
   generatingImage?: boolean;
+  isExpanded?: boolean;
+  onToggleExpand?: () => void;
 }
 
-const QUICK_PROMPTS = [
+const COPILOT_QUICK_PROMPTS = [
   'Make this question slightly harder with tricky distractors',
   'Rewrite as a real-world practical scenario',
   'Simplify wording and shorten all answer options',
   'Add 1 related bonus question',
 ];
+
+const GENERAL_STARTER_PROMPTS = [
+  'Explain dynamic programming with a short Python example',
+  'Write a clean SQL query to find top 3 scores per class',
+  'Solve the quadratic equation 2x² - 5x - 3 = 0 step-by-step',
+  'Give me 5 creative warm-up ideas for a science quiz',
+];
+
+function CodeBlockRenderer({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: React.ReactNode;
+}) {
+  const [copiedCode, setCopiedCode] = useState(false);
+  const rawCode = String(children || '').replace(/\n$/, '');
+  const match = /language-([a-zA-Z0-9_-]+)/.exec(className || '');
+  const isBlock = Boolean(match) || rawCode.includes('\n');
+
+  if (!isBlock) {
+    return (
+      <code className="rounded bg-slate-200/80 px-1 py-0.5 font-mono text-[11px] font-semibold text-slate-900">
+        {children}
+      </code>
+    );
+  }
+
+  const langLabel = match?.[1] || 'code';
+
+  return (
+    <div className="my-2 overflow-hidden rounded-xl border border-slate-700 bg-slate-950 text-slate-100 shadow-sm">
+      <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+        <span>{langLabel}</span>
+        <button
+          type="button"
+          onClick={() => {
+            void navigator.clipboard?.writeText(rawCode);
+            setCopiedCode(true);
+            setTimeout(() => setCopiedCode(false), 1600);
+          }}
+          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-200 hover:bg-slate-800"
+        >
+          {copiedCode ? (
+            <>
+              <Check className="h-3 w-3 text-emerald-400" />
+              <span>Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3 w-3" />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-relaxed">
+        <code>{rawCode}</code>
+      </pre>
+    </div>
+  );
+}
 
 export function CreatorAiChatbot({
   questions,
@@ -78,10 +152,12 @@ export function CreatorAiChatbot({
   onApplyModification,
   onGenerateAiImageForActive,
   generatingImage = false,
+  isExpanded = false,
+  onToggleExpand,
 }: CreatorAiChatbotProps) {
-  const [chatMode, setChatMode] = useState<'copilot' | 'rag'>('rag');
+  const [chatMode, setChatMode] = useState<'rag' | 'copilot'>('rag');
 
-  // --- Existing Quiz Modification Copilot State ---
+  // --- Quiz Copilot State (preserved intact) ---
   const [input, setInput] = useState('');
   const [scope, setScope] = useState<'selected' | 'all'>('selected');
   const [agent, setAgent] = useState<AiAgentId>('gemini');
@@ -89,7 +165,7 @@ export function CreatorAiChatbot({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
 
-  // --- RAG Document & Conversation State ---
+  // --- ChatGPT-Style Smart AI + Optional RAG State ---
   const [docs, setDocs] = useState<RagDocumentSummary[]>([]);
   const [selectedDocIds, setSelectedDocIds] = useState<string[]>([]);
   const [docsLoading, setDocsLoading] = useState(false);
@@ -100,54 +176,54 @@ export function CreatorAiChatbot({
   } | null>(null);
   const [loadingDocPreview, setLoadingDocPreview] = useState(false);
 
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historySearch, setHistorySearch] = useState('');
   const [conversations, setConversations] = useState<RagConversationSummary[]>([]);
   const [activeConvoId, setActiveConvoId] = useState<string>('');
-  const [ragMessages, setRagMessages] = useState<RagMessageItem[]>([]);
-  const [ragInput, setRagInput] = useState('');
-  const [ragStreaming, setRagStreaming] = useState(false);
-  const [ragError, setRagError] = useState('');
+  const [renamingConvoId, setRenamingConvoId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState('');
+
+  const [assistantMessages, setAssistantMessages] = useState<RagMessageItem[]>([]);
+  const [assistantInput, setAssistantInput] = useState('');
+  const [assistantStreaming, setAssistantStreaming] = useState(false);
+  const [assistantError, setAssistantError] = useState('');
+  const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const [expandedCitations, setExpandedCitations] = useState<Record<string, boolean>>({});
 
   const endRef = useRef<HTMLDivElement | null>(null);
-  const ragFileInputRef = useRef<HTMLInputElement | null>(null);
-  const ragAbortRef = useRef<AbortController | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
-  const loadRagWorkspace = useCallback(async () => {
+  const loadWorkspace = useCallback(async () => {
     setDocsLoading(true);
     try {
       const [loadedDocs, loadedConvos] = await Promise.all([
         fetchRagDocuments(),
-        fetchRagConversations(),
+        fetchRagConversations(historySearch),
       ]);
       setDocs(loadedDocs);
       setConversations(loadedConvos);
-      if (loadedConvos.length > 0 && !activeConvoId) {
-        const latest = loadedConvos[0];
-        setActiveConvoId(latest._id);
-        const detail = await fetchRagConversation(latest._id);
-        setRagMessages(detail.messages || []);
-      }
     } catch (err) {
-      setRagError(
-        err instanceof Error ? err.message : 'Unable to load RAG workspace.'
+      setAssistantError(
+        err instanceof Error ? err.message : 'Could not load assistant workspace.'
       );
     } finally {
       setDocsLoading(false);
     }
-  }, [activeConvoId]);
+  }, [historySearch]);
 
   useEffect(() => {
     if (chatMode === 'rag') {
-      void loadRagWorkspace();
+      void loadWorkspace();
     }
-  }, [chatMode, loadRagWorkspace]);
+  }, [chatMode, loadWorkspace]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages, ragMessages, sending, ragStreaming]);
+  }, [messages, assistantMessages, sending, assistantStreaming]);
 
-  // --- Quiz Copilot Submit (preserved intact) ---
-  async function submitPrompt(promptOverride?: string) {
+  // --- Quiz Copilot Submit ---
+  async function submitCopilotPrompt(promptOverride?: string) {
     const instruction = (promptOverride ?? input).trim();
     if (!instruction || sending) return;
 
@@ -181,7 +257,7 @@ export function CreatorAiChatbot({
     }
 
     setInput('');
-    const wasModifyingSentPrompt = Boolean(editingMsgId);
+    const wasModified = Boolean(editingMsgId);
     setEditingMsgId(null);
     setSending(true);
 
@@ -203,9 +279,7 @@ export function CreatorAiChatbot({
         }),
       });
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'AI modification request failed.');
-      }
+      if (!res.ok) throw new Error(data.error || 'AI modification request failed.');
 
       onApplyModification(data.operation, data.updatedQuestions || []);
 
@@ -214,7 +288,7 @@ export function CreatorAiChatbot({
         {
           id: `a-${Date.now()}`,
           role: 'assistant',
-          content: `${wasModifyingSentPrompt ? '[Re-run with modified prompt] ' : ''}${data.assistantReply || 'Question updated!'}`,
+          content: `${wasModified ? '[Re-run with modified prompt] ' : ''}${data.assistantReply || 'Question updated!'}`,
           providerBadge: data.provider || 'AI',
         },
       ]);
@@ -225,25 +299,21 @@ export function CreatorAiChatbot({
     }
   }
 
-  // --- RAG Document Handlers ---
-  async function handleRagUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
+  // --- Multi-Format Document Upload & Management ---
+  async function handleFileAttach(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files || []);
     e.target.value = '';
-    if (!file) return;
+    if (files.length === 0) return;
 
-    const lower = file.name.toLowerCase();
-    if (!lower.endsWith('.pdf') && !lower.endsWith('.docx') && !lower.endsWith('.txt')) {
-      setRagError('Only PDF, DOCX, and TXT files are supported for RAG indexing.');
-      return;
-    }
-
-    setRagError('');
+    setAssistantError('');
     setUploadingDoc(true);
     try {
-      const created = await uploadRagDocument(file);
-      setDocs((prev) => [created, ...prev]);
+      const added = await uploadRagDocuments(files);
+      setDocs((prev) => [...added, ...prev]);
     } catch (err) {
-      setRagError(err instanceof Error ? err.message : 'Document upload failed.');
+      setAssistantError(
+        err instanceof Error ? err.message : 'File upload failed.'
+      );
     } finally {
       setUploadingDoc(false);
     }
@@ -251,54 +321,59 @@ export function CreatorAiChatbot({
 
   async function handleViewDocument(id: string) {
     setLoadingDocPreview(true);
-    setRagError('');
+    setAssistantError('');
     try {
       const detail = await fetchRagDocumentDetail(id);
       setViewingDoc(detail);
     } catch (err) {
-      setRagError(err instanceof Error ? err.message : 'Could not view document.');
+      setAssistantError(
+        err instanceof Error ? err.message : 'Could not view file.'
+      );
     } finally {
       setLoadingDocPreview(false);
     }
   }
 
   async function handleDeleteDocument(id: string) {
-    setRagError('');
+    setAssistantError('');
     try {
-      await deleteRagDocument(id);
+      await removeRagDocument(id);
       setDocs((prev) => prev.filter((d) => d._id !== id));
       setSelectedDocIds((prev) => prev.filter((x) => x !== id));
       if (viewingDoc?.document._id === id) setViewingDoc(null);
     } catch (err) {
-      setRagError(err instanceof Error ? err.message : 'Could not delete document.');
+      setAssistantError(
+        err instanceof Error ? err.message : 'Could not delete file.'
+      );
     }
   }
 
-  // --- RAG Conversation Handlers ---
+  // --- Conversation History Management ---
   async function handleSelectConversation(id: string) {
     setActiveConvoId(id);
-    setRagError('');
+    setAssistantError('');
+    setHistoryOpen(false);
     if (!id) {
-      setRagMessages([]);
+      setAssistantMessages([]);
       return;
     }
     try {
       const detail = await fetchRagConversation(id);
-      setRagMessages(detail.messages || []);
+      setAssistantMessages(detail.messages || []);
     } catch (err) {
-      setRagError(
-        err instanceof Error ? err.message : 'Failed to switch conversation.'
+      setAssistantError(
+        err instanceof Error ? err.message : 'Failed to load conversation.'
       );
     }
   }
 
-  async function handleNewConversation() {
-    setRagError('');
+  async function handleNewChat() {
+    setAssistantError('');
+    abortRef.current?.abort();
+    setAssistantStreaming(false);
+    setHistoryOpen(false);
     try {
-      const created = await createRagConversation(
-        'New Document Chat',
-        selectedDocIds
-      );
+      const created = await createRagConversation('New Chat', selectedDocIds);
       setConversations((prev) => [
         {
           _id: created._id,
@@ -310,104 +385,143 @@ export function CreatorAiChatbot({
         ...prev,
       ]);
       setActiveConvoId(created._id);
-      setRagMessages([]);
+      setAssistantMessages([]);
     } catch (err) {
-      setRagError(err instanceof Error ? err.message : 'Could not start new chat.');
+      setAssistantError(
+        err instanceof Error ? err.message : 'Could not start new chat.'
+      );
+    }
+  }
+
+  async function handleRenameSubmit(id: string) {
+    const trimmed = renameDraft.trim();
+    if (!trimmed) {
+      setRenamingConvoId(null);
+      return;
+    }
+    try {
+      const updated = await renameRagConversation(id, trimmed);
+      setConversations((prev) =>
+        prev.map((c) => (c._id === id ? { ...c, title: updated.title } : c))
+      );
+    } catch (err) {
+      setAssistantError(
+        err instanceof Error ? err.message : 'Rename failed.'
+      );
+    } finally {
+      setRenamingConvoId(null);
     }
   }
 
   async function handleClearChat() {
-    setRagError('');
+    setAssistantError('');
     if (!activeConvoId) {
-      setRagMessages([]);
+      setAssistantMessages([]);
       return;
     }
     try {
       await clearRagConversationMessages(activeConvoId);
-      setRagMessages([]);
+      setAssistantMessages([]);
       setConversations((prev) =>
         prev.map((c) => (c._id === activeConvoId ? { ...c, messageCount: 0 } : c))
       );
     } catch (err) {
-      setRagError(err instanceof Error ? err.message : 'Could not clear chat.');
-    }
-  }
-
-  async function handleDeleteConversation() {
-    if (!activeConvoId) return;
-    setRagError('');
-    try {
-      const deletingId = activeConvoId;
-      await deleteRagConversation(deletingId);
-      const nextList = conversations.filter((c) => c._id !== deletingId);
-      setConversations(nextList);
-      if (nextList.length > 0) {
-        setActiveConvoId(nextList[0]._id);
-        const detail = await fetchRagConversation(nextList[0]._id);
-        setRagMessages(detail.messages || []);
-      } else {
-        setActiveConvoId('');
-        setRagMessages([]);
-      }
-    } catch (err) {
-      setRagError(
-        err instanceof Error ? err.message : 'Could not delete conversation.'
+      setAssistantError(
+        err instanceof Error ? err.message : 'Could not clear chat.'
       );
     }
   }
 
-  async function submitRagQuery(e?: React.FormEvent) {
-    if (e) e.preventDefault();
-    const promptText = ragInput.trim();
-    if (!promptText || ragStreaming) return;
+  async function handleDeleteConversation(targetId: string) {
+    setAssistantError('');
+    try {
+      await deleteRagConversation(targetId);
+      const remaining = conversations.filter((c) => c._id !== targetId);
+      setConversations(remaining);
+      if (activeConvoId === targetId) {
+        if (remaining.length > 0) {
+          setActiveConvoId(remaining[0]._id);
+          const detail = await fetchRagConversation(remaining[0]._id);
+          setAssistantMessages(detail.messages || []);
+        } else {
+          setActiveConvoId('');
+          setAssistantMessages([]);
+        }
+      }
+    } catch (err) {
+      setAssistantError(
+        err instanceof Error ? err.message : 'Could not delete chat.'
+      );
+    }
+  }
 
-    setRagError('');
-    setRagInput('');
+  async function runAssistantStream(params: {
+    promptText: string;
+    regenerate?: boolean;
+  }) {
+    if (assistantStreaming) return;
+    setAssistantError('');
 
-    const tempUserId = `u-rag-${Date.now()}`;
-    const tempAiId = `a-rag-${Date.now() + 1}`;
-    setRagMessages((prev) => [
-      ...prev,
-      { id: tempUserId, role: 'user', content: promptText },
-      { id: tempAiId, role: 'assistant', content: '', sources: [] },
-    ]);
+    const tempAiId = `a-smart-${Date.now() + 1}`;
+    if (params.regenerate) {
+      setAssistantMessages((prev) => {
+        const copy = [...prev];
+        while (copy.length > 0 && copy[copy.length - 1].role === 'assistant') {
+          copy.pop();
+        }
+        return [
+          ...copy,
+          { id: tempAiId, role: 'assistant', content: '', sources: [] },
+        ];
+      });
+    } else {
+      const tempUserId = `u-smart-${Date.now()}`;
+      setAssistantMessages((prev) => [
+        ...prev,
+        { id: tempUserId, role: 'user', content: params.promptText },
+        { id: tempAiId, role: 'assistant', content: '', sources: [] },
+      ]);
+    }
 
     const controller = new AbortController();
-    ragAbortRef.current = controller;
-    setRagStreaming(true);
+    abortRef.current = controller;
+    setAssistantStreaming(true);
 
     try {
       await streamRagChat({
-        query: promptText,
+        query: params.promptText,
         conversationId: activeConvoId || undefined,
         documentIds: selectedDocIds,
+        regenerate: params.regenerate,
         signal: controller.signal,
         onMeta: (meta) => {
-          if (!activeConvoId || activeConvoId !== meta.conversationId) {
-            setActiveConvoId(meta.conversationId);
-            setConversations((prev) => {
-              const exists = prev.some((c) => c._id === meta.conversationId);
-              if (exists) {
-                return prev.map((c) =>
-                  c._id === meta.conversationId
-                    ? { ...c, title: meta.conversationTitle }
-                    : c
-                );
-              }
-              return [
-                {
-                  _id: meta.conversationId,
-                  title: meta.conversationTitle,
-                  documentIds: selectedDocIds,
-                  messageCount: 1,
-                  updatedAt: new Date().toISOString(),
-                },
-                ...prev,
-              ];
-            });
-          }
+          setActiveConvoId(meta.conversationId);
+          setConversations((prev) => {
+            const exists = prev.some((c) => c._id === meta.conversationId);
+            if (exists) {
+              return prev.map((c) =>
+                c._id === meta.conversationId
+                  ? {
+                      ...c,
+                      title: meta.conversationTitle,
+                      messageCount: c.messageCount + (params.regenerate ? 0 : 2),
+                    }
+                  : c
+              );
+            }
+            return [
+              {
+                _id: meta.conversationId,
+                title: meta.conversationTitle,
+                documentIds: selectedDocIds,
+                messageCount: 2,
+                updatedAt: new Date().toISOString(),
+              },
+              ...prev,
+            ];
+          });
 
-          setRagMessages((prev) =>
+          setAssistantMessages((prev) =>
             prev.map((m) =>
               m.id === tempAiId
                 ? {
@@ -419,67 +533,120 @@ export function CreatorAiChatbot({
             )
           );
         },
+        onMode: (mode) => {
+          setAssistantMessages((prev) =>
+            prev.map((m) => (m.id === tempAiId ? { ...m, mode } : m))
+          );
+        },
         onToken: (chunk) => {
-          setRagMessages((prev) =>
+          setAssistantMessages((prev) =>
             prev.map((m) =>
               m.id === tempAiId ? { ...m, content: m.content + chunk } : m
             )
           );
         },
-        onDone: (model) => {
-          setRagMessages((prev) =>
-            prev.map((m) => (m.id === tempAiId ? { ...m, model } : m))
+        onDone: (model, mode) => {
+          setAssistantMessages((prev) =>
+            prev.map((m) =>
+              m.id === tempAiId
+                ? { ...m, model, ...(mode ? { mode } : {}) }
+                : m
+            )
           );
         },
       });
     } catch (err) {
       if ((err as Error)?.name !== 'AbortError') {
-        const msg =
-          err instanceof Error ? err.message : 'Streaming RAG chat failed.';
-        setRagError(msg);
-        setRagMessages((prev) =>
+        setAssistantError(
+          err instanceof Error ? err.message : 'Streaming failed.'
+        );
+        setAssistantMessages((prev) =>
           prev.filter((m) => !(m.id === tempAiId && !m.content))
         );
       }
     } finally {
-      setRagStreaming(false);
-      ragAbortRef.current = null;
+      setAssistantStreaming(false);
+      abortRef.current = null;
     }
   }
 
+  function handleSendAssistant(e?: React.FormEvent, overridePrompt?: string) {
+    if (e) e.preventDefault();
+    const promptText = (overridePrompt ?? assistantInput).trim();
+    if (!promptText || assistantStreaming) return;
+    if (!overridePrompt) setAssistantInput('');
+    void runAssistantStream({ promptText });
+  }
+
+  function handleRegenerateLast() {
+    if (assistantStreaming || !activeConvoId) return;
+    const lastUser = [...assistantMessages]
+      .reverse()
+      .find((m) => m.role === 'user');
+    if (!lastUser) return;
+    void runAssistantStream({
+      promptText: lastUser.content,
+      regenerate: true,
+    });
+  }
+
+  const lastAssistantIdx = (() => {
+    for (let i = assistantMessages.length - 1; i >= 0; i--) {
+      if (assistantMessages[i].role === 'assistant') return i;
+    }
+    return -1;
+  })();
+
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {/* Mode Switcher Preserving Existing Compact Drawer Header */}
-      <div className="mb-2.5 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-[11px] font-extrabold">
-        <button
-          type="button"
-          onClick={() => setChatMode('rag')}
-          className={`flex items-center justify-center gap-1 rounded-lg py-1.5 transition ${
-            chatMode === 'rag'
-              ? 'bg-white text-kahoot-purple shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          <BookOpen className="h-3.5 w-3.5" />
-          <span>Doc RAG Chat</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setChatMode('copilot')}
-          className={`flex items-center justify-center gap-1 rounded-lg py-1.5 transition ${
-            chatMode === 'copilot'
-              ? 'bg-white text-kahoot-purple shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          <Wand2 className="h-3.5 w-3.5" />
-          <span>Quiz Copilot</span>
-        </button>
+      {/* Top Mode Switcher + Expand Toggle */}
+      <div className="mb-2 flex shrink-0 items-center gap-1.5">
+        <div className="grid flex-1 grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-[11px] font-extrabold">
+          <button
+            type="button"
+            onClick={() => setChatMode('rag')}
+            className={`flex items-center justify-center gap-1 rounded-lg py-1.5 transition ${
+              chatMode === 'rag'
+                ? 'bg-white text-kahoot-purple shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>AI Assistant</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setChatMode('copilot')}
+            className={`flex items-center justify-center gap-1 rounded-lg py-1.5 transition ${
+              chatMode === 'copilot'
+                ? 'bg-white text-kahoot-purple shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Wand2 className="h-3.5 w-3.5" />
+            <span>Quiz Copilot</span>
+          </button>
+        </div>
+
+        {onToggleExpand && (
+          <button
+            type="button"
+            onClick={onToggleExpand}
+            title={isExpanded ? 'Compact sidebar' : 'Expand wide view'}
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 lg:inline-flex"
+          >
+            {isExpanded ? (
+              <Minimize2 className="h-3.5 w-3.5" />
+            ) : (
+              <Maximize2 className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
       </div>
 
       {chatMode === 'copilot' ? (
         <>
-          {/* Scope & Model Bar */}
+          {/* QUIZ COPILOT (Preserved Intact) */}
           <div className="space-y-2 border-b border-slate-100 pb-3">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-[11px] font-extrabold">
@@ -543,7 +710,6 @@ export function CreatorAiChatbot({
             </button>
           </div>
 
-          {/* Chat Messages Feed */}
           <div className="flex-1 space-y-3 overflow-y-auto py-3 pr-1">
             {messages.length === 0 ? (
               <div className="rounded-2xl border border-cyan-100 bg-cyan-50/60 p-3.5 text-xs text-slate-700">
@@ -554,7 +720,7 @@ export function CreatorAiChatbot({
                 <p className="leading-relaxed text-slate-600">
                   Send any prompt to rewrite <strong>Q{activeIndex + 1}</strong> or
                   your entire quiz. Click <strong>Modify Prompt</strong> on any sent
-                  bubble to tweak and re-run it.
+                  bubble to edit and re-run it.
                 </p>
               </div>
             ) : (
@@ -616,12 +782,12 @@ export function CreatorAiChatbot({
           </div>
 
           <div className="flex flex-wrap gap-1.5 border-t border-slate-100 py-2">
-            {QUICK_PROMPTS.map((q) => (
+            {COPILOT_QUICK_PROMPTS.map((q) => (
               <button
                 key={q}
                 type="button"
                 disabled={sending}
-                onClick={() => submitPrompt(q)}
+                onClick={() => submitCopilotPrompt(q)}
                 className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-700 transition hover:border-kahoot-purple hover:bg-slate-50 hover:text-kahoot-purple disabled:opacity-50"
               >
                 <Wand2 className="mr-1 inline h-2.5 w-2.5" />
@@ -633,7 +799,7 @@ export function CreatorAiChatbot({
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              void submitPrompt();
+              void submitCopilotPrompt();
             }}
             className="space-y-1.5 pt-1"
           >
@@ -670,7 +836,7 @@ export function CreatorAiChatbot({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
-                    void submitPrompt();
+                    void submitCopilotPrompt();
                   }
                 }}
                 placeholder={
@@ -697,334 +863,531 @@ export function CreatorAiChatbot({
         </>
       ) : (
         <>
-          {/* RAG Conversation History Controls */}
-          <div className="space-y-2 border-b border-slate-100 pb-2.5">
+          {/* CHATGPT-STYLE AI + OPTIONAL RAG TOP ACTION BAR */}
+          <div className="flex shrink-0 items-center justify-between gap-1.5 border-b border-slate-100 pb-2">
+            <button
+              type="button"
+              onClick={() => void handleNewChat()}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-kahoot-purple px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm transition hover:bg-kahoot-darkPurple"
+            >
+              <MessageSquarePlus className="h-3.5 w-3.5" />
+              <span>New Chat</span>
+            </button>
+
             <div className="flex items-center gap-1">
-              <select
-                aria-label="Select conversation"
-                value={activeConvoId}
-                onChange={(e) => void handleSelectConversation(e.target.value)}
-                className="min-w-0 flex-1 truncate rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 focus:border-kahoot-purple focus:outline-none"
-              >
-                <option value="">
-                  {conversations.length === 0 ? 'Current New Chat' : 'Select Chat...'}
-                </option>
-                {conversations.map((c) => (
-                  <option key={c._id} value={c._id}>
-                    {c.title}
-                  </option>
-                ))}
-              </select>
-
               <button
                 type="button"
-                onClick={handleNewConversation}
-                title="New conversation"
-                className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-100"
+                onClick={() => setHistoryOpen((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                  historyOpen
+                    ? 'border-kahoot-purple bg-cyan-50 text-kahoot-purple'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                }`}
               >
-                <MessageSquarePlus className="h-3.5 w-3.5 text-kahoot-purple" />
+                <History className="h-3.5 w-3.5" />
+                <span>History ({conversations.length})</span>
               </button>
 
-              <button
-                type="button"
-                onClick={handleClearChat}
-                title="Clear messages"
-                className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-100"
-              >
-                <Eraser className="h-3.5 w-3.5" />
-              </button>
-
-              {activeConvoId && (
+              {assistantMessages.length > 0 && (
                 <button
                   type="button"
-                  onClick={handleDeleteConversation}
-                  title="Delete conversation"
-                  className="rounded-lg border border-slate-200 bg-white p-1.5 text-red-600 hover:bg-red-50"
+                  onClick={() => void handleClearChat()}
+                  title="Clear current chat messages"
+                  className="rounded-xl border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <Eraser className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
-
-            {/* Document Upload & Management Strip */}
-            <input
-              ref={ragFileInputRef}
-              type="file"
-              accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
-              disabled={uploadingDoc}
-              onChange={handleRagUpload}
-              className="hidden"
-            />
-            <button
-              type="button"
-              disabled={uploadingDoc}
-              onClick={() => ragFileInputRef.current?.click()}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-kahoot-purple/40 bg-slate-50 px-3 py-1.5 text-[11px] font-extrabold text-kahoot-purple transition hover:bg-slate-100 disabled:opacity-60"
-            >
-              {uploadingDoc ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Upload className="h-3.5 w-3.5" />
-              )}
-              <span>
-                {uploadingDoc
-                  ? 'Extracting, Chunking & Indexing...'
-                  : 'Upload PDF, DOCX, or TXT'}
-              </span>
-            </button>
-
-            {docsLoading ? (
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500">
-                <Loader2 className="h-3 w-3 animate-spin" />
-                <span>Loading indexed documents...</span>
-              </div>
-            ) : docs.length > 0 ? (
-              <div className="max-h-24 space-y-1 overflow-y-auto pr-0.5">
-                {docs.map((doc) => {
-                  const selected = selectedDocIds.includes(doc._id);
-                  return (
-                    <div
-                      key={doc._id}
-                      className={`flex items-center justify-between gap-1 rounded-lg border px-2 py-1 text-[10px] transition ${
-                        selected
-                          ? 'border-kahoot-purple bg-cyan-50/70 font-bold text-slate-900'
-                          : 'border-slate-200 bg-white text-slate-700'
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSelectedDocIds((prev) =>
-                            prev.includes(doc._id)
-                              ? prev.filter((x) => x !== doc._id)
-                              : [...prev, doc._id]
-                          )
-                        }
-                        title="Toggle filter to search only selected docs"
-                        className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
-                      >
-                        <FileText className="h-3 w-3 shrink-0 text-kahoot-purple" />
-                        <span className="truncate font-bold">{doc.filename}</span>
-                        <span className="shrink-0 rounded bg-slate-100 px-1 text-[9px] font-semibold text-slate-500">
-                          {doc.chunkCount}c
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        disabled={loadingDocPreview}
-                        onClick={() => void handleViewDocument(doc._id)}
-                        title="View extracted text & chunks"
-                        className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-kahoot-purple"
-                      >
-                        <Eye className="h-3 w-3" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handleDeleteDocument(doc._id)}
-                        title="Delete document & vectors"
-                        className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="text-[10px] font-medium text-slate-500">
-                No documents indexed yet. Upload PDF, DOCX, or TXT to ask grounded questions.
-              </p>
-            )}
           </div>
 
-          {/* Streaming RAG Chat Messages */}
-          <div className="flex-1 space-y-3 overflow-y-auto py-3 pr-1">
-            {ragMessages.length === 0 ? (
-              <div className="rounded-2xl border border-cyan-100 bg-cyan-50/60 p-3.5 text-xs text-slate-700">
-                <div className="mb-1.5 flex items-center gap-1.5 font-extrabold text-kahoot-purple">
-                  <Bot className="h-4 w-4" />
-                  <span>Grounded Document RAG Assistant</span>
-                </div>
-                <p className="leading-relaxed text-slate-600">
-                  Answers strictly from your uploaded documents using MongoDB Vector Search &amp; Gemini streaming, with page/chunk citations.
-                </p>
+          {/* CHAT HISTORY SIDEBAR VIEW (Toggleable with Search, Rename, Delete, Resume) */}
+          {historyOpen ? (
+            <div className="flex min-h-0 flex-1 flex-col py-2.5">
+              <div className="relative mb-2">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={historySearch}
+                  onChange={(e) => setHistorySearch(e.target.value)}
+                  placeholder="Search conversation history..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs font-medium text-slate-800 focus:border-kahoot-purple focus:bg-white focus:outline-none"
+                />
               </div>
-            ) : (
-              ragMessages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex flex-col ${
-                    msg.role === 'user' ? 'items-end' : 'items-start'
-                  }`}
-                >
-                  <div
-                    className={`max-w-[94%] rounded-2xl px-3 py-2 text-xs leading-relaxed shadow-sm ${
-                      msg.role === 'user'
-                        ? 'bg-kahoot-purple text-white'
-                        : 'border border-slate-200 bg-slate-50 text-slate-800'
-                    }`}
-                  >
-                    {msg.role === 'assistant' && !msg.content && ragStreaming ? (
-                      <div className="flex items-center gap-1.5 py-1 text-kahoot-purple">
-                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.2s]" />
-                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.1s]" />
-                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current" />
-                        <span className="ml-1 text-[10px] font-bold text-slate-500">
-                          Retrieving &amp; answering...
-                        </span>
-                      </div>
-                    ) : (
-                      <p className="whitespace-pre-wrap break-words">{msg.content}</p>
-                    )}
 
-                    {/* Cited Document Sources */}
-                    {msg.role === 'assistant' &&
-                      msg.sources &&
-                      msg.sources.length > 0 && (
-                        <div className="mt-2 border-t border-slate-200/80 pt-1.5">
+              <div className="flex-1 space-y-1.5 overflow-y-auto pr-0.5">
+                {conversations.length === 0 ? (
+                  <p className="py-8 text-center text-xs font-medium text-slate-500">
+                    No previous chats yet. Start typing below to create one automatically.
+                  </p>
+                ) : (
+                  conversations.map((c) => {
+                    const isActive = c._id === activeConvoId;
+                    const isRenaming = renamingConvoId === c._id;
+                    return (
+                      <div
+                        key={c._id}
+                        className={`group flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-2 text-xs transition ${
+                          isActive
+                            ? 'border-kahoot-purple bg-cyan-50/70 font-bold text-slate-900'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        {isRenaming ? (
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void handleRenameSubmit(c._id);
+                            }}
+                            className="flex flex-1 items-center gap-1"
+                          >
+                            <input
+                              type="text"
+                              autoFocus
+                              value={renameDraft}
+                              onChange={(e) => setRenameDraft(e.target.value)}
+                              className="min-w-0 flex-1 rounded border border-kahoot-purple bg-white px-1.5 py-0.5 text-xs font-semibold focus:outline-none"
+                            />
+                            <button
+                              type="submit"
+                              className="rounded p-1 text-emerald-600 hover:bg-emerald-50"
+                            >
+                              <Check className="h-3.5 w-3.5" />
+                            </button>
+                          </form>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => void handleSelectConversation(c._id)}
+                              className="min-w-0 flex-1 text-left"
+                            >
+                              <div className="truncate font-bold">{c.title}</div>
+                              <div className="text-[10px] font-medium text-slate-400">
+                                {c.messageCount} messages
+                              </div>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setRenamingConvoId(c._id);
+                                setRenameDraft(c.title);
+                              }}
+                              title="Rename conversation"
+                              className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-kahoot-purple"
+                            >
+                              <Pencil className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void handleDeleteConversation(c._id)}
+                              title="Delete conversation"
+                              className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* OPTIONAL ATTACHED DOCUMENTS BAR (Only shown cleanly when files exist or uploading) */}
+              {(docs.length > 0 || uploadingDoc || docsLoading) && (
+                <div className="shrink-0 space-y-1 border-b border-slate-100 py-2">
+                  {uploadingDoc && (
+                    <div className="flex items-center gap-1.5 rounded-lg bg-cyan-50 px-2.5 py-1 text-[11px] font-bold text-kahoot-purple">
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                      <span>Extracting &amp; vectorizing attached file(s)...</span>
+                    </div>
+                  )}
+                  {docs.length > 0 && (
+                    <div className="flex max-h-20 flex-wrap gap-1 overflow-y-auto">
+                      {docs.map((doc) => {
+                        const selected = selectedDocIds.includes(doc._id);
+                        return (
+                          <div
+                            key={doc._id}
+                            className={`inline-flex max-w-full items-center gap-1 rounded-lg border px-1.5 py-0.5 text-[10px] transition ${
+                              selected
+                                ? 'border-kahoot-purple bg-cyan-50 font-bold text-slate-900'
+                                : 'border-slate-200 bg-slate-50 text-slate-700'
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSelectedDocIds((prev) =>
+                                  prev.includes(doc._id)
+                                    ? prev.filter((x) => x !== doc._id)
+                                    : [...prev, doc._id]
+                                )
+                              }
+                              title="Toggle RAG scope filter"
+                              className="flex min-w-0 items-center gap-1"
+                            >
+                              <FileText className="h-3 w-3 shrink-0 text-kahoot-purple" />
+                              <span className="max-w-[110px] truncate">
+                                {doc.filename}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              disabled={loadingDocPreview}
+                              onClick={() => void handleViewDocument(doc._id)}
+                              title="View file preview & chunks"
+                              className="rounded p-0.5 text-slate-500 hover:text-kahoot-purple"
+                            >
+                              <Eye className="h-2.5 w-2.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void handleDeleteDocument(doc._id)}
+                              title="Remove file"
+                              className="rounded p-0.5 text-slate-400 hover:text-red-600"
+                            >
+                              <Trash2 className="h-2.5 w-2.5" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* STREAMING CHATGPT-STYLE CONVERSATION FEED */}
+              <div className="flex-1 space-y-3 overflow-y-auto py-3 pr-1">
+                {assistantMessages.length === 0 ? (
+                  <div className="space-y-3">
+                    <div className="rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50/80 to-slate-50 p-3.5 text-xs text-slate-700">
+                      <div className="mb-1 flex items-center gap-1.5 font-black text-kahoot-purple">
+                        <Bot className="h-4 w-4" />
+                        <span>QuizPulse AI Assistant</span>
+                      </div>
+                      <p className="leading-relaxed text-slate-600">
+                        Ask anything — coding, math, explanations, or live questions immediately. Uploading PDF, Word, Excel, PowerPoint, CSV, or images is completely optional.
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                        Try asking right away
+                      </div>
+                      {GENERAL_STARTER_PROMPTS.map((starter) => (
+                        <button
+                          key={starter}
+                          type="button"
+                          onClick={() => handleSendAssistant(undefined, starter)}
+                          className="block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-[11px] font-semibold text-slate-700 transition hover:border-kahoot-purple hover:bg-slate-50"
+                        >
+                          {starter}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  assistantMessages.map((msg, msgIdx) => (
+                    <div
+                      key={msg.id}
+                      className={`flex flex-col ${
+                        msg.role === 'user' ? 'items-end' : 'items-start'
+                      }`}
+                    >
+                      <div
+                        className={`max-w-[95%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-sm ${
+                          msg.role === 'user'
+                            ? 'bg-kahoot-purple text-white'
+                            : 'w-full border border-slate-200 bg-white text-slate-800'
+                        }`}
+                      >
+                        {msg.role === 'assistant' && msg.mode && msg.content && (
+                          <div className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-600">
+                            {msg.mode === 'rag' ? (
+                              <>
+                                <FileText className="h-2.5 w-2.5 text-kahoot-purple" />
+                                <span className="text-kahoot-purple">
+                                  Smart RAG
+                                </span>
+                              </>
+                            ) : msg.mode === 'web' ? (
+                              <>
+                                <Globe className="h-2.5 w-2.5 text-emerald-600" />
+                                <span className="text-emerald-700">
+                                  Web Search
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                <Sparkles className="h-2.5 w-2.5 text-sky-600" />
+                                <span>General AI</span>
+                              </>
+                            )}
+                          </div>
+                        )}
+
+                        {msg.role === 'assistant' &&
+                        !msg.content &&
+                        assistantStreaming ? (
+                          <div className="flex items-center gap-1.5 py-1 text-kahoot-purple">
+                            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.2s]" />
+                            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.1s]" />
+                            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current" />
+                            <span className="ml-1 text-[10px] font-bold text-slate-500">
+                              Thinking...
+                            </span>
+                          </div>
+                        ) : msg.role === 'user' ? (
+                          <p className="whitespace-pre-wrap break-words">
+                            {msg.content}
+                          </p>
+                        ) : (
+                          <div className="prose prose-xs max-w-none break-words text-xs leading-relaxed text-slate-800 prose-p:my-1.5 prose-ul:my-1 prose-ol:my-1 prose-li:my-0.5 prose-headings:my-2 prose-headings:text-slate-900">
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm]}
+                              components={{
+                                code: ({ className, children }) => (
+                                  <CodeBlockRenderer className={className}>
+                                    {children}
+                                  </CodeBlockRenderer>
+                                ),
+                              }}
+                            >
+                              {msg.content}
+                            </ReactMarkdown>
+                          </div>
+                        )}
+
+                        {/* Document Sources Accordion */}
+                        {msg.role === 'assistant' &&
+                          msg.sources &&
+                          msg.sources.length > 0 && (
+                            <div className="mt-2 border-t border-slate-100 pt-1.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedCitations((prev) => ({
+                                    ...prev,
+                                    [msg.id]: !prev[msg.id],
+                                  }))
+                                }
+                                className="flex w-full items-center justify-between text-[10px] font-extrabold text-kahoot-purple hover:underline"
+                              >
+                                <span>
+                                  Sources ({msg.sources.length})
+                                  {msg.searchEngine === 'atlas_vector_search'
+                                    ? ' • Atlas Vector'
+                                    : ''}
+                                </span>
+                                <span>
+                                  {expandedCitations[msg.id] ? 'Hide' : 'View'}
+                                </span>
+                              </button>
+
+                              {expandedCitations[msg.id] && (
+                                <div className="mt-1.5 space-y-1">
+                                  {msg.sources.map((src, idx) => (
+                                    <div
+                                      key={`${src.documentName}-${src.chunkIndex}-${idx}`}
+                                      className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-[10px]"
+                                    >
+                                      <div className="flex items-center justify-between font-bold text-slate-800">
+                                        <span className="truncate">
+                                          {src.documentName} (p.{src.pageNumber},
+                                          #{src.chunkIndex + 1})
+                                        </span>
+                                        <span className="ml-1 shrink-0 text-emerald-700">
+                                          {Math.round(src.score * 100)}%
+                                        </span>
+                                      </div>
+                                      <p className="mt-0.5 line-clamp-2 text-slate-500">
+                                        {src.excerpt}
+                                      </p>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )}
+                      </div>
+
+                      {/* Copy & Regenerate Message Controls */}
+                      {msg.role === 'assistant' && msg.content && (
+                        <div className="mt-1 flex items-center gap-2 px-1">
                           <button
                             type="button"
-                            onClick={() =>
-                              setExpandedCitations((prev) => ({
-                                ...prev,
-                                [msg.id]: !prev[msg.id],
-                              }))
-                            }
-                            className="flex w-full items-center justify-between text-[10px] font-extrabold text-kahoot-purple hover:underline"
+                            onClick={() => {
+                              void navigator.clipboard?.writeText(msg.content);
+                              setCopiedMsgId(msg.id);
+                              setTimeout(() => setCopiedMsgId(null), 1600);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                           >
-                            <span>
-                              Sources ({msg.sources.length}){' '}
-                              {msg.searchEngine === 'atlas_vector_search'
-                                ? '• Atlas Vector'
-                                : msg.searchEngine === 'cache'
-                                ? '• Cached'
-                                : ''}
-                            </span>
-                            <span>{expandedCitations[msg.id] ? 'Hide' : 'Show'}</span>
+                            {copiedMsgId === msg.id ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-600" />
+                                <span className="text-emerald-700">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" />
+                                <span>Copy</span>
+                              </>
+                            )}
                           </button>
 
-                          {expandedCitations[msg.id] && (
-                            <div className="mt-1.5 space-y-1">
-                              {msg.sources.map((src, idx) => (
-                                <div
-                                  key={`${src.documentName}-${src.chunkIndex}-${idx}`}
-                                  className="rounded-lg border border-slate-200 bg-white p-1.5 text-[10px]"
-                                >
-                                  <div className="flex items-center justify-between font-bold text-slate-800">
-                                    <span className="truncate">
-                                      {src.documentName} (p.{src.pageNumber}, #
-                                      {src.chunkIndex + 1})
-                                    </span>
-                                    <span className="ml-1 shrink-0 text-emerald-700">
-                                      {Math.round(src.score * 100)}%
-                                    </span>
-                                  </div>
-                                  <p className="mt-0.5 line-clamp-2 text-slate-500">
-                                    {src.excerpt}
-                                  </p>
-                                </div>
-                              ))}
-                            </div>
+                          {msgIdx === lastAssistantIdx && !assistantStreaming && (
+                            <button
+                              type="button"
+                              onClick={handleRegenerateLast}
+                              className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold text-slate-500 hover:bg-slate-100 hover:text-kahoot-purple"
+                            >
+                              <RotateCcw className="h-3 w-3" />
+                              <span>Regenerate</span>
+                            </button>
                           )}
                         </div>
                       )}
-                  </div>
-                </div>
-              ))
-            )}
-            <div ref={endRef} />
-          </div>
+                    </div>
+                  ))
+                )}
+                <div ref={endRef} />
+              </div>
 
-          {/* RAG Prompt Input */}
-          <form onSubmit={submitRagQuery} className="space-y-1.5 pt-1">
-            {ragError && (
-              <p className="rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-600">
-                {ragError}
-              </p>
-            )}
+              {/* ChatGPT Composer with Universal Paperclip Attachment */}
+              <form
+                onSubmit={(e) => handleSendAssistant(e)}
+                className="shrink-0 space-y-1.5 pt-1"
+              >
+                {assistantError && (
+                  <p className="rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-600">
+                    {assistantError}
+                  </p>
+                )}
 
-            <div className="flex items-end gap-1.5 rounded-2xl border border-slate-300 bg-white p-1.5 focus-within:border-kahoot-purple">
-              <textarea
-                rows={2}
-                value={ragInput}
-                onChange={(e) => setRagInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    void submitRagQuery();
-                  }
-                }}
-                placeholder={
-                  selectedDocIds.length > 0
-                    ? `Ask across ${selectedDocIds.length} selected doc(s)...`
-                    : 'Ask anything from uploaded documents...'
-                }
-                className="max-h-24 flex-1 resize-none bg-transparent px-1.5 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
-              />
-              {ragStreaming ? (
-                <button
-                  type="button"
-                  onClick={() => ragAbortRef.current?.abort()}
-                  title="Stop streaming"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={!ragInput.trim()}
-                  title="Send RAG question"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-kahoot-purple text-white shadow-sm transition hover:bg-kahoot-darkPurple disabled:opacity-50"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          </form>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  accept=".pdf,.doc,.docx,.txt,.md,.json,.csv,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp"
+                  disabled={uploadingDoc}
+                  onChange={handleFileAttach}
+                  className="hidden"
+                />
 
-          {/* View Document Modal */}
-          {viewingDoc && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-              <div className="flex max-h-[82vh] w-full max-w-2xl flex-col rounded-2xl bg-white p-5 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div className="min-w-0">
-                    <h3 className="truncate text-base font-black text-slate-900">
-                      {viewingDoc.document.filename}
-                    </h3>
-                    <p className="text-xs font-semibold text-slate-500">
-                      {viewingDoc.document.fileType.toUpperCase()} •{' '}
-                      {viewingDoc.document.pageCount} page(s) •{' '}
-                      {viewingDoc.document.chunkCount} vector chunks (
-                      {viewingDoc.document.vectorDimensions}d)
-                    </p>
-                  </div>
+                <div className="flex items-end gap-1 rounded-2xl border border-slate-300 bg-white p-1.5 shadow-sm focus-within:border-kahoot-purple">
                   <button
                     type="button"
-                    onClick={() => setViewingDoc(null)}
-                    className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                    disabled={uploadingDoc}
+                    onClick={() => fileInputRef.current?.click()}
+                    title="Attach files (PDF, Word, Excel, PowerPoint, CSV, TXT, Images)"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-kahoot-purple disabled:opacity-50"
                   >
-                    <X className="h-5 w-5" />
+                    {uploadingDoc ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-kahoot-purple" />
+                    ) : (
+                      <Paperclip className="h-4 w-4" />
+                    )}
                   </button>
-                </div>
 
-                <div className="mt-3 flex-1 space-y-2.5 overflow-y-auto pr-1">
-                  {viewingDoc.chunks.map((c) => (
-                    <div
-                      key={c.chunkIndex}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"
+                  <textarea
+                    rows={2}
+                    value={assistantInput}
+                    onChange={(e) => setAssistantInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSendAssistant();
+                      }
+                    }}
+                    placeholder={
+                      selectedDocIds.length > 0
+                        ? `Ask about ${selectedDocIds.length} selected file(s) or anything...`
+                        : 'Message QuizPulse AI (or attach files)...'
+                    }
+                    className="max-h-28 flex-1 resize-none bg-transparent px-1 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                  />
+
+                  {assistantStreaming ? (
+                    <button
+                      type="button"
+                      onClick={() => abortRef.current?.abort()}
+                      title="Stop generating"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm"
                     >
-                      <div className="mb-1 text-[10px] font-black uppercase tracking-wider text-kahoot-purple">
-                        Page {c.pageNumber} • Chunk #{c.chunkIndex + 1}
-                      </div>
-                      <p className="whitespace-pre-wrap leading-relaxed text-slate-700">
-                        {c.text}
-                      </p>
-                    </div>
-                  ))}
+                      <X className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      disabled={!assistantInput.trim()}
+                      title="Send message"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-kahoot-purple text-white shadow-sm transition hover:bg-kahoot-darkPurple disabled:opacity-50"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
-              </div>
-            </div>
+              </form>
+
+              {/* View Uploaded Document / Image Modal */}
+              {viewingDoc && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+                  <div className="flex max-h-[84vh] w-full max-w-2xl flex-col rounded-2xl bg-white p-5 shadow-2xl">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                      <div className="min-w-0">
+                        <h3 className="truncate text-base font-black text-slate-900">
+                          {viewingDoc.document.filename}
+                        </h3>
+                        <p className="text-xs font-semibold text-slate-500">
+                          {viewingDoc.document.fileType.toUpperCase()} •{' '}
+                          {viewingDoc.document.pageCount} page(s)/slide(s) •{' '}
+                          {viewingDoc.document.chunkCount} vector chunks
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setViewingDoc(null)}
+                        className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+
+                    <div className="mt-3 flex-1 space-y-3 overflow-y-auto pr-1">
+                      {viewingDoc.document.previewImageDataUrl && (
+                        <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={viewingDoc.document.previewImageDataUrl}
+                            alt={viewingDoc.document.filename}
+                            className="mx-auto max-h-64 rounded-lg object-contain"
+                          />
+                        </div>
+                      )}
+
+                      {viewingDoc.chunks.map((c) => (
+                        <div
+                          key={c.chunkIndex}
+                          className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"
+                        >
+                          <div className="mb-1 text-[10px] font-black uppercase tracking-wider text-kahoot-purple">
+                            Page/Slide {c.pageNumber} • Chunk #{c.chunkIndex + 1}
+                          </div>
+                          <p className="whitespace-pre-wrap leading-relaxed text-slate-700">
+                            {c.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </>
       )}

@@ -14,6 +14,7 @@ export interface IRagChatMessage {
   role: 'user' | 'assistant';
   content: string;
   model?: string;
+  mode?: 'general' | 'rag' | 'web';
   sources?: IRagSourceCitation[];
   createdAt: Date;
 }
@@ -45,6 +46,7 @@ const RagChatMessageSchema = new Schema<IRagChatMessage>(
     role: { type: String, enum: ['user', 'assistant'], required: true },
     content: { type: String, required: true },
     model: { type: String, default: '' },
+    mode: { type: String, enum: ['general', 'rag', 'web'], default: 'general' },
     sources: { type: [RagSourceCitationSchema], default: [] },
     createdAt: { type: Date, default: () => new Date() },
   },

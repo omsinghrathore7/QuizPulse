@@ -13,7 +13,10 @@ import {
   RagConversation,
   type IRagSourceCitation,
 } from '../models/RagConversation';
-import { RagDocument } from '../models/RagDocument';
+import {
+  RagDocument,
+  type RagSupportedFileType,
+} from '../models/RagDocument';
 import {
   ensureFastApiAiService,
   getAiServiceBaseUrl,
@@ -25,19 +28,43 @@ interface AuthedRequest extends Request {
   ragUser?: AuthTokenPayload;
 }
 
-const ALLOWED_EXTENSIONS = ['.pdf', '.docx', '.txt'] as const;
+const ALLOWED_EXTENSIONS = [
+  '.pdf',
+  '.doc',
+  '.docx',
+  '.txt',
+  '.md',
+  '.json',
+  '.log',
+  '.rtf',
+  '.csv',
+  '.xls',
+  '.xlsx',
+  '.ppt',
+  '.pptx',
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.webp',
+] as const;
+
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: MAX_UPLOAD_BYTES,
+    files: 10,
   },
   fileFilter: (_req, file, cb) => {
     const lower = (file.originalname || '').toLowerCase().trim();
     const ok = ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
     if (!ok) {
-      cb(new Error('Unsupported file format. Only PDF, DOCX, and TXT files are allowed.'));
+      cb(
+        new Error(
+          'Unsupported format. Allowed: PDF, DOC, DOCX, TXT, MD, CSV, XLS, XLSX, PPT, PPTX, JPG, PNG, WEBP.'
+        )
+      );
       return;
     }
     cb(null, true);
@@ -84,17 +111,104 @@ const createConversationSchema = z.object({
   documentIds: z.array(z.string().trim()).max(50).optional(),
 });
 
+const renameConversationSchema = z.object({
+  title: z.string().trim().min(1).max(140),
+});
+
 const chatStreamSchema = z.object({
-  query: z.string().trim().min(1).max(4000),
+  query: z.string().trim().max(4000).optional().default(''),
   conversationId: z.string().trim().optional(),
   documentIds: z.array(z.string().trim()).max(50).optional().default([]),
+  regenerate: z.boolean().optional().default(false),
 });
+
+async function ingestSingleFileToMongo(
+  ownerId: string,
+  file: Express.Multer.File
+) {
+  const form = new FormData();
+  const blob = new Blob([new Uint8Array(file.buffer)], {
+    type: file.mimetype || 'application/octet-stream',
+  });
+  form.append('file', blob, file.originalname);
+
+  const aiResp = await fetch(`${getAiServiceBaseUrl()}/ingest`, {
+    method: 'POST',
+    body: form,
+    signal: AbortSignal.timeout(120_000),
+  });
+
+  const aiPayload = (await aiResp.json().catch(() => ({}))) as {
+    detail?: string;
+    filename?: string;
+    fileType?: RagSupportedFileType;
+    sizeBytes?: number;
+    pageCount?: number;
+    chunkCount?: number;
+    totalChars?: number;
+    vectorDimensions?: number;
+    previewText?: string;
+    previewImageDataUrl?: string;
+    chunks?: Array<{
+      chunkIndex: number;
+      pageNumber: number;
+      text: string;
+      embedding: number[];
+    }>;
+  };
+
+  if (!aiResp.ok) {
+    throw new Error(aiPayload.detail || `Failed to ingest ${file.originalname}.`);
+  }
+
+  const doc = await RagDocument.create({
+    ownerId,
+    filename: aiPayload.filename || file.originalname,
+    fileType: aiPayload.fileType || 'txt',
+    sizeBytes: aiPayload.sizeBytes || file.size,
+    pageCount: aiPayload.pageCount || 1,
+    chunkCount: aiPayload.chunkCount || 0,
+    totalChars: aiPayload.totalChars || 0,
+    vectorDimensions: aiPayload.vectorDimensions || 768,
+    previewText: aiPayload.previewText || '',
+    previewImageDataUrl: aiPayload.previewImageDataUrl || '',
+    status: 'ready',
+  });
+
+  const chunkDocs = (aiPayload.chunks || []).map((c) => ({
+    documentId: String(doc._id),
+    ownerId,
+    documentName: doc.filename,
+    chunkIndex: c.chunkIndex,
+    pageNumber: c.pageNumber,
+    text: c.text,
+    embedding: c.embedding,
+  }));
+
+  if (chunkDocs.length > 0) {
+    await RagChunk.insertMany(chunkDocs, { ordered: false });
+  }
+
+  return {
+    _id: doc._id,
+    filename: doc.filename,
+    fileType: doc.fileType,
+    sizeBytes: doc.sizeBytes,
+    pageCount: doc.pageCount,
+    chunkCount: doc.chunkCount,
+    totalChars: doc.totalChars,
+    vectorDimensions: doc.vectorDimensions,
+    previewImageDataUrl: doc.previewImageDataUrl,
+    status: doc.status,
+    createdAt: doc.createdAt,
+  };
+}
 
 export function createRagRouter(): express.Router {
   const router = express.Router();
   router.use(express.json({ limit: '2mb' }));
 
-  // Health & stack readiness endpoint
+  // Health & stack readiness
   router.get('/health', async (_req: Request, res: Response) => {
     const aiHealthy = await ensureFastApiAiService();
     res.json({
@@ -105,10 +219,9 @@ export function createRagRouter(): express.Router {
     });
   });
 
-  // All document & chat endpoints require authenticated session
   router.use(requireExpressAuth);
 
-  // List user's uploaded RAG documents
+  // List user's uploaded files
   router.get('/documents', async (req: AuthedRequest, res: Response) => {
     try {
       await connectDB();
@@ -124,7 +237,7 @@ export function createRagRouter(): express.Router {
     }
   });
 
-  // View specific document metadata, extracted preview, and chunks
+  // View file metadata, preview image (if JPG/PNG), and extracted chunks
   router.get('/documents/:id', async (req: AuthedRequest, res: Response) => {
     try {
       await connectDB();
@@ -154,14 +267,19 @@ export function createRagRouter(): express.Router {
     }
   });
 
-  // Upload & ingest PDF, DOCX, or TXT via Python FastAPI AI service -> MongoDB vectors
+  // Universal Single or Multi-File Upload & Ingestion
   router.post(
     '/documents/upload',
     (req: Request, res: Response, next: NextFunction) => {
-      upload.single('file')(req, res, (err: unknown) => {
+      upload.fields([
+        { name: 'file', maxCount: 1 },
+        { name: 'files', maxCount: 10 },
+      ])(req, res, (err: unknown) => {
         if (err instanceof multer.MulterError) {
           if (err.code === 'LIMIT_FILE_SIZE') {
-            res.status(413).json({ error: 'File exceeds the 20 MB maximum size limit.' });
+            res.status(413).json({
+              error: 'One or more files exceed the 20 MB maximum size limit.',
+            });
             return;
           }
           res.status(400).json({ error: err.message });
@@ -169,7 +287,7 @@ export function createRagRouter(): express.Router {
         }
         if (err) {
           res.status(400).json({
-            error: err instanceof Error ? err.message : 'Invalid upload request.',
+            error: err instanceof Error ? err.message : 'Invalid file upload.',
           });
           return;
         }
@@ -178,113 +296,55 @@ export function createRagRouter(): express.Router {
     },
     async (req: AuthedRequest, res: Response) => {
       try {
-        const file = (req as AuthedRequest & { file?: Express.Multer.File }).file;
-        if (!file) {
-          res.status(400).json({ error: 'Please select a PDF, DOCX, or TXT file.' });
+        const filesMap = (
+          req as AuthedRequest & {
+            files?: Record<string, Express.Multer.File[]>;
+          }
+        ).files;
+        const incomingFiles = [
+          ...(filesMap?.file || []),
+          ...(filesMap?.files || []),
+        ];
+
+        if (incomingFiles.length === 0) {
+          res.status(400).json({ error: 'Please select at least one file to upload.' });
           return;
         }
 
         const aiReady = await ensureFastApiAiService();
         if (!aiReady) {
           res.status(503).json({
-            error: 'Python RAG AI service is starting or unavailable. Please try again in a moment.',
+            error:
+              'Python AI service is starting or unavailable. Please try again in a moment.',
           });
           return;
         }
 
         await connectDB();
 
-        // Forward uploaded buffer to Python FastAPI /ingest
-        const form = new FormData();
-        const blob = new Blob([new Uint8Array(file.buffer)], {
-          type: file.mimetype || 'application/octet-stream',
-        });
-        form.append('file', blob, file.originalname);
+        const createdDocs = await Promise.all(
+          incomingFiles.map((f) =>
+            ingestSingleFileToMongo(req.ragUser!.userId, f)
+          )
+        );
 
-        const aiResp = await fetch(`${getAiServiceBaseUrl()}/ingest`, {
-          method: 'POST',
-          body: form,
-          signal: AbortSignal.timeout(120_000),
-        });
-
-        const aiPayload = (await aiResp.json().catch(() => ({}))) as {
-          detail?: string;
-          filename?: string;
-          fileType?: 'pdf' | 'docx' | 'txt';
-          sizeBytes?: number;
-          pageCount?: number;
-          chunkCount?: number;
-          totalChars?: number;
-          vectorDimensions?: number;
-          previewText?: string;
-          chunks?: Array<{
-            chunkIndex: number;
-            pageNumber: number;
-            text: string;
-            embedding: number[];
-          }>;
-        };
-
-        if (!aiResp.ok) {
-          res.status(aiResp.status >= 400 ? aiResp.status : 502).json({
-            error: aiPayload.detail || 'Document ingestion failed in AI service.',
-          });
-          return;
-        }
-
-        const doc = await RagDocument.create({
-          ownerId: req.ragUser!.userId,
-          filename: aiPayload.filename || file.originalname,
-          fileType: aiPayload.fileType || 'txt',
-          sizeBytes: aiPayload.sizeBytes || file.size,
-          pageCount: aiPayload.pageCount || 1,
-          chunkCount: aiPayload.chunkCount || 0,
-          totalChars: aiPayload.totalChars || 0,
-          vectorDimensions: aiPayload.vectorDimensions || 768,
-          previewText: aiPayload.previewText || '',
-          status: 'ready',
-        });
-
-        const chunkDocs = (aiPayload.chunks || []).map((c) => ({
-          documentId: String(doc._id),
-          ownerId: req.ragUser!.userId,
-          documentName: doc.filename,
-          chunkIndex: c.chunkIndex,
-          pageNumber: c.pageNumber,
-          text: c.text,
-          embedding: c.embedding,
-        }));
-
-        if (chunkDocs.length > 0) {
-          await RagChunk.insertMany(chunkDocs, { ordered: false });
-        }
         await ensureAtlasVectorIndex();
         invalidateUserRagCache(req.ragUser!.userId);
 
         res.status(201).json({
-          document: {
-            _id: doc._id,
-            filename: doc.filename,
-            fileType: doc.fileType,
-            sizeBytes: doc.sizeBytes,
-            pageCount: doc.pageCount,
-            chunkCount: doc.chunkCount,
-            totalChars: doc.totalChars,
-            vectorDimensions: doc.vectorDimensions,
-            status: doc.status,
-            createdAt: doc.createdAt,
-          },
+          document: createdDocs[0],
+          documents: createdDocs,
         });
       } catch (err) {
-        console.error('RAG upload error:', err);
+        console.error('Universal upload error:', err);
         res.status(500).json({
-          error: err instanceof Error ? err.message : 'Document upload failed.',
+          error: err instanceof Error ? err.message : 'File upload failed.',
         });
       }
     }
   );
 
-  // Delete document and its vector chunks
+  // Delete uploaded document & vector chunks
   router.delete('/documents/:id', async (req: AuthedRequest, res: Response) => {
     try {
       await connectDB();
@@ -311,19 +371,30 @@ export function createRagRouter(): express.Router {
     }
   });
 
-  // List user's RAG conversations
+  // List saved conversations (supports ?q= search filter)
   router.get('/conversations', async (req: AuthedRequest, res: Response) => {
     try {
       await connectDB();
+      const q = String(req.query.q || '').trim().toLowerCase();
       const conversations = await RagConversation.find({
         ownerId: req.ragUser!.userId,
       })
         .select('title documentIds createdAt updatedAt messages')
         .sort({ updatedAt: -1 })
-        .limit(40)
+        .limit(60)
         .lean();
 
-      const summary = conversations.map((c) => ({
+      const filtered = q
+        ? conversations.filter(
+            (c) =>
+              c.title.toLowerCase().includes(q) ||
+              (c.messages || []).some((m) =>
+                m.content.toLowerCase().includes(q)
+              )
+          )
+        : conversations;
+
+      const summary = filtered.map((c) => ({
         _id: c._id,
         title: c.title,
         documentIds: c.documentIds || [],
@@ -339,7 +410,7 @@ export function createRagRouter(): express.Router {
     }
   });
 
-  // Create a new conversation
+  // Start New Chat
   router.post('/conversations', async (req: AuthedRequest, res: Response) => {
     try {
       const parsed = createConversationSchema.safeParse(req.body || {});
@@ -350,7 +421,7 @@ export function createRagRouter(): express.Router {
       await connectDB();
       const convo = await RagConversation.create({
         ownerId: req.ragUser!.userId,
-        title: parsed.data.title || 'New Document Chat',
+        title: parsed.data.title || 'New Chat',
         documentIds: parsed.data.documentIds || [],
         messages: [],
       });
@@ -363,7 +434,36 @@ export function createRagRouter(): express.Router {
     }
   });
 
-  // Get full conversation messages & cited sources
+  // Rename Chat
+  router.patch('/conversations/:id', async (req: AuthedRequest, res: Response) => {
+    try {
+      const parsed = renameConversationSchema.safeParse(req.body || {});
+      if (!parsed.success) {
+        res.status(400).json({
+          error: parsed.error.issues[0]?.message || 'Valid title required.',
+        });
+        return;
+      }
+      await connectDB();
+      const updated = await RagConversation.findOneAndUpdate(
+        { _id: req.params.id, ownerId: req.ragUser!.userId },
+        { $set: { title: parsed.data.title } },
+        { new: true }
+      ).lean();
+      if (!updated) {
+        res.status(404).json({ error: 'Conversation not found.' });
+        return;
+      }
+      res.json({ conversation: updated });
+    } catch (err) {
+      res.status(500).json({
+        error:
+          err instanceof Error ? err.message : 'Failed to rename conversation.',
+      });
+    }
+  });
+
+  // Resume Conversation
   router.get('/conversations/:id', async (req: AuthedRequest, res: Response) => {
     try {
       await connectDB();
@@ -383,7 +483,7 @@ export function createRagRouter(): express.Router {
     }
   });
 
-  // Clear messages in a conversation
+  // Clear Messages inside Conversation
   router.delete(
     '/conversations/:id/messages',
     async (req: AuthedRequest, res: Response) => {
@@ -407,7 +507,7 @@ export function createRagRouter(): express.Router {
     }
   );
 
-  // Delete an entire conversation
+  // Delete Conversation
   router.delete(
     '/conversations/:id',
     async (req: AuthedRequest, res: Response) => {
@@ -431,54 +531,92 @@ export function createRagRouter(): express.Router {
     }
   );
 
-  // Streaming RAG Chat endpoint (SSE over Express -> FastAPI -> Gemini)
+  // Streaming ChatGPT + Smart RAG Endpoint (Works WITH or WITHOUT Uploaded Documents!)
   router.post('/chat/stream', async (req: AuthedRequest, res: Response) => {
     const parsed = chatStreamSchema.safeParse(req.body || {});
     if (!parsed.success) {
       res.status(400).json({
-        error: parsed.error.issues[0]?.message || 'Invalid chat prompt.',
+        error: parsed.error.issues[0]?.message || 'Invalid chat request.',
       });
       return;
     }
 
-    const { query, conversationId, documentIds } = parsed.data;
+    const { query, conversationId, documentIds, regenerate } = parsed.data;
     const ownerId = req.ragUser!.userId;
 
     try {
       await connectDB();
 
+      const aiReady = await ensureFastApiAiService();
+      if (!aiReady) {
+        res.status(503).json({
+          error: 'Python AI service is warming up. Please try again in a moment.',
+        });
+        return;
+      }
+
       let convo = conversationId
         ? await RagConversation.findOne({ _id: conversationId, ownerId })
         : null;
 
+      let effectiveQuery = query;
+
+      if (regenerate && convo) {
+        // Remove trailing assistant message if present and re-run last user prompt
+        while (
+          convo.messages.length > 0 &&
+          convo.messages[convo.messages.length - 1].role === 'assistant'
+        ) {
+          convo.messages.pop();
+        }
+        const lastUserMsg = [...convo.messages]
+          .reverse()
+          .find((m) => m.role === 'user');
+        if (!effectiveQuery && lastUserMsg) {
+          effectiveQuery = lastUserMsg.content;
+        }
+      }
+
+      if (!effectiveQuery) {
+        res.status(400).json({ error: 'Please enter a message or question.' });
+        return;
+      }
+
+      const autoTitle =
+        effectiveQuery.replace(/\s+/g, ' ').trim().slice(0, 56) || 'New Chat';
+
       if (!convo) {
         convo = await RagConversation.create({
           ownerId,
-          title: query.slice(0, 60),
+          title: autoTitle,
           documentIds,
           messages: [],
         });
-      } else if (convo.messages.length === 0 && convo.title === 'New Document Chat') {
-        convo.title = query.slice(0, 60);
+      } else if (
+        convo.messages.length === 0 &&
+        (convo.title === 'New Chat' || convo.title === 'New Document Chat')
+      ) {
+        convo.title = autoTitle;
       }
 
-      const historySnapshot = convo.messages.slice(-8).map((m) => ({
-        role: m.role,
-        content: m.content,
-      }));
+      const historySnapshot = convo.messages
+        .slice(regenerate ? -9 : -8)
+        .map((m) => ({
+          role: m.role,
+          content: m.content,
+        }));
 
-      // Save user message immediately
-      const userMsgId = uuidv4();
-      convo.messages.push({
-        id: userMsgId,
-        role: 'user',
-        content: query,
-        sources: [],
-        createdAt: new Date(),
-      });
+      if (!regenerate) {
+        convo.messages.push({
+          id: uuidv4(),
+          role: 'user',
+          content: effectiveQuery,
+          sources: [],
+          createdAt: new Date(),
+        });
+      }
       await convo.save();
 
-      // Switch response to SSE right away so typing indicator & metadata stream smoothly
       res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache, no-transform');
       res.setHeader('Connection', 'keep-alive');
@@ -490,15 +628,26 @@ export function createRagRouter(): express.Router {
         }
       };
 
-      // Step 1: Retrieve relevant semantic chunks via Atlas Vector Search / Cosine Vector Search
-      const retrieval = await retrieveRelevantChunks({
-        ownerId,
-        query,
-        documentIds,
-        topK: 5,
-      });
+      // Check uploaded user documents (completely optional!)
+      const userDocs = await RagDocument.find({ ownerId })
+        .select('_id filename')
+        .lean();
+      const hasDocuments = userDocs.length > 0;
 
-      const sources: IRagSourceCitation[] = retrieval.chunks.map((c) => ({
+      let retrievedChunks: Awaited<ReturnType<typeof retrieveRelevantChunks>>['chunks'] = [];
+      let searchEngine = 'none';
+      if (hasDocuments) {
+        const retrieval = await retrieveRelevantChunks({
+          ownerId,
+          query: effectiveQuery,
+          documentIds,
+          topK: 5,
+        });
+        retrievedChunks = retrieval.chunks;
+        searchEngine = retrieval.searchEngine;
+      }
+
+      const sources: IRagSourceCitation[] = retrievedChunks.map((c) => ({
         documentId: c.documentId,
         documentName: c.documentName,
         chunkIndex: c.chunkIndex,
@@ -511,42 +660,21 @@ export function createRagRouter(): express.Router {
         type: 'meta',
         conversationId: String(convo._id),
         conversationTitle: convo.title,
-        searchEngine: retrieval.searchEngine,
-        totalUserChunks: retrieval.totalUserChunks,
+        searchEngine,
+        totalUserChunks: hasDocuments ? retrievedChunks.length : 0,
         sources,
       });
 
-      // If the user has not uploaded any documents or nothing relevant passed threshold
-      if (retrieval.totalUserChunks === 0 || retrieval.chunks.length === 0) {
-        const unavailableText =
-          retrieval.totalUserChunks === 0
-            ? 'No documents are uploaded yet. Upload a PDF, DOCX, or TXT file above so I can answer grounded questions from your material.'
-            : 'I could not find this information in your uploaded documents. Try rephrasing your question or uploading a document that covers this topic.';
-
-        writeSse({ type: 'token', text: unavailableText });
-        writeSse({ type: 'done', model: 'grounded-guard' });
-
-        convo.messages.push({
-          id: uuidv4(),
-          role: 'assistant',
-          content: unavailableText,
-          model: 'grounded-guard',
-          sources: [],
-          createdAt: new Date(),
-        });
-        await convo.save();
-        res.end();
-        return;
-      }
-
-      // Step 2: Stream grounded Gemini response via Python FastAPI /chat/stream
+      // Stream response from Python FastAPI (automatically routes General AI vs RAG Hybrid vs Web Search!)
       const aiResp = await fetch(`${getAiServiceBaseUrl()}/chat/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          query,
-          retrievedChunks: retrieval.chunks,
+          query: effectiveQuery,
+          retrievedChunks,
           chatHistory: historySnapshot,
+          hasDocuments,
+          documentNames: userDocs.map((d) => d.filename),
         }),
       });
 
@@ -561,7 +689,9 @@ export function createRagRouter(): express.Router {
       const decoder = new TextDecoder();
       let buffer = '';
       let assembledAnswer = '';
-      let usedModel = 'gemini-2.5-flash';
+      let usedModel = 'gemini-3.5-flash-lite';
+      let activeMode: 'general' | 'rag' | 'web' =
+        sources.length > 0 ? 'rag' : 'general';
 
       while (true) {
         const { done, value } = await reader.read();
@@ -572,9 +702,7 @@ export function createRagRouter(): express.Router {
         buffer = events.pop() || '';
 
         for (const evt of events) {
-          const line = evt
-            .split('\n')
-            .find((l) => l.startsWith('data:'));
+          const line = evt.split('\n').find((l) => l.startsWith('data:'));
           if (!line) continue;
           const jsonStr = line.slice(5).trim();
           if (!jsonStr) continue;
@@ -582,11 +710,15 @@ export function createRagRouter(): express.Router {
           try {
             const parsedEvt = JSON.parse(jsonStr) as {
               type: string;
+              mode?: 'general' | 'rag' | 'web';
               text?: string;
               model?: string;
               error?: string;
             };
-            if (parsedEvt.type === 'token' && parsedEvt.text) {
+            if (parsedEvt.type === 'mode' && parsedEvt.mode) {
+              activeMode = parsedEvt.mode;
+              writeSse({ type: 'mode', mode: activeMode });
+            } else if (parsedEvt.type === 'token' && parsedEvt.text) {
               assembledAnswer += parsedEvt.text;
               writeSse({ type: 'token', text: parsedEvt.text });
             } else if (parsedEvt.type === 'done') {
@@ -609,18 +741,19 @@ export function createRagRouter(): express.Router {
           role: 'assistant',
           content: assembledAnswer,
           model: usedModel,
-          sources,
+          mode: activeMode,
+          sources: activeMode === 'rag' ? sources : [],
           createdAt: new Date(),
         });
         await convo.save();
       }
 
-      writeSse({ type: 'done', model: usedModel });
+      writeSse({ type: 'done', model: usedModel, mode: activeMode });
       res.end();
     } catch (err) {
-      console.error('RAG chat stream error:', err);
+      console.error('Smart AI chat stream error:', err);
       const message =
-        err instanceof Error ? err.message : 'RAG chat failed unexpectedly.';
+        err instanceof Error ? err.message : 'Chat stream failed unexpectedly.';
       if (!res.headersSent) {
         res.status(500).json({ error: message });
       } else {

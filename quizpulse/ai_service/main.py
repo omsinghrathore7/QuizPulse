@@ -17,15 +17,14 @@ from rag_pipeline import (
     extract_document_pages,
 )
 
-# Load root .env automatically when running standalone or via supervisor
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
 
 MAX_FILE_BYTES = 20 * 1024 * 1024  # 20 MB
 
 app = FastAPI(
-    title="QuizPulse RAG AI Service",
-    version="1.0.0",
-    description="Document extraction, chunking, semantic embeddings, and grounded Gemini streaming",
+    title="QuizPulse Smart AI + RAG Service",
+    version="2.0.0",
+    description="Universal file ingestion (PDF/DOC/DOCX/TXT/XLS/XLSX/CSV/PPT/PPTX/JPG/PNG), embeddings, and Smart AI/RAG streaming",
 )
 
 app.add_middleware(
@@ -61,13 +60,15 @@ class ChatStreamRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=4000)
     retrievedChunks: List[RetrievedChunkPayload] = Field(default_factory=list)
     chatHistory: List[ChatMessageItem] = Field(default_factory=list)
+    hasDocuments: bool = False
+    documentNames: List[str] = Field(default_factory=list)
 
 
 @app.get("/health")
 async def health() -> Dict[str, Any]:
     return {
         "status": "ok",
-        "service": "quizpulse-rag-ai",
+        "service": "quizpulse-smart-rag-ai",
         "geminiConfigured": rag.is_configured(),
         "embeddingDimension": EMBEDDING_DIMENSION,
         "cachedEmbeddings": len(rag.cache),
@@ -93,12 +94,14 @@ async def ingest_document(
         )
 
     try:
-        file_type, pages = extract_document_pages(filename, raw_bytes)
+        extracted = extract_document_pages(
+            filename, raw_bytes, genai_client=rag.get_client_optional()
+        )
     except ValueError as err:
         raise HTTPException(status_code=400, detail=str(err)) from err
 
     chunks = chunk_document_pages(
-        pages,
+        extracted.pages,
         chunk_size=max(300, min(1800, chunk_size)),
         overlap=max(40, min(400, overlap)),
     )
@@ -115,8 +118,8 @@ async def ingest_document(
     except Exception as err:  # noqa: BLE001
         raise HTTPException(status_code=502, detail=str(err)) from err
 
-    total_chars = sum(len(p.text) for p in pages)
-    preview_text = "\n\n".join(p.text for p in pages)[:4000]
+    total_chars = sum(len(p.text) for p in extracted.pages)
+    preview_text = "\n\n".join(p.text for p in extracted.pages)[:4500]
 
     serialized_chunks = [
         {
@@ -130,13 +133,14 @@ async def ingest_document(
 
     return {
         "filename": filename,
-        "fileType": file_type,
+        "fileType": extracted.file_type,
         "sizeBytes": len(raw_bytes),
-        "pageCount": len(pages),
+        "pageCount": len(extracted.pages),
         "chunkCount": len(serialized_chunks),
         "totalChars": total_chars,
         "vectorDimensions": EMBEDDING_DIMENSION,
         "previewText": preview_text,
+        "previewImageDataUrl": extracted.preview_image_data_url,
         "chunks": serialized_chunks,
     }
 
@@ -160,14 +164,18 @@ async def embed_query(payload: EmbedRequest) -> Dict[str, Any]:
 @app.post("/chat/stream")
 async def chat_stream(payload: ChatStreamRequest) -> StreamingResponse:
     async def event_generator():
-        used_model = "gemini-2.5-flash"
+        used_model = "gemini-3.5-flash-lite"
         try:
-            async for kind, data in rag.stream_grounded_answer(
+            async for kind, data in rag.stream_smart_assistant(
                 query=payload.query,
                 retrieved_chunks=[c.model_dump() for c in payload.retrievedChunks],
                 chat_history=[m.model_dump() for m in payload.chatHistory],
+                has_documents=payload.hasDocuments,
+                document_names=payload.documentNames,
             ):
-                if kind == "token":
+                if kind == "mode":
+                    yield f"data: {json.dumps({'type': 'mode', 'mode': data})}\n\n"
+                elif kind == "token":
                     yield f"data: {json.dumps({'type': 'token', 'text': data})}\n\n"
                 elif kind == "model":
                     used_model = data
