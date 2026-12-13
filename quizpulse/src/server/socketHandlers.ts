@@ -191,6 +191,21 @@ export function registerSocketHandlers(io: SocketIOServer): void {
       gameManager.endQuestion(room);
     });
 
+    socket.on('toggle_pause_timer', (payload: { sessionId: string }) => {
+      const room = gameManager.getRoomBySession(payload.sessionId);
+      if (!room || room.hostSocketId !== socket.id) return;
+      gameManager.togglePauseTimer(room);
+    });
+
+    socket.on(
+      'add_time',
+      (payload: { sessionId: string; extraSeconds?: number }) => {
+        const room = gameManager.getRoomBySession(payload.sessionId);
+        if (!room || room.hostSocketId !== socket.id) return;
+        gameManager.addQuestionTime(room, payload.extraSeconds || 10);
+      }
+    );
+
     socket.on('next_question', async (payload: { sessionId: string }) => {
       const room = gameManager.getRoomBySession(payload.sessionId);
       if (!room || room.hostSocketId !== socket.id) return;

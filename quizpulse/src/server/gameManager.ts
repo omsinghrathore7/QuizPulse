@@ -51,6 +51,10 @@ export interface GameRoom {
   phase: GamePhase;
   currentQuestionIndex: number;
   questionStartedAtMs: number;
+  questionEndsAtMs: number;
+  effectiveTimeLimitSec: number;
+  isPaused: boolean;
+  pausedRemainingMs: number;
   startedAt: Date;
   players: Map<string, InternalPlayer>;
   lastReveal: QuestionRevealPayload | null;
@@ -104,6 +108,11 @@ class GameManager {
       questionStartedAtMs: sessionDoc.questionStartedAt
         ? new Date(sessionDoc.questionStartedAt).getTime()
         : 0,
+      questionEndsAtMs: 0,
+      effectiveTimeLimitSec:
+        quizDoc.questions[sessionDoc.currentQuestionIndex]?.timeLimit || 20,
+      isPaused: false,
+      pausedRemainingMs: 0,
       startedAt: sessionDoc.createdAt ? new Date(sessionDoc.createdAt) : new Date(),
       players: new Map(),
       lastReveal: null,
@@ -288,7 +297,11 @@ class GameManager {
     }
 
     room.phase = 'question';
+    room.isPaused = false;
+    room.pausedRemainingMs = 0;
+    room.effectiveTimeLimitSec = question.timeLimit;
     room.questionStartedAtMs = Date.now();
+    room.questionEndsAtMs = room.questionStartedAtMs + question.timeLimit * 1000;
 
     const payload = this.buildQuestionClientPayload(room);
     this.io?.to(`room:${room.pin}`).emit('question_started', payload);
@@ -301,6 +314,75 @@ class GameManager {
     room.questionTimer = setTimeout(() => {
       this.endQuestion(room);
     }, question.timeLimit * 1000);
+  }
+
+  public togglePauseTimer(room: GameRoom): void {
+    if (room.phase !== 'question') return;
+    if (!room.isPaused) {
+      room.pausedRemainingMs = Math.max(1000, room.questionEndsAtMs - Date.now());
+      room.isPaused = true;
+      this.clearTimers(room);
+      this.io?.to(`room:${room.pin}`).emit('timer_update', {
+        isPaused: true,
+        remainingMs: room.pausedRemainingMs,
+        endsAtMs: 0,
+        startedAtMs: room.questionStartedAtMs,
+        effectiveTimeLimit: room.effectiveTimeLimitSec,
+      });
+    } else {
+      room.isPaused = false;
+      const rem = Math.max(1000, room.pausedRemainingMs);
+      room.questionEndsAtMs = Date.now() + rem;
+      room.questionStartedAtMs =
+        room.questionEndsAtMs - room.effectiveTimeLimitSec * 1000;
+      this.clearTimers(room);
+      room.questionTimer = setTimeout(() => {
+        this.endQuestion(room);
+      }, rem);
+      this.io?.to(`room:${room.pin}`).emit('timer_update', {
+        isPaused: false,
+        remainingMs: rem,
+        endsAtMs: room.questionEndsAtMs,
+        startedAtMs: room.questionStartedAtMs,
+        effectiveTimeLimit: room.effectiveTimeLimitSec,
+      });
+    }
+  }
+
+  public addQuestionTime(room: GameRoom, extraSeconds: number): void {
+    if (room.phase !== 'question') return;
+    const safeExtra = Math.min(60, Math.max(5, Math.round(extraSeconds || 10)));
+    room.effectiveTimeLimitSec += safeExtra;
+
+    if (room.isPaused) {
+      room.pausedRemainingMs += safeExtra * 1000;
+      this.io?.to(`room:${room.pin}`).emit('timer_update', {
+        isPaused: true,
+        remainingMs: room.pausedRemainingMs,
+        endsAtMs: 0,
+        startedAtMs: room.questionStartedAtMs,
+        effectiveTimeLimit: room.effectiveTimeLimitSec,
+      });
+    } else {
+      const nextRemMs = Math.max(
+        1000,
+        room.questionEndsAtMs - Date.now() + safeExtra * 1000
+      );
+      room.questionEndsAtMs = Date.now() + nextRemMs;
+      room.questionStartedAtMs =
+        room.questionEndsAtMs - room.effectiveTimeLimitSec * 1000;
+      this.clearTimers(room);
+      room.questionTimer = setTimeout(() => {
+        this.endQuestion(room);
+      }, nextRemMs);
+      this.io?.to(`room:${room.pin}`).emit('timer_update', {
+        isPaused: false,
+        remainingMs: nextRemMs,
+        endsAtMs: room.questionEndsAtMs,
+        startedAtMs: room.questionStartedAtMs,
+        effectiveTimeLimit: room.effectiveTimeLimitSec,
+      });
+    }
   }
 
   public submitAnswer(
@@ -331,10 +413,18 @@ class GameManager {
     }
 
     const nowMs = Date.now();
-    const totalTimeSec = question.timeLimit;
+    const totalTimeSec = Math.max(
+      1,
+      room.effectiveTimeLimitSec || question.timeLimit
+    );
+    const remainingMs = room.isPaused
+      ? room.pausedRemainingMs
+      : room.questionEndsAtMs > 0
+      ? Math.max(0, room.questionEndsAtMs - nowMs)
+      : Math.max(0, totalTimeSec * 1000 - (nowMs - room.questionStartedAtMs));
     const responseTimeSec = Math.min(
       totalTimeSec,
-      Math.max(0, (nowMs - room.questionStartedAtMs) / 1000)
+      Math.max(0, totalTimeSec - remainingMs / 1000)
     );
 
     const isCorrect = selectedOption.isCorrect;
@@ -766,8 +856,12 @@ class GameManager {
   private buildQuestionClientPayload(room: GameRoom): QuestionClientPayload | null {
     const q = room.questions[room.currentQuestionIndex];
     if (!q) return null;
-    const elapsedMs = Math.max(0, Date.now() - room.questionStartedAtMs);
-    const remainingMs = Math.max(0, q.timeLimit * 1000 - elapsedMs);
+    const totalSec = room.effectiveTimeLimitSec || q.timeLimit;
+    const remainingMs = room.isPaused
+      ? Math.max(0, room.pausedRemainingMs)
+      : room.questionEndsAtMs > 0
+      ? Math.max(0, room.questionEndsAtMs - Date.now())
+      : Math.max(0, totalSec * 1000 - Math.max(0, Date.now() - room.questionStartedAtMs));
 
     return {
       index: room.currentQuestionIndex,
@@ -775,9 +869,12 @@ class GameManager {
       prompt: q.prompt,
       type: q.type,
       timeLimit: q.timeLimit,
+      effectiveTimeLimit: totalSec,
       pointsMultiplier: q.pointsMultiplier,
       startedAtMs: room.questionStartedAtMs,
+      endsAtMs: room.isPaused ? 0 : room.questionEndsAtMs,
       remainingMs,
+      isPaused: room.isPaused,
       imageUrl: q.imageUrl || undefined,
       documentName: q.documentName || undefined,
       documentExcerpt: q.documentExcerpt || undefined,

@@ -65,9 +65,12 @@ export interface QuestionClientPayload {
   prompt: string;
   type: QuestionType;
   timeLimit: QuestionTimeLimit;
+  effectiveTimeLimit?: number;
   pointsMultiplier: PointMultiplier;
   startedAtMs: number;
+  endsAtMs?: number;
   remainingMs: number;
+  isPaused?: boolean;
   imageUrl?: string;
   documentName?: string;
   documentExcerpt?: string;

@@ -118,6 +118,26 @@ function PlayerControllerContent() {
       setSelectedOptionId(undefined);
       setFeedback(null);
     };
+    const onTimerUpdate = (data: {
+      isPaused: boolean;
+      remainingMs: number;
+      endsAtMs: number;
+      startedAtMs: number;
+      effectiveTimeLimit: number;
+    }) => {
+      setQuestion((prev) =>
+        prev
+          ? {
+              ...prev,
+              isPaused: data.isPaused,
+              remainingMs: data.remainingMs,
+              endsAtMs: data.endsAtMs,
+              startedAtMs: data.startedAtMs,
+              effectiveTimeLimit: data.effectiveTimeLimit,
+            }
+          : prev
+      );
+    };
     const onAnswerReceived = (data: { optionId: string }) => {
       setHasAnswered(true);
       setSelectedOptionId(data.optionId);
@@ -172,6 +192,7 @@ function PlayerControllerContent() {
     socket.on('player_sync', onSync);
     socket.on('question_countdown', onCountdown);
     socket.on('question_started', onQuestionStarted);
+    socket.on('timer_update', onTimerUpdate);
     socket.on('answer_received', onAnswerReceived);
     socket.on('time_up', onTimeUp);
     socket.on('leaderboard_update', onLeaderboard);
@@ -183,6 +204,7 @@ function PlayerControllerContent() {
       socket.off('player_sync', onSync);
       socket.off('question_countdown', onCountdown);
       socket.off('question_started', onQuestionStarted);
+      socket.off('timer_update', onTimerUpdate);
       socket.off('answer_received', onAnswerReceived);
       socket.off('time_up', onTimeUp);
       socket.off('leaderboard_update', onLeaderboard);
@@ -194,13 +216,17 @@ function PlayerControllerContent() {
 
   // Final-5-second countdown tick on participant screen
   useEffect(() => {
-    if (phase !== 'question' || !question) {
+    if (phase !== 'question' || !question || question.isPaused) {
       lastPlayerTickRef.current = -1;
       return;
     }
     const timer = setInterval(() => {
-      const elapsed = Math.max(0, Date.now() - question.startedAtMs);
-      const rem = Math.max(0, Math.ceil((question.timeLimit * 1000 - elapsed) / 1000));
+      const totalSec = question.effectiveTimeLimit || question.timeLimit;
+      const remMs =
+        question.endsAtMs && question.endsAtMs > 0
+          ? Math.max(0, question.endsAtMs - Date.now())
+          : Math.max(0, totalSec * 1000 - Math.max(0, Date.now() - question.startedAtMs));
+      const rem = Math.max(0, Math.ceil(remMs / 1000));
       if (rem > 0 && rem <= 5 && rem !== lastPlayerTickRef.current) {
         lastPlayerTickRef.current = rem;
         soundEngine.playCue('countdown', `p-tick:${question.index}:${rem}`);

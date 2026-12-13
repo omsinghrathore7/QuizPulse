@@ -18,6 +18,8 @@ import {
   LayoutDashboard,
   FlagOff,
   Trophy,
+  Pause,
+  Clock,
 } from 'lucide-react';
 import { getSocket } from '@/lib/socket-client';
 import { soundEngine, type SoundCueType } from '@/lib/soundEngine';
@@ -59,6 +61,7 @@ export default function HostLivePage() {
   const [answeredCount, setAnsweredCount] = useState(0);
   const [countdownNum, setCountdownNum] = useState(3);
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const [timerPaused, setTimerPaused] = useState(false);
   const [copied, setCopied] = useState(false);
   const [joinOrigin, setJoinOrigin] = useState('');
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
@@ -85,7 +88,10 @@ export default function HostLivePage() {
         setWrongAnswers(sync.wrongAnswers || []);
       }
       if (sync.question && sync.phase === 'question') {
+        setTimerPaused(Boolean(sync.question.isPaused));
         setSecondsLeft(Math.ceil(sync.question.remainingMs / 1000));
+      } else {
+        setTimerPaused(false);
       }
       setLoading(false);
     }
@@ -99,13 +105,37 @@ export default function HostLivePage() {
       setCountdownNum(data.countdownSeconds || 3);
       setReveal(null);
       setAnsweredCount(0);
+      setTimerPaused(false);
     };
     const onQuestionStarted = (q: QuestionClientPayload) => {
       setPhase('question');
       setQuestion(q);
       setReveal(null);
       setAnsweredCount(0);
-      setSecondsLeft(q.timeLimit);
+      setTimerPaused(Boolean(q.isPaused));
+      setSecondsLeft(q.effectiveTimeLimit || q.timeLimit);
+    };
+    const onTimerUpdate = (data: {
+      isPaused: boolean;
+      remainingMs: number;
+      endsAtMs: number;
+      startedAtMs: number;
+      effectiveTimeLimit: number;
+    }) => {
+      setTimerPaused(data.isPaused);
+      setSecondsLeft(Math.max(0, Math.ceil(data.remainingMs / 1000)));
+      setQuestion((prev) =>
+        prev
+          ? {
+              ...prev,
+              isPaused: data.isPaused,
+              remainingMs: data.remainingMs,
+              endsAtMs: data.endsAtMs,
+              startedAtMs: data.startedAtMs,
+              effectiveTimeLimit: data.effectiveTimeLimit,
+            }
+          : prev
+      );
     };
     const onAnswerCount = (data: { answeredCount: number }) => {
       setAnsweredCount(data.answeredCount);
@@ -116,6 +146,7 @@ export default function HostLivePage() {
     }) => {
       setPhase('reveal');
       setReveal(data.reveal);
+      setTimerPaused(false);
       if (data.leaderboard) setLeaderboard(data.leaderboard);
       setSecondsLeft(0);
     };
@@ -185,6 +216,7 @@ export default function HostLivePage() {
       socket.on('lobby_update', onLobbyUpdate);
       socket.on('question_countdown', onCountdown);
       socket.on('question_started', onQuestionStarted);
+      socket.on('timer_update', onTimerUpdate);
       socket.on('answer_count_update', onAnswerCount);
       socket.on('time_up', onTimeUp);
       socket.on('leaderboard_update', onLeaderboardUpdate);
@@ -208,6 +240,7 @@ export default function HostLivePage() {
         activeSocket.off('lobby_update', onLobbyUpdate);
         activeSocket.off('question_countdown', onCountdown);
         activeSocket.off('question_started', onQuestionStarted);
+        activeSocket.off('timer_update', onTimerUpdate);
         activeSocket.off('answer_count_update', onAnswerCount);
         activeSocket.off('time_up', onTimeUp);
         activeSocket.off('leaderboard_update', onLeaderboardUpdate);
@@ -233,9 +266,17 @@ export default function HostLivePage() {
       return;
     }
 
+    if (timerPaused) {
+      return;
+    }
+
     const updateClock = () => {
-      const elapsed = Math.max(0, Date.now() - question.startedAtMs);
-      const rem = Math.max(0, Math.ceil((question.timeLimit * 1000 - elapsed) / 1000));
+      const totalSec = question.effectiveTimeLimit || question.timeLimit;
+      const remMs =
+        question.endsAtMs && question.endsAtMs > 0
+          ? Math.max(0, question.endsAtMs - Date.now())
+          : Math.max(0, totalSec * 1000 - Math.max(0, Date.now() - question.startedAtMs));
+      const rem = Math.max(0, Math.ceil(remMs / 1000));
       setSecondsLeft(rem);
       if (rem > 0 && rem !== lastTickSecRef.current) {
         lastTickSecRef.current = rem;
@@ -246,7 +287,15 @@ export default function HostLivePage() {
     updateClock();
     const timer = setInterval(updateClock, 200);
     return () => clearInterval(timer);
-  }, [phase, question]);
+  }, [phase, question, timerPaused]);
+
+  function handleTogglePauseTimer() {
+    getSocket().emit('toggle_pause_timer', { sessionId });
+  }
+
+  function handleAddTime(extraSeconds: number) {
+    getSocket().emit('add_time', { sessionId, extraSeconds });
+  }
 
   function handleConfirmEndQuiz() {
     setConfirmEndOpen(false);
@@ -467,14 +516,53 @@ export default function HostLivePage() {
               <SoundControls showPreviewMenu />
 
               {phase === 'question' ? (
-                <button
-                  type="button"
-                  onClick={handleEndQuestionEarly}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-extrabold text-white shadow-sm hover:bg-slate-800"
-                >
-                  <SkipForward className="h-4 w-4" />
-                  <span>End Timer</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={handleTogglePauseTimer}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-extrabold shadow-sm transition ${
+                      timerPaused
+                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
+                    }`}
+                  >
+                    {timerPaused ? (
+                      <Play className="h-4 w-4 fill-current" />
+                    ) : (
+                      <Pause className="h-4 w-4 fill-current" />
+                    )}
+                    <span>{timerPaused ? 'Resume' : 'Pause'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleAddTime(10)}
+                    title="Add 10 seconds"
+                    className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-slate-800 shadow-sm hover:bg-slate-100"
+                  >
+                    <Clock className="h-3.5 w-3.5 text-kahoot-purple" />
+                    <span>+10s</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleAddTime(30)}
+                    title="Add 30 seconds"
+                    className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-slate-800 shadow-sm hover:bg-slate-100"
+                  >
+                    <Clock className="h-3.5 w-3.5 text-kahoot-blue" />
+                    <span>+30s</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleEndQuestionEarly}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-extrabold text-white shadow-sm hover:bg-slate-800"
+                  >
+                    <SkipForward className="h-4 w-4" />
+                    <span>End Timer</span>
+                  </button>
+                </>
               ) : (
                 <>
                   {question.index + 1 < question.totalQuestions && (
@@ -548,16 +636,23 @@ export default function HostLivePage() {
               </div>
 
               {/* Exact Center Screen Countdown Timer */}
-              <div className="flex w-full flex-1 items-center justify-center py-2">
+              <div className="flex w-full flex-1 flex-col items-center justify-center gap-2 py-2">
                 <div
                   className={`flex h-24 w-24 items-center justify-center rounded-full text-4xl font-black text-white shadow-2xl transition sm:h-28 sm:w-28 sm:text-5xl ${
-                    secondsLeft <= 5
+                    timerPaused
+                      ? 'bg-amber-500 ring-4 ring-amber-200'
+                      : secondsLeft <= 5
                       ? 'animate-pulse bg-[#E21B3C] ring-4 ring-red-300'
                       : 'bg-kahoot-purple ring-4 ring-white/80'
                   }`}
                 >
                   {secondsLeft}
                 </div>
+                {timerPaused && (
+                  <span className="rounded-full bg-amber-300 px-3 py-0.5 text-xs font-black uppercase tracking-widest text-slate-950 shadow">
+                    Paused
+                  </span>
+                )}
               </div>
 
               {/* Bottom 2x2 Answer Choices Grid */}

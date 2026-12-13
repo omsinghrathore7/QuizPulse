@@ -871,4 +871,75 @@ export function AIQuizModal({
               <div className="border-t border-slate-100 p-4 pt-3">
                 <textarea
                   rows={3}
-          
+                  disabled={loading}
+                  value={customPrompt}
+                  onChange={(e) => {
+                    setPromptEdited(true);
+                    setCustomPrompt(e.target.value);
+                  }}
+                  placeholder="Customize the AI generation prompt instructions (tone, exam pattern, language, focus areas)..."
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/70 p-3 text-xs font-medium text-slate-800 focus:border-kahoot-purple focus:bg-white focus:outline-none"
+                />
+              </div>
+            )}
+          </div>
+
+          {loading && (
+            <div className="space-y-2 rounded-xl border border-purple-200 bg-purple-50 p-4">
+              <div className="flex items-center justify-between text-xs font-extrabold text-kahoot-purple">
+                <span className="flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>{progressText}</span>
+                </span>
+                <span>{progressPct}%</span>
+              </div>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-purple-200">
+                <div
+                  className="h-full rounded-full bg-kahoot-purple transition-all duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700">
+              {error}
+            </div>
+          )}
+
+          <div className="flex justify-end gap-3 pt-2">
+            {loading ? (
+              <button
+                type="button"
+                onClick={handleStopGeneration}
+                className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-red-700"
+              >
+                <Square className="h-3.5 w-3.5 fill-current" />
+                <span>Stop &amp; Keep Generated</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-100"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={parsingPhoto || parsingDoc}
+                  className="inline-flex items-center gap-2 rounded-xl bg-kahoot-purple px-6 py-2.5 text-sm font-extrabold text-white shadow-btn-3d-sm transition hover:bg-kahoot-darkPurple disabled:opacity-60"
+                >
+                  <Wand2 className="h-4 w-4" />
+                  <span>Generate Quiz</span>
+                </button>
+              </>
+            )}
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
