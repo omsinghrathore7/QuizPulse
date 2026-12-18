@@ -12,7 +12,6 @@ import {
   Copy,
   Crop,
   FileText,
-  HelpCircle,
   Image as ImageIcon,
   Info,
   Loader2,
@@ -1499,14 +1498,6 @@ export function QuizCreatorStudio() {
               <span>Properties</span>
             </button>
           </div>
-
-          <Link
-            href="/home?section=help"
-            className="flex flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-bold text-slate-500 hover:bg-slate-100"
-          >
-            <HelpCircle className="h-5 w-5" />
-            <span>Help</span>
-          </Link>
         </div>
       </div>
 

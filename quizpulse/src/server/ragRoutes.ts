@@ -1,4 +1,5 @@
 import express, { NextFunction, Request, Response } from 'express';
+import mongoose from 'mongoose';
 import multer from 'multer';
 import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
@@ -220,6 +221,14 @@ export function createRagRouter(): express.Router {
   });
 
   router.use(requireExpressAuth);
+
+  router.param('id', (_req, res, next, val: string) => {
+    if (!mongoose.Types.ObjectId.isValid(val)) {
+      res.status(400).json({ error: 'Invalid resource ID format.' });
+      return;
+    }
+    next();
+  });
 
   // List user's uploaded files
   router.get('/documents', async (req: AuthedRequest, res: Response) => {
@@ -555,9 +564,10 @@ export function createRagRouter(): express.Router {
         return;
       }
 
-      let convo = conversationId
-        ? await RagConversation.findOne({ _id: conversationId, ownerId })
-        : null;
+      let convo =
+        conversationId && mongoose.Types.ObjectId.isValid(conversationId)
+          ? await RagConversation.findOne({ _id: conversationId, ownerId })
+          : null;
 
       let effectiveQuery = query;
 

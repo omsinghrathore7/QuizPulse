@@ -5,18 +5,20 @@ import { GameReport } from '@/models/GameReport';
 import { requireAuth } from '@/lib/auth';
 
 interface RouteParams {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export async function GET(_req: NextRequest, { params }: RouteParams) {
   const { user, errorResponse } = await requireAuth();
   if (errorResponse) return errorResponse;
 
+  const { id } = await params;
+
   try {
     await connectDB();
-    const idFilter = mongoose.Types.ObjectId.isValid(params.id)
-      ? { _id: params.id }
-      : { sessionId: params.id };
+    const idFilter = mongoose.Types.ObjectId.isValid(id)
+      ? { _id: id }
+      : { sessionId: id };
     const query =
       user.role === 'admin' ? idFilter : { ...idFilter, hostId: user.userId };
 

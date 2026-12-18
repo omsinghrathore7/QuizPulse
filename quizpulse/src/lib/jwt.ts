@@ -9,10 +9,31 @@ export interface AuthTokenPayload {
   role: 'host' | 'admin';
 }
 
+declare global {
+  // eslint-disable-next-line no-var
+  var _qpEphemeralJwtSecret: string | undefined;
+}
+
+export function getJwtSecretString(): string {
+  const configured = process.env.JWT_SECRET?.trim();
+  if (configured && configured.length >= 16) {
+    return configured;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET must be set to a strong >=16-char secret in production.');
+  }
+  if (!global._qpEphemeralJwtSecret) {
+    const bytes = new Uint8Array(32);
+    globalThis.crypto.getRandomValues(bytes);
+    global._qpEphemeralJwtSecret = Array.from(bytes, (b) =>
+      b.toString(16).padStart(2, '0')
+    ).join('');
+  }
+  return global._qpEphemeralJwtSecret;
+}
+
 function getJwtSecret(): Uint8Array {
-  const secret =
-    process.env.JWT_SECRET || 'dev-fallback-secret-change-me-in-production';
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(getJwtSecretString());
 }
 
 export async function signAuthToken(payload: AuthTokenPayload): Promise<string> {

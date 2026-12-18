@@ -25,9 +25,11 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
   const nextPath = searchParams.get('next') || '/home';
   const { setAuthSession, user } = useAuth();
 
+  const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
   const [step, setStep] = useState<'contact' | 'otp'>('contact');
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
+  const [notRegisteredHint, setNotRegisteredHint] = useState(false);
   const [digits, setDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [resendCooldown, setResendCooldown] = useState(0);
@@ -56,6 +58,7 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
   async function requestOtpCode() {
     setError('');
     setInfo('');
+    setNotRegisteredHint(false);
     setLoading(true);
     try {
       const res = await fetch('/api/auth/otp/request', {
@@ -65,6 +68,9 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.code === 'EMAIL_NOT_REGISTERED') {
+          setNotRegisteredHint(true);
+        }
         throw new Error(data.error || 'Could not send verification code.');
       }
       setEmail(data.email || email.trim().toLowerCase());
@@ -85,6 +91,33 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
 
   async function handleRequestOtp(e: React.FormEvent) {
     e.preventDefault();
+    setError('');
+    setNotRegisteredHint(false);
+
+    if (mode === 'signup') {
+      if (name.trim().length < 2) {
+        setError('Please enter your full name (at least 2 characters) to register.');
+        return;
+      }
+      setLoading(true);
+      try {
+        const regRes = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, name: name.trim() }),
+        });
+        const regData = await regRes.json();
+        if (!regRes.ok) {
+          throw new Error(regData.error || 'Registration failed.');
+        }
+      } catch (err) {
+        setLoading(false);
+        setError(err instanceof Error ? err.message : 'Registration failed.');
+        return;
+      }
+      setLoading(false);
+    }
+
     await requestOtpCode();
   }
 
@@ -205,24 +238,79 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
         <div className="overflow-hidden rounded-3xl bg-white p-8 text-slate-900 shadow-2xl">
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-kahoot-purple/10 px-3 py-1 text-xs font-extrabold text-kahoot-purple">
             <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Passwordless OTP Login</span>
+            <span>Registered Host OTP Access</span>
           </div>
+
+          {step === 'contact' && (
+            <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 text-xs font-extrabold">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('login');
+                  setError('');
+                  setNotRegisteredHint(false);
+                }}
+                className={`rounded-lg py-2 transition ${
+                  mode === 'login'
+                    ? 'bg-white text-kahoot-purple shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Host Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('signup');
+                  setError('');
+                  setNotRegisteredHint(false);
+                }}
+                className={`rounded-lg py-2 transition ${
+                  mode === 'signup'
+                    ? 'bg-white text-kahoot-purple shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Register Host
+              </button>
+            </div>
+          )}
 
           <h1 className="text-2xl font-black text-slate-900">
             {step === 'otp'
               ? 'Verify 6-Digit Code'
-              : initialMode === 'signup'
-              ? 'Create QuizPulse Account'
-              : 'Sign in with Email OTP'}
+              : mode === 'signup'
+              ? 'Create Host Account'
+              : 'Host Sign In'}
           </h1>
           <p className="mt-1.5 text-sm font-medium text-slate-500">
             {step === 'otp'
               ? `Enter the 6-digit verification code sent to ${email}.`
-              : 'Enter your email address to receive an instant one-time verification code — no password required.'}
+              : mode === 'signup'
+              ? 'Register your name and verified email address first, then confirm with a 6-digit OTP.'
+              : 'Only registered host emails can receive a 6-digit sign-in code.'}
           </p>
 
           {step === 'contact' ? (
             <form onSubmit={handleRequestOtp} className="mt-6 space-y-4">
+              {mode === 'signup' && (
+                <div>
+                  <label className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    minLength={2}
+                    maxLength={60}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your name"
+                    className="w-full rounded-xl border-2 border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-kahoot-purple focus:outline-none"
+                  />
+                </div>
+              )}
+
               <div>
                 <label className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   Email Address
@@ -237,25 +325,22 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
                 />
               </div>
 
-              {initialMode === 'signup' && (
-                <div>
-                  <label className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                    Display Name (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={60}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name or username"
-                    className="w-full rounded-xl border-2 border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-kahoot-purple focus:outline-none"
-                  />
-                </div>
-              )}
-
               {error && (
                 <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
-                  {error}
+                  <p>{error}</p>
+                  {notRegisteredHint && mode === 'login' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode('signup');
+                        setError('');
+                        setNotRegisteredHint(false);
+                      }}
+                      className="mt-1.5 inline-block font-black text-kahoot-purple underline"
+                    >
+                      Register this email now &rarr;
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -269,8 +354,44 @@ export function OtpAuthCard({ initialMode = 'login' }: OtpAuthCardProps) {
                 ) : (
                   <Mail className="h-4 w-4" />
                 )}
-                <span>Send OTP</span>
+                <span>
+                  {mode === 'signup' ? 'Register & Send OTP' : 'Send Sign-In OTP'}
+                </span>
               </button>
+
+              <div className="pt-1 text-center text-xs font-semibold text-slate-500">
+                {mode === 'login' ? (
+                  <>
+                    New host?{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode('signup');
+                        setError('');
+                        setNotRegisteredHint(false);
+                      }}
+                      className="font-extrabold text-kahoot-purple hover:underline"
+                    >
+                      Register an account
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    Already registered?{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode('login');
+                        setError('');
+                        setNotRegisteredHint(false);
+                      }}
+                      className="font-extrabold text-kahoot-purple hover:underline"
+                    >
+                      Sign in with OTP
+                    </button>
+                  </>
+                )}
+              </div>
             </form>
           ) : (
             <form onSubmit={handleVerifyOtp} className="mt-6 space-y-5">

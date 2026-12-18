@@ -19,7 +19,6 @@ const verifySchema = z.object({
   name: z.string().trim().min(1).max(60).optional(),
 });
 
-const AVATAR_COLORS = ['#46178F', '#1368CE', '#E21B3C', '#26890C', '#D89E00'];
 const MAX_VERIFY_ATTEMPTS = 3;
 
 export async function POST(req: NextRequest) {
@@ -92,31 +91,24 @@ export async function POST(req: NextRequest) {
     await OtpToken.deleteMany({ email });
 
     const emailPrefix = email.split('@')[0].slice(0, 40) || 'host';
-    const defaultName =
-      parsed.data.name?.trim() || emailPrefix;
 
-    let user = await User.findOne({ email });
+    const user = await User.findOne({ email });
     if (!user) {
-      user = await User.create({
-        email,
-        name: defaultName,
-        username: emailPrefix,
-        role: 'host',
-        avatarColor:
-          AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)],
-        completedTasks: ['create-account'],
-        lastLogin: new Date(),
-      });
-    } else {
-      user.lastLogin = new Date();
-      if (!user.username) {
-        user.username = emailPrefix;
-      }
-      if (parsed.data.name?.trim()) {
-        user.name = parsed.data.name.trim();
-      }
-      await user.save();
+      return NextResponse.json(
+        { error: 'Account not registered. Please register before verifying.' },
+        { status: 403 }
+      );
     }
+
+    user.lastLogin = new Date();
+    user.emailVerified = true;
+    if (!user.username) {
+      user.username = emailPrefix;
+    }
+    if (parsed.data.name?.trim()) {
+      user.name = parsed.data.name.trim();
+    }
+    await user.save();
 
     const jwt = await signAuthToken({
       userId: user._id.toString(),

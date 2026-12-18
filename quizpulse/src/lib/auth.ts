@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import {
   AUTH_COOKIE_NAME,
   extractTokenFromCookieHeader,
+  getJwtSecretString,
   signAuthToken,
   verifyAuthToken,
   type AuthTokenPayload,
@@ -18,10 +19,11 @@ export {
 };
 
 export async function getAuthUser(): Promise<AuthTokenPayload | null> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   let token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
   if (!token) {
-    const authHeader = headers().get('authorization') || '';
+    const reqHeaders = await headers();
+    const authHeader = reqHeaders.get('authorization') || '';
     if (authHeader.toLowerCase().startsWith('bearer ')) {
       token = authHeader.slice(7).trim();
     }
@@ -48,7 +50,7 @@ export async function requireAuth(): Promise<
 }
 
 function getOtpSecret(): string {
-  return process.env.JWT_SECRET || 'dev-fallback-secret-change-me-in-production';
+  return getJwtSecretString();
 }
 
 export function hashOtp(email: string, otp: string): string {

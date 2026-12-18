@@ -4,9 +4,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  experimental: {
-    serverComponentsExternalPackages: ['pdf-parse', 'officeparser', 'nodemailer'],
-  },
+  serverExternalPackages: ['pdf-parse', 'officeparser', 'nodemailer'],
 };
 
 export default nextConfig;

@@ -1,5 +1,20 @@
 import { z } from 'zod';
 
+function isSafeMediaUrl(val: string): boolean {
+  if (!val) return true;
+  const trimmed = val.trim();
+  if (trimmed.startsWith('/images/') || trimmed.startsWith('/')) {
+    return !trimmed.startsWith('//');
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return true;
+  }
+  if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,/i.test(trimmed)) {
+    return true;
+  }
+  return false;
+}
+
 export const optionSchema = z.object({
   id: z.string().min(1),
   text: z.string().trim().min(1, 'Option text cannot be empty').max(220),
@@ -16,7 +31,13 @@ export const questionSchema = z
     pointsMultiplier: z.union([z.literal(1), z.literal(2)]),
     options: z.array(optionSchema).min(2).max(4),
     explanation: z.string().trim().max(600).optional().default(''),
-    imageUrl: z.string().trim().max(750000).optional().default(''),
+    imageUrl: z
+      .string()
+      .trim()
+      .max(750000)
+      .optional()
+      .default('')
+      .refine(isSafeMediaUrl, 'Unsupported or unsafe image URL.'),
     documentName: z.string().trim().max(200).optional().default(''),
     documentExcerpt: z.string().trim().max(4000).optional().default(''),
     multiSelect: z.boolean().optional().default(false),
@@ -32,7 +53,13 @@ export const quizPayloadSchema = z.object({
   category: z.string().trim().max(50).optional().default('General'),
   coverColor: z.string().trim().optional().default('#46178F'),
   themeId: z.string().trim().max(60).optional().default('royal-3d'),
-  customThemeUrl: z.string().trim().max(850000).optional().default(''),
+  customThemeUrl: z
+    .string()
+    .trim()
+    .max(850000)
+    .optional()
+    .default('')
+    .refine(isSafeMediaUrl, 'Unsupported or unsafe custom theme URL.'),
   isStarred: z.boolean().optional().default(false),
   questions: z
     .array(questionSchema)

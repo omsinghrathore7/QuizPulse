@@ -38,12 +38,42 @@ app
     }
 
     const expressApp = express();
+    expressApp.disable('x-powered-by');
+    expressApp.use((_req, res, nextFn) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+      res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+      res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+      nextFn();
+    });
+
     const server = http.createServer(expressApp);
+
+    const allowedOrigins = [
+      process.env.NEXT_PUBLIC_APP_URL,
+      process.env.RAILWAY_PUBLIC_DOMAIN
+        ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
+        : undefined,
+      ...(dev ? ['http://localhost:3000', 'http://127.0.0.1:3000'] : []),
+    ]
+      .filter((v): v is string => Boolean(v && v.trim()))
+      .map((v) => v.trim().replace(/\/+$/, ''));
 
     const io = new SocketIOServer(server, {
       path: '/socket.io',
       cors: {
-        origin: process.env.NEXT_PUBLIC_APP_URL || true,
+        origin: (origin, callback) => {
+          if (!origin || allowedOrigins.length === 0) {
+            callback(null, true);
+            return;
+          }
+          const cleanOrigin = origin.replace(/\/+$/, '');
+          if (allowedOrigins.includes(cleanOrigin)) {
+            callback(null, true);
+          } else {
+            callback(new Error('Origin not permitted by Socket.IO CORS'));
+          }
+        },
         credentials: true,
       },
     });

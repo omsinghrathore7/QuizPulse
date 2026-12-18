@@ -4,10 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   BadgeCheck,
-  ChevronDown,
-  ChevronUp,
   CreditCard,
-  HelpCircle,
   LogOut,
   Settings,
   ShieldCheck,
@@ -20,7 +17,6 @@ import { useAuth } from '@/components/AuthProvider';
 export function ProfilePopover() {
   const { user, patchProfile, signOut } = useAuth();
   const [open, setOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -168,48 +164,6 @@ export function ProfilePopover() {
                 </span>
               )}
             </Link>
-
-            <button
-              type="button"
-              onClick={() => setResourcesOpen((v) => !v)}
-              className="flex w-full items-center justify-between px-5 py-2.5 font-semibold text-slate-700 transition hover:bg-slate-50"
-            >
-              <span className="flex items-center gap-3">
-                <HelpCircle className="h-4 w-4 text-slate-500" />
-                <span>Resources</span>
-              </span>
-              {resourcesOpen ? (
-                <ChevronUp className="h-4 w-4 text-slate-400" />
-              ) : (
-                <ChevronDown className="h-4 w-4 text-slate-400" />
-              )}
-            </button>
-
-            {resourcesOpen && (
-              <div className="space-y-1 bg-slate-50 px-8 py-2 text-xs font-semibold text-slate-600">
-                <Link
-                  href="/home?section=features"
-                  onClick={() => setOpen(false)}
-                  className="block py-1 hover:text-kahoot-purple"
-                >
-                  Host Quick-Start Guide
-                </Link>
-                <Link
-                  href="/creator"
-                  onClick={() => setOpen(false)}
-                  className="block py-1 hover:text-kahoot-purple"
-                >
-                  AI &amp; File Upload Tips
-                </Link>
-                <Link
-                  href="/home?section=help"
-                  onClick={() => setOpen(false)}
-                  className="block py-1 hover:text-kahoot-purple"
-                >
-                  Help Center &amp; FAQ
-                </Link>
-              </div>
-            )}
           </div>
 
           <div className="border-t border-slate-100 p-1.5">

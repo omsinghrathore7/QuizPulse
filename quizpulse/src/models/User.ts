@@ -18,6 +18,7 @@ export interface IUser extends Document {
   phone?: string;
   role: UserRole;
   avatarColor: string;
+  emailVerified?: boolean;
   isVerifiedBadge: boolean;
   plan: UserPlan;
   childProfiles: IChildProfile[];
@@ -75,6 +76,10 @@ const UserSchema = new Schema<IUser>(
     avatarColor: {
       type: String,
       default: '#0F9D8A',
+    },
+    emailVerified: {
+      type: Boolean,
+      default: true,
     },
     isVerifiedBadge: {
       type: Boolean,

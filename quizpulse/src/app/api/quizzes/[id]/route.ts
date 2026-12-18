@@ -6,7 +6,7 @@ import { requireAuth } from '@/lib/auth';
 import { quizPayloadSchema } from '@/lib/validation';
 
 interface RouteParams {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 function isQuizOwner(
@@ -23,13 +23,14 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
   const { user, errorResponse } = await requireAuth();
   if (errorResponse) return errorResponse;
 
-  if (!mongoose.Types.ObjectId.isValid(params.id)) {
+  const { id } = await params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
     return NextResponse.json({ error: 'Invalid quiz ID' }, { status: 400 });
   }
 
   try {
     await connectDB();
-    const quiz = await Quiz.findById(params.id).lean();
+    const quiz = await Quiz.findById(id).lean();
     if (!quiz) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 });
     }
@@ -47,7 +48,8 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
   const { user, errorResponse } = await requireAuth();
   if (errorResponse) return errorResponse;
 
-  if (!mongoose.Types.ObjectId.isValid(params.id)) {
+  const { id } = await params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
     return NextResponse.json({ error: 'Invalid quiz ID' }, { status: 400 });
   }
 
@@ -62,7 +64,7 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
     }
 
     await connectDB();
-    const existing = await Quiz.findById(params.id).select('ownerId hostId').lean();
+    const existing = await Quiz.findById(id).select('ownerId hostId').lean();
     if (!existing) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 });
     }
@@ -71,7 +73,7 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
     }
 
     const quiz = await Quiz.findByIdAndUpdate(
-      params.id,
+      id,
       {
         $set: {
           ...parsed.data,
@@ -92,13 +94,14 @@ export async function DELETE(_req: NextRequest, { params }: RouteParams) {
   const { user, errorResponse } = await requireAuth();
   if (errorResponse) return errorResponse;
 
-  if (!mongoose.Types.ObjectId.isValid(params.id)) {
+  const { id } = await params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
     return NextResponse.json({ error: 'Invalid quiz ID' }, { status: 400 });
   }
 
   try {
     await connectDB();
-    const existing = await Quiz.findById(params.id).select('ownerId hostId').lean();
+    const existing = await Quiz.findById(id).select('ownerId hostId').lean();
     if (!existing) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 });
     }
@@ -106,7 +109,7 @@ export async function DELETE(_req: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: 'Forbidden: you do not own this quiz.' }, { status: 403 });
     }
 
-    await Quiz.deleteOne({ _id: params.id });
+    await Quiz.deleteOne({ _id: id });
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('DELETE /api/quizzes/[id] error:', err);
