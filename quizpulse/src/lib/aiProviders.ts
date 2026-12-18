@@ -18,6 +18,7 @@ export const AGENT_DISPLAY_LABELS: Record<AiAgentChoice, string> = {
 export interface ResolvedProvider {
   kind: 'gemini' | 'grok_xai' | 'groq' | 'openai' | 'claude';
   apiKey: string;
+  model?: string;
   displayLabel: string;
 }
 
@@ -45,17 +46,20 @@ export function isRealKey(val?: string): string {
   return val && val.trim() && !val.trim().startsWith('your-') ? val.trim() : '';
 }
 
-export function resolveAiProvider(requestedAgent: AiAgentChoice): ResolvedProvider | null {
+function getConfiguredKeys() {
   const geminiKey = isRealKey(process.env.GEMINI_API_KEY);
   const xaiKey = isRealKey(process.env.XAI_API_KEY);
+  const rawOpenai = isRealKey(process.env.OPENAI_API_KEY);
   const groqKey =
     isRealKey(process.env.GROQ_API_KEY) ||
-    (isRealKey(process.env.OPENAI_API_KEY).startsWith('gsk_')
-      ? isRealKey(process.env.OPENAI_API_KEY)
-      : '');
-  const openaiRaw = isRealKey(process.env.OPENAI_API_KEY);
-  const openaiKey = openaiRaw && !openaiRaw.startsWith('gsk_') ? openaiRaw : '';
+    (rawOpenai.startsWith('gsk_') ? rawOpenai : '');
+  const openaiKey = rawOpenai && !rawOpenai.startsWith('gsk_') ? rawOpenai : '';
   const claudeKey = isRealKey(process.env.ANTHROPIC_API_KEY);
+  return { geminiKey, xaiKey, groqKey, openaiKey, claudeKey };
+}
+
+export function resolveAiProvider(requestedAgent: AiAgentChoice): ResolvedProvider | null {
+  const { geminiKey, xaiKey, groqKey, openaiKey, claudeKey } = getConfiguredKeys();
 
   if (requestedAgent === 'gemini' && geminiKey) {
     return { kind: 'gemini', apiKey: geminiKey, displayLabel: 'Gemini' };
@@ -101,6 +105,119 @@ export function resolveAiProvider(requestedAgent: AiAgentChoice): ResolvedProvid
   return null;
 }
 
+/**
+ * Builds an ordered list of model/provider candidates so transient 503 high-demand
+ * or 429 spikes automatically fail over without throwing raw errors to the user.
+ */
+export function buildFailoverCandidates(
+  requestedAgent: AiAgentChoice
+): ResolvedProvider[] {
+  const { geminiKey, xaiKey, groqKey, openaiKey, claudeKey } = getConfiguredKeys();
+  const candidates: ResolvedProvider[] = [];
+
+  const pushGemini = (label = 'Gemini') => {
+    if (!geminiKey) return;
+    const models = [
+      process.env.GEMINI_MODEL?.trim(),
+      'gemini-2.5-flash',
+      'gemini-3.5-flash-lite',
+      'gemini-3.1-flash-lite',
+      'gemini-2.5-flash-lite',
+    ].filter((m, idx, arr): m is string => Boolean(m) && arr.indexOf(m) === idx);
+
+    for (const model of models) {
+      candidates.push({ kind: 'gemini', apiKey: geminiKey, model, displayLabel: label });
+    }
+  };
+
+  const pushGroq = (label = 'Groq Llama/GPT-OSS') => {
+    if (!groqKey) return;
+    const models = [
+      process.env.GROQ_MODEL?.trim(),
+      'llama-3.3-70b-versatile',
+      'openai/gpt-oss-120b',
+    ].filter((m, idx, arr): m is string => Boolean(m) && arr.indexOf(m) === idx);
+
+    for (const model of models) {
+      candidates.push({ kind: 'groq', apiKey: groqKey, model, displayLabel: label });
+    }
+  };
+
+  const pushXai = (label = 'Grok') => {
+    if (!xaiKey) return;
+    candidates.push({
+      kind: 'grok_xai',
+      apiKey: xaiKey,
+      model: process.env.XAI_MODEL || 'grok-3-mini',
+      displayLabel: label,
+    });
+  };
+
+  const pushOpenAi = (label = 'ChatGPT') => {
+    if (!openaiKey) return;
+    candidates.push({
+      kind: 'openai',
+      apiKey: openaiKey,
+      model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+      displayLabel: label,
+    });
+  };
+
+  const pushClaude = (label = 'Claude') => {
+    if (!claudeKey) return;
+    candidates.push({
+      kind: 'claude',
+      apiKey: claudeKey,
+      model: process.env.ANTHROPIC_MODEL || 'claude-3-7-sonnet-latest',
+      displayLabel: label,
+    });
+  };
+
+  if (requestedAgent === 'grok') {
+    pushXai('Grok');
+    pushGroq('Grok');
+    pushGemini('Gemini (Fallback)');
+    pushOpenAi('ChatGPT (Fallback)');
+    pushClaude('Claude (Fallback)');
+  } else if (requestedAgent === 'openai') {
+    pushOpenAi('ChatGPT');
+    pushGemini('Gemini (Fallback)');
+    pushGroq('Groq (Fallback)');
+    pushClaude('Claude (Fallback)');
+  } else if (requestedAgent === 'claude') {
+    pushClaude('Claude');
+    pushGemini('Gemini (Fallback)');
+    pushGroq('Groq (Fallback)');
+    pushOpenAi('ChatGPT (Fallback)');
+  } else {
+    pushGemini('Gemini');
+    pushGroq('Groq Fallback AI');
+    pushXai('Grok (Fallback)');
+    pushOpenAi('ChatGPT (Fallback)');
+    pushClaude('Claude (Fallback)');
+  }
+
+  return candidates;
+}
+
+export function formatFriendlyAiError(err: unknown): string {
+  const raw = err instanceof Error ? err.message : String(err || 'AI request failed');
+  if (
+    raw.includes('503') ||
+    raw.toLowerCase().includes('high demand') ||
+    raw.includes('UNAVAILABLE')
+  ) {
+    return 'Primary AI models are currently experiencing high demand. Please retry in a few seconds.';
+  }
+  if (raw.includes('429') || raw.toLowerCase().includes('rate limit')) {
+    return 'AI rate limit temporarily reached. Please wait a moment and try again.';
+  }
+  if (raw.length > 240 && raw.includes('{')) {
+    return 'AI service encountered a temporary error. Please try again.';
+  }
+  return raw;
+}
+
 export async function callProviderText(
   provider: ResolvedProvider,
   prompt: string,
@@ -117,7 +234,7 @@ export async function callProviderText(
   if (provider.kind === 'gemini') {
     const ai = new GoogleGenAI({ apiKey: provider.apiKey });
     const response = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+      model: provider.model || process.env.GEMINI_MODEL || 'gemini-2.5-flash',
       contents: prompt,
       config: {
         ...(jsonMode ? { responseMimeType: 'application/json' } : {}),
@@ -137,11 +254,12 @@ export async function callProviderText(
         : {}),
     });
     const model =
-      provider.kind === 'grok_xai'
+      provider.model ||
+      (provider.kind === 'grok_xai'
         ? process.env.XAI_MODEL || 'grok-3-mini'
         : provider.kind === 'groq'
-        ? process.env.GROQ_MODEL || 'openai/gpt-oss-120b'
-        : process.env.OPENAI_MODEL || 'gpt-4o';
+        ? process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'
+        : process.env.OPENAI_MODEL || 'gpt-4o-mini');
 
     const completion = await client.chat.completions.create({
       model,
@@ -163,7 +281,7 @@ export async function callProviderText(
       'content-type': 'application/json',
     },
     body: JSON.stringify({
-      model: process.env.ANTHROPIC_MODEL || 'claude-3-7-sonnet-latest',
+      model: provider.model || process.env.ANTHROPIC_MODEL || 'claude-3-7-sonnet-latest',
       max_tokens: 4096,
       temperature,
       system: sysPrompt,
@@ -177,6 +295,48 @@ export async function callProviderText(
     content?: Array<{ type: string; text?: string }>;
   };
   return payload.content?.find((c) => c.type === 'text')?.text || '';
+}
+
+/**
+ * Calls the preferred AI model/provider and automatically fails over across
+ * alternative Gemini models and configured fallback providers (Groq, OpenAI, Grok, Claude)
+ * if any candidate returns 503 high-demand, 429 rate-limit, or 404 errors.
+ */
+export async function callWithSmartFallback(
+  requestedAgent: AiAgentChoice,
+  prompt: string,
+  options?: {
+    jsonMode?: boolean;
+    temperature?: number;
+    systemInstruction?: string;
+    signal?: AbortSignal;
+  }
+): Promise<{ text: string; displayLabel: string }> {
+  const candidates = buildFailoverCandidates(requestedAgent);
+  if (candidates.length === 0) {
+    throw new Error('No AI API key configured on server.');
+  }
+
+  let lastErr: unknown;
+  for (let i = 0; i < candidates.length; i++) {
+    if (options?.signal?.aborted) {
+      throw new Error('Request cancelled by user.');
+    }
+    const cand = candidates[i];
+    try {
+      const text = await callProviderText(cand, prompt, options);
+      if (text && text.trim()) {
+        return { text, displayLabel: cand.displayLabel };
+      }
+      throw new Error('Empty response from AI provider.');
+    } catch (err) {
+      lastErr = err;
+      if (i < candidates.length - 1) {
+        await new Promise((r) => setTimeout(r, 350));
+      }
+    }
+  }
+  throw new Error(formatFriendlyAiError(lastErr));
 }
 
 export function cleanJsonFence(raw: string): string {
@@ -211,12 +371,41 @@ export function normalizeGeneratedQuestion(
     ? (rawTime as 10 | 20 | 30 | 60)
     : 20;
 
-  const baseOptions = sliced.map((opt, idx) => ({
-    id: uuidv4(),
-    text: opt.text.slice(0, 200),
-    color: isTrueFalse ? (idx === 0 ? 'blue' : 'red') : COLOR_ORDER[idx],
-    isCorrect: Boolean(opt.isCorrect),
-  }));
+  // For True/False, standardize option order as ["True", "False"] with proper correctness mapping
+  const baseOptions = isTrueFalse
+    ? (() => {
+        const trueEntry = sliced.find(
+          (o) => o.text.trim().toLowerCase() === 'true'
+        );
+        const falseEntry = sliced.find(
+          (o) => o.text.trim().toLowerCase() === 'false'
+        );
+        const trueIsCorrect = trueEntry
+          ? Boolean(trueEntry.isCorrect)
+          : falseEntry
+          ? !falseEntry.isCorrect
+          : Boolean(sliced[0]?.isCorrect);
+        return [
+          {
+            id: uuidv4(),
+            text: 'True',
+            color: 'blue' as OptionColor,
+            isCorrect: trueIsCorrect,
+          },
+          {
+            id: uuidv4(),
+            text: 'False',
+            color: 'red' as OptionColor,
+            isCorrect: !trueIsCorrect,
+          },
+        ];
+      })()
+    : sliced.map((opt, idx) => ({
+        id: uuidv4(),
+        text: opt.text.slice(0, 200),
+        color: COLOR_ORDER[idx],
+        isCorrect: Boolean(opt.isCorrect),
+      }));
 
   const finalOptions = isTrueFalse ? baseOptions : randomizeMcqOptions(baseOptions);
   const correctCount = finalOptions.filter((o) => o.isCorrect).length;

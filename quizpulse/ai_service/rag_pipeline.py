@@ -15,6 +15,7 @@ from typing import Any, AsyncIterator, Dict, List, Optional, Tuple
 from docx import Document as DocxDocument
 from google import genai
 from google.genai import types
+import httpx
 import openpyxl
 from PIL import Image
 from pptx import Presentation
@@ -682,6 +683,61 @@ class RagPipeline:
                     continue
             return False, last_error, ""
 
+        def _run_groq_fallback_stream() -> Tuple[bool, Optional[Exception], str]:
+            groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+            if not groq_key or groq_key.startswith("your-"):
+                raw_openai = os.environ.get("OPENAI_API_KEY", "").strip()
+                groq_key = raw_openai if raw_openai.startswith("gsk_") else ""
+            if not groq_key:
+                return False, None, ""
+
+            groq_model = os.environ.get("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
+            emitted_any = False
+            try:
+                with httpx.stream(
+                    "POST",
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {groq_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": groq_model,
+                        "stream": True,
+                        "temperature": temperature,
+                        "messages": [
+                            {"role": "system", "content": system_instruction},
+                            {"role": "user", "content": user_prompt},
+                        ],
+                    },
+                    timeout=45.0,
+                ) as resp:
+                    if resp.status_code >= 400:
+                        return False, RuntimeError(f"Groq fallback HTTP {resp.status_code}"), ""
+                    for line in resp.iter_lines():
+                        if not line or not line.startswith("data:"):
+                            continue
+                        raw = line[5:].strip()
+                        if raw == "[DONE]":
+                            break
+                        try:
+                            import json as _json
+                            chunk_obj = _json.loads(raw)
+                            delta = (
+                                chunk_obj.get("choices", [{}])[0]
+                                .get("delta", {})
+                                .get("content")
+                                or ""
+                            )
+                            if delta:
+                                emitted_any = True
+                                loop.call_soon_threadsafe(queue.put_nowait, ("token", delta))
+                        except Exception:  # noqa: BLE001
+                            continue
+                return emitted_any, None, f"groq:{groq_model}"
+            except Exception as exc:  # noqa: BLE001
+                return emitted_any, exc, ""
+
         def _worker() -> None:
             ok, err, used_model = _run_stream(use_web)
             if not ok and use_web:
@@ -689,13 +745,24 @@ class RagPipeline:
                 loop.call_soon_threadsafe(queue.put_nowait, ("mode", "general"))
                 ok, err, used_model = _run_stream(False)
 
+            if not ok:
+                groq_ok, groq_err, groq_model = _run_groq_fallback_stream()
+                if groq_ok:
+                    ok = True
+                    used_model = groq_model
+                elif groq_err is not None:
+                    err = groq_err
+
             if ok:
                 loop.call_soon_threadsafe(queue.put_nowait, ("model", used_model))
             else:
-                loop.call_soon_threadsafe(
-                    queue.put_nowait,
-                    ("error", f"Gemini streaming failed: {err}"),
+                raw_msg = str(err or "")
+                friendly = (
+                    "AI models are currently experiencing a temporary high-demand spike. Please retry in a few seconds."
+                    if ("503" in raw_msg or "UNAVAILABLE" in raw_msg or "high demand" in raw_msg.lower())
+                    else "The AI service encountered a temporary error. Please try again."
                 )
+                loop.call_soon_threadsafe(queue.put_nowait, ("error", friendly))
             loop.call_soon_threadsafe(queue.put_nowait, ("__end__", ""))
 
         worker_task = asyncio.create_task(asyncio.to_thread(_worker))

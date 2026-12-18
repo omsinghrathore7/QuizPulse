@@ -2,13 +2,19 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireAuth } from '@/lib/auth';
 import {
-  callProviderText,
+  callWithSmartFallback,
   cleanJsonFence,
+  formatFriendlyAiError,
   normalizeGeneratedQuestion,
   rawAiQuestionSchema,
   resolveAiProvider,
   type AiAgentChoice,
 } from '@/lib/aiProviders';
+import {
+  enforceQuizAnswerSequence,
+  getSingleCorrectMcqSlot,
+  getTrueFalseAnswerValue,
+} from '@/lib/questionShuffle';
 import type { QuizQuestionDTO } from '@/types/quiz';
 
 export const maxDuration = 120;
@@ -63,6 +69,17 @@ const aiModifyOutputSchema = z.object({
   questions: z.array(rawAiQuestionSchema).min(1),
 });
 
+function findNearestPrevious<T>(
+  questions: T[],
+  beforeIdx: number,
+  predicate: (q: T) => boolean
+): T | undefined {
+  for (let i = Math.min(beforeIdx, questions.length - 1); i >= 0; i--) {
+    if (predicate(questions[i])) return questions[i];
+  }
+  return undefined;
+}
+
 export async function POST(req: NextRequest) {
   const { errorResponse } = await requireAuth();
   if (errorResponse) return errorResponse;
@@ -80,8 +97,7 @@ export async function POST(req: NextRequest) {
     const { instruction, scope, selectedIndex, agent, questions, chatHistory } =
       parsed.data;
 
-    const provider = resolveAiProvider(agent as AiAgentChoice);
-    if (!provider) {
+    if (!resolveAiProvider(agent as AiAgentChoice)) {
       return NextResponse.json(
         { error: 'No AI API key configured on server.' },
         { status: 503 }
@@ -90,6 +106,33 @@ export async function POST(req: NextRequest) {
 
     const safeIdx = Math.min(Math.max(0, selectedIndex), questions.length - 1);
     const targetQuestion = questions[safeIdx];
+
+    const prevMcq = findNearestPrevious(
+      questions,
+      safeIdx - 1,
+      (q) => q.type === 'multiple_choice'
+    );
+    const nextMcq = questions
+      .slice(safeIdx + 1)
+      .find((q) => q.type === 'multiple_choice');
+    const prevTf = findNearestPrevious(
+      questions,
+      safeIdx - 1,
+      (q) => q.type === 'true_false'
+    );
+    const lastMcq = findNearestPrevious(
+      questions,
+      questions.length - 1,
+      (q) => q.type === 'multiple_choice'
+    );
+    const lastTf = findNearestPrevious(
+      questions,
+      questions.length - 1,
+      (q) => q.type === 'true_false'
+    );
+
+    const prevTfIsTrue = getTrueFalseAnswerValue(prevTf);
+    const lastTfIsTrue = getTrueFalseAnswerValue(lastTf);
 
     const serializeQ = (q: z.infer<typeof questionInputSchema>, idx: number) => ({
       index: idx + 1,
@@ -120,6 +163,15 @@ export async function POST(req: NextRequest) {
             .map((m) => `${m.role === 'user' ? 'Host' : 'Copilot'}: ${m.content}`)
             .join('\n')}\n\n`
         : '';
+
+    const alternationHint =
+      typeof prevTfIsTrue === 'boolean' || typeof lastTfIsTrue === 'boolean'
+        ? `- If creating or updating a true_false question for replace_selected, prefer making its correct answer "${
+            prevTfIsTrue ? 'False' : 'True'
+          }" (alternating from the previous True/False question); for append, prefer "${
+            lastTfIsTrue ? 'False' : 'True'
+          }"; for replace_all, strictly alternate True and False across consecutive true_false questions.\n`
+        : '- If generating multiple true_false questions, strictly alternate True and False answers.\n';
 
     const prompt = `You are QuizPulse AI Copilot embedded in the Quiz Creator right sidebar. The host wants to modify or expand their quiz using a natural language prompt.
 
@@ -162,19 +214,23 @@ Return ONLY valid JSON matching this schema:
 Rules:
 - Respect scope strictly unless the host explicitly asks to add new questions ("append").
 - Keep multiple_choice questions at 4 options and true_false at 2 options ("True" and "False").
-- Ensure at least 1 option has "isCorrect": true.
+${alternationHint}- Ensure at least 1 option has "isCorrect": true.
 - timeLimit must be 10, 20, 30, or 60.
 - Output raw JSON only, no markdown fences.`;
 
-    const rawText = await callProviderText(provider, prompt, {
-      jsonMode: true,
-      temperature: 0.65,
-    });
+    const { text: rawText, displayLabel } = await callWithSmartFallback(
+      agent as AiAgentChoice,
+      prompt,
+      {
+        jsonMode: true,
+        temperature: 0.65,
+      }
+    );
 
     const parsedJson = JSON.parse(cleanJsonFence(rawText));
     const validated = aiModifyOutputSchema.parse(parsedJson);
 
-    const updatedQuestions: QuizQuestionDTO[] = validated.questions.map((rawQ, idx) => {
+    const rawNormalized: QuizQuestionDTO[] = validated.questions.map((rawQ, idx) => {
       const sourceRef =
         validated.operation === 'replace_selected'
           ? targetQuestion
@@ -182,7 +238,7 @@ Rules:
           ? questions[idx]
           : undefined;
 
-      return normalizeGeneratedQuestion(rawQ, provider.displayLabel, true, {
+      return normalizeGeneratedQuestion(rawQ, displayLabel, true, {
         id: sourceRef?.id,
         imageUrl: sourceRef?.imageUrl,
         documentName: sourceRef?.documentName,
@@ -190,21 +246,32 @@ Rules:
       });
     });
 
+    const seqContext =
+      validated.operation === 'replace_selected'
+        ? {
+            prevMcqSlot: getSingleCorrectMcqSlot(prevMcq),
+            nextMcqSlot: getSingleCorrectMcqSlot(nextMcq),
+            prevTrueFalseIsTrue: prevTfIsTrue,
+          }
+        : validated.operation === 'append'
+        ? {
+            prevMcqSlot: getSingleCorrectMcqSlot(lastMcq),
+            prevTrueFalseIsTrue: lastTfIsTrue,
+          }
+        : undefined;
+
+    const updatedQuestions = enforceQuizAnswerSequence(rawNormalized, seqContext);
+
     return NextResponse.json({
       assistantReply: validated.assistantReply,
       operation: validated.operation,
       updatedQuestions,
-      provider: provider.displayLabel,
+      provider: displayLabel,
     });
   } catch (err) {
     console.error('AI modify error:', err);
     return NextResponse.json(
-      {
-        error:
-          err instanceof Error
-            ? err.message
-            : 'Could not modify question with AI prompt.',
-      },
+      { error: formatFriendlyAiError(err) },
       { status: 500 }
     );
   }

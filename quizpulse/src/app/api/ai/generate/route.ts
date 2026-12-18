@@ -1,23 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenAI } from '@google/genai';
-import OpenAI from 'openai';
 import { z } from 'zod';
-import { v4 as uuidv4 } from 'uuid';
 import { requireAuth } from '@/lib/auth';
-import { randomizeMcqOptions } from '@/lib/questionShuffle';
-import type { OptionColor, QuizQuestionDTO } from '@/types/quiz';
+import {
+  callWithSmartFallback,
+  cleanJsonFence,
+  formatFriendlyAiError,
+  normalizeGeneratedQuestion,
+  rawAiQuestionSchema,
+  resolveAiProvider,
+  type AiAgentChoice,
+} from '@/lib/aiProviders';
+import {
+  enforceQuizAnswerSequence,
+  getSingleCorrectMcqSlot,
+  getTrueFalseAnswerValue,
+} from '@/lib/questionShuffle';
+import type { QuizQuestionDTO } from '@/types/quiz';
 
 export const maxDuration = 300;
-
-export type AiAgentChoice = 'auto' | 'gemini' | 'grok' | 'openai' | 'claude';
-
-const AGENT_DISPLAY_LABELS: Record<AiAgentChoice, string> = {
-  auto: 'Default AI',
-  gemini: 'Gemini',
-  grok: 'Grok',
-  openai: 'ChatGPT',
-  claude: 'Claude',
-};
 
 const generateRequestSchema = z.object({
   topic: z.string().trim().max(300).optional().default(''),
@@ -46,72 +46,11 @@ const generateRequestSchema = z.object({
   stream: z.boolean().optional().default(true),
 });
 
-const rawAiQuestionSchema = z.object({
-  type: z.enum(['multiple_choice', 'true_false']).default('multiple_choice'),
-  prompt: z.string().min(4),
-  timeLimit: z.number().optional(),
-  pointsMultiplier: z.number().optional(),
-  multiSelect: z.boolean().optional(),
-  options: z
-    .array(
-      z.object({
-        text: z.string().min(1),
-        isCorrect: z.boolean(),
-      })
-    )
-    .min(2)
-    .max(4),
-  explanation: z.string().optional().default(''),
-});
-
 const rawAiResponseSchema = z.object({
   questions: z.array(rawAiQuestionSchema).min(1),
 });
 
-const COLOR_ORDER: OptionColor[] = ['red', 'blue', 'yellow', 'green'];
 const BATCH_SIZE = 25;
-
-function normalizeQuestion(
-  raw: z.infer<typeof rawAiQuestionSchema>,
-  generatedBy: string,
-  autoExplanations = true
-): QuizQuestionDTO {
-  const isTrueFalse = raw.type === 'true_false' || raw.options.length === 2;
-  const sliced = isTrueFalse ? raw.options.slice(0, 2) : raw.options.slice(0, 4);
-
-  if (!sliced.some((o) => o.isCorrect)) {
-    sliced[0].isCorrect = true;
-  }
-
-  const allowedTimes = [10, 20, 30, 60] as const;
-  const rawTime = raw.timeLimit ?? 20;
-  const timeLimit = allowedTimes.includes(rawTime as 10 | 20 | 30 | 60)
-    ? (rawTime as 10 | 20 | 30 | 60)
-    : 20;
-
-  const baseOptions = sliced.map((opt, idx) => ({
-    id: uuidv4(),
-    text: opt.text.slice(0, 200),
-    color: isTrueFalse ? (idx === 0 ? 'blue' : 'red') : COLOR_ORDER[idx],
-    isCorrect: Boolean(opt.isCorrect),
-  }));
-
-  // Strict Fisher-Yates shuffle on every multiple-choice question so answer slots vary uniformly
-  const finalOptions = isTrueFalse ? baseOptions : randomizeMcqOptions(baseOptions);
-  const correctCount = finalOptions.filter((o) => o.isCorrect).length;
-
-  return {
-    id: uuidv4(),
-    type: isTrueFalse ? 'true_false' : 'multiple_choice',
-    prompt: raw.prompt.slice(0, 380),
-    timeLimit,
-    pointsMultiplier: raw.pointsMultiplier === 2 ? 2 : 1,
-    explanation: autoExplanations ? (raw.explanation || '').slice(0, 580) : '',
-    multiSelect: !isTrueFalse && (Boolean(raw.multiSelect) || correctCount > 1),
-    generatedBy,
-    options: finalOptions,
-  };
-}
 
 function isSafePublicUrl(rawUrl: string): URL | null {
   try {
@@ -221,7 +160,7 @@ function buildBatchPrompt(params: {
           .join('\n')}\n`
       : '';
 
-  return `You are an expert educational quiz designer creating an engaging Kahoot-style live multiplayer quiz.
+  return `You are an expert educational quiz designer creating an engaging live multiplayer quiz.
 
 Topic: ${params.topic || 'Based on provided study material'}
 Difficulty: ${params.difficulty}
@@ -260,226 +199,31 @@ Return ONLY valid JSON matching this exact structure:
 Rules:
 - Generate EXACTLY ${params.batchCount} unique questions tailored to "${params.questionStyle}" style.
 - Every multiple_choice question MUST have 4 short, distinct options (<= 100 chars each) and at least 1 option with "isCorrect": true.
-- Every true_false question MUST have 2 options ("True" and "False") and exactly 1 with "isCorrect": true.
+- Every true_false question MUST have 2 options ("True" and "False") and exactly 1 with "isCorrect": true. Strictly alternate True and False facts (~50% True, ~50% False) so consecutive true_false questions alternate answers rather than all being True.
 - timeLimit must be one of 10, 20, 30, or 60.
 - pointsMultiplier must be 1 (or occasionally 2 for harder bonus questions).
 - Output raw JSON only, no markdown fences.`;
 }
 
-interface ResolvedProvider {
-  kind: 'gemini' | 'grok_xai' | 'groq' | 'openai' | 'claude';
-  apiKey: string;
-  displayLabel: string;
-}
-
-function isRealKey(val?: string): string {
-  return val && val.trim() && !val.trim().startsWith('your-') ? val.trim() : '';
-}
-
-function resolveAiProvider(requestedAgent: AiAgentChoice): ResolvedProvider | null {
-  const geminiKey = isRealKey(process.env.GEMINI_API_KEY);
-  const xaiKey = isRealKey(process.env.XAI_API_KEY);
-  const groqKey =
-    isRealKey(process.env.GROQ_API_KEY) ||
-    (isRealKey(process.env.OPENAI_API_KEY).startsWith('gsk_')
-      ? isRealKey(process.env.OPENAI_API_KEY)
-      : '');
-  const openaiRaw = isRealKey(process.env.OPENAI_API_KEY);
-  const openaiKey = openaiRaw && !openaiRaw.startsWith('gsk_') ? openaiRaw : '';
-  const claudeKey = isRealKey(process.env.ANTHROPIC_API_KEY);
-
-  if (requestedAgent === 'gemini' && geminiKey) {
-    return { kind: 'gemini', apiKey: geminiKey, displayLabel: 'Gemini' };
-  }
-  if (requestedAgent === 'grok') {
-    if (xaiKey) return { kind: 'grok_xai', apiKey: xaiKey, displayLabel: 'Grok' };
-    if (groqKey) return { kind: 'groq', apiKey: groqKey, displayLabel: 'Grok' };
-  }
-  if (requestedAgent === 'openai' && openaiKey) {
-    return { kind: 'openai', apiKey: openaiKey, displayLabel: 'ChatGPT' };
-  }
-  if (requestedAgent === 'claude' && claudeKey) {
-    return { kind: 'claude', apiKey: claudeKey, displayLabel: 'Claude' };
-  }
-
-  // Fallback chain while preserving clear requested attribution if needed
-  const fallbackSuffix =
-    requestedAgent !== 'auto'
-      ? `${AGENT_DISPLAY_LABELS[requestedAgent]} (via Default)`
-      : '';
-
-  const preferred = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
-  if (preferred === 'gemini' && geminiKey) {
-    return {
-      kind: 'gemini',
-      apiKey: geminiKey,
-      displayLabel: fallbackSuffix || 'Gemini',
-    };
-  }
-  if (preferred === 'groq' && groqKey) {
-    return {
-      kind: 'groq',
-      apiKey: groqKey,
-      displayLabel: fallbackSuffix || 'Grok',
-    };
-  }
-  if (geminiKey) {
-    return {
-      kind: 'gemini',
-      apiKey: geminiKey,
-      displayLabel: fallbackSuffix || 'Gemini',
-    };
-  }
-  if (groqKey) {
-    return {
-      kind: 'groq',
-      apiKey: groqKey,
-      displayLabel: fallbackSuffix || 'Grok',
-    };
-  }
-  if (xaiKey) {
-    return {
-      kind: 'grok_xai',
-      apiKey: xaiKey,
-      displayLabel: fallbackSuffix || 'Grok',
-    };
-  }
-  if (openaiKey) {
-    return {
-      kind: 'openai',
-      apiKey: openaiKey,
-      displayLabel: fallbackSuffix || 'ChatGPT',
-    };
-  }
-  if (claudeKey) {
-    return {
-      kind: 'claude',
-      apiKey: claudeKey,
-      displayLabel: fallbackSuffix || 'Claude',
-    };
-  }
-  return null;
-}
-
-async function generateSingleBatch(
-  provider: ResolvedProvider,
-  prompt: string,
-  autoExplanations: boolean
-): Promise<QuizQuestionDTO[]> {
-  let rawJsonText = '';
-
-  if (provider.kind === 'gemini') {
-    const ai = new GoogleGenAI({ apiKey: provider.apiKey });
-    const response = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-      contents: prompt,
-      config: {
-        responseMimeType: 'application/json',
-        temperature: 0.7,
-      },
-    });
-    rawJsonText = response.text || '';
-  } else if (provider.kind === 'grok_xai') {
-    const xai = new OpenAI({
-      apiKey: provider.apiKey,
-      baseURL: 'https://api.x.ai/v1',
-    });
-    const completion = await xai.chat.completions.create({
-      model: process.env.XAI_MODEL || 'grok-3-mini',
-      messages: [
-        { role: 'system', content: 'You output strict JSON objects containing quiz questions.' },
-        { role: 'user', content: prompt },
-      ],
-      response_format: { type: 'json_object' },
-      temperature: 0.7,
-    });
-    rawJsonText = completion.choices[0]?.message?.content || '';
-  } else if (provider.kind === 'groq') {
-    const groq = new OpenAI({
-      apiKey: provider.apiKey,
-      baseURL: 'https://api.groq.com/openai/v1',
-    });
-    const completion = await groq.chat.completions.create({
-      model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
-      messages: [
-        { role: 'system', content: 'You output strict JSON objects containing quiz questions.' },
-        { role: 'user', content: prompt },
-      ],
-      response_format: { type: 'json_object' },
-      temperature: 0.7,
-    });
-    rawJsonText = completion.choices[0]?.message?.content || '';
-  } else if (provider.kind === 'claude') {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'x-api-key': provider.apiKey,
-        'anthropic-version': '2023-06-01',
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || 'claude-3-7-sonnet-latest',
-        max_tokens: 4096,
-        temperature: 0.7,
-        messages: [{ role: 'user', content: prompt }],
-      }),
-    });
-    if (!res.ok) {
-      throw new Error(`Claude request failed (${res.status})`);
-    }
-    const payload = (await res.json()) as {
-      content?: Array<{ type: string; text?: string }>;
-    };
-    rawJsonText =
-      payload.content?.find((c) => c.type === 'text')?.text || '';
-  } else {
-    const openai = new OpenAI({ apiKey: provider.apiKey });
-    const completion = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL || 'gpt-4o',
-      messages: [
-        { role: 'system', content: 'You output strict JSON objects containing quiz questions.' },
-        { role: 'user', content: prompt },
-      ],
-      response_format: { type: 'json_object' },
-      temperature: 0.7,
-    });
-    rawJsonText = completion.choices[0]?.message?.content || '';
-  }
-
-  const cleaned = rawJsonText
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/\s*```$/i, '')
-    .trim();
-
-  const jsonData = JSON.parse(cleaned);
-  const validated = rawAiResponseSchema.parse(jsonData);
-  return validated.questions.map((q) =>
-    normalizeQuestion(q, provider.displayLabel, autoExplanations)
-  );
-}
-
-async function generateBatchWithRetry(
-  provider: ResolvedProvider,
+async function generateBatchWithFallback(
+  agent: AiAgentChoice,
   prompt: string,
   autoExplanations: boolean,
   signal?: AbortSignal
-): Promise<QuizQuestionDTO[]> {
-  let lastError: unknown;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    if (signal?.aborted) {
-      throw new Error('Generation cancelled by user.');
-    }
-    try {
-      return await generateSingleBatch(provider, prompt, autoExplanations);
-    } catch (err) {
-      lastError = err;
-      if (attempt < 2) {
-        await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
-      }
-    }
-  }
-  throw lastError;
+): Promise<{ questions: QuizQuestionDTO[]; generatedBy: string }> {
+  const { text, displayLabel } = await callWithSmartFallback(agent, prompt, {
+    jsonMode: true,
+    temperature: 0.7,
+    systemInstruction: 'You output strict JSON objects containing quiz questions.',
+    signal,
+  });
+
+  const jsonData = JSON.parse(cleanJsonFence(text));
+  const validated = rawAiResponseSchema.parse(jsonData);
+  const normalized = validated.questions.map((q) =>
+    normalizeGeneratedQuestion(q, displayLabel, autoExplanations)
+  );
+  return { questions: normalized, generatedBy: displayLabel };
 }
 
 export async function POST(req: NextRequest) {
@@ -513,8 +257,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const provider = resolveAiProvider(parsed.data.agent);
-    if (!provider) {
+    const initialProvider = resolveAiProvider(parsed.data.agent as AiAgentChoice);
+    if (!initialProvider) {
       return NextResponse.json(
         {
           error:
@@ -528,9 +272,27 @@ export async function POST(req: NextRequest) {
     const totalBatches = Math.ceil(totalRequested / BATCH_SIZE);
     const chunks = splitNotesIntoChunks(combinedNotes, totalBatches);
 
+    let prevMcqSlot: number | undefined;
+    let prevTrueFalseIsTrue: boolean | undefined;
+
+    const sequenceBatch = (batch: QuizQuestionDTO[]) => {
+      const sequenced = enforceQuizAnswerSequence(batch, {
+        prevMcqSlot,
+        prevTrueFalseIsTrue,
+      });
+      for (const q of sequenced) {
+        const mcqSlot = getSingleCorrectMcqSlot(q);
+        if (typeof mcqSlot === 'number') prevMcqSlot = mcqSlot;
+        const tfVal = getTrueFalseAnswerValue(q);
+        if (typeof tfVal === 'boolean') prevTrueFalseIsTrue = tfVal;
+      }
+      return sequenced;
+    };
+
     if (!parsed.data.stream) {
       const allQuestions: QuizQuestionDTO[] = [];
       const seenPrompts: string[] = [];
+      let usedProviderLabel = initialProvider.displayLabel;
 
       for (let b = 0; b < totalBatches; b++) {
         const remaining = totalRequested - allQuestions.length;
@@ -550,13 +312,15 @@ export async function POST(req: NextRequest) {
           includeMultiSelect: parsed.data.includeMultiSelect,
           recentPrompts: seenPrompts,
         });
-        const batch = await generateBatchWithRetry(
-          provider,
+        const { questions: rawBatch, generatedBy } = await generateBatchWithFallback(
+          parsed.data.agent as AiAgentChoice,
           prompt,
           parsed.data.autoExplanations,
           req.signal
         );
-        for (const q of batch) {
+        usedProviderLabel = generatedBy;
+        const sequenced = sequenceBatch(rawBatch);
+        for (const q of sequenced) {
           seenPrompts.push(q.prompt);
           allQuestions.push(q);
         }
@@ -564,7 +328,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         questions: allQuestions.slice(0, totalRequested),
-        generatedBy: provider.displayLabel,
+        generatedBy: usedProviderLabel,
       });
     }
 
@@ -578,6 +342,7 @@ export async function POST(req: NextRequest) {
         const seenPromptLower = new Set<string>();
         const recentPrompts: string[] = [];
         let generatedSoFar = 0;
+        let lastProviderLabel = initialProvider.displayLabel;
 
         try {
           writeLine({
@@ -585,7 +350,7 @@ export async function POST(req: NextRequest) {
             totalRequested,
             totalBatches,
             batchSize: BATCH_SIZE,
-            provider: provider.displayLabel,
+            provider: initialProvider.displayLabel,
           });
 
           for (let b = 0; b < totalBatches; b++) {
@@ -609,12 +374,13 @@ export async function POST(req: NextRequest) {
               recentPrompts,
             });
 
-            const batch = await generateBatchWithRetry(
-              provider,
+            const { questions: batch, generatedBy } = await generateBatchWithFallback(
+              parsed.data.agent as AiAgentChoice,
               prompt,
               parsed.data.autoExplanations,
               req.signal
             );
+            lastProviderLabel = generatedBy;
 
             const uniqueBatch: QuizQuestionDTO[] = [];
             for (const q of batch) {
@@ -626,7 +392,7 @@ export async function POST(req: NextRequest) {
               }
             }
 
-            const cappedBatch = uniqueBatch.slice(0, remaining);
+            const cappedBatch = sequenceBatch(uniqueBatch.slice(0, remaining));
             generatedSoFar += cappedBatch.length;
 
             writeLine({
@@ -635,7 +401,7 @@ export async function POST(req: NextRequest) {
               totalBatches,
               generatedSoFar,
               totalRequested,
-              generatedBy: provider.displayLabel,
+              generatedBy,
               questions: cappedBatch,
             });
 
@@ -648,16 +414,12 @@ export async function POST(req: NextRequest) {
             type: 'done',
             totalGenerated: generatedSoFar,
             totalRequested,
-            generatedBy: provider.displayLabel,
+            generatedBy: lastProviderLabel,
           });
         } catch (err) {
-          const message =
-            err instanceof Error
-              ? err.message
-              : 'Batched AI generation encountered an error.';
           writeLine({
             type: 'error',
-            error: message,
+            error: formatFriendlyAiError(err),
             totalGenerated: generatedSoFar,
           });
         } finally {
@@ -676,10 +438,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error('AI generation error:', err);
     return NextResponse.json(
-      {
-        error:
-          'Failed to generate quiz questions. Please check your AI API key and try again.',
-      },
+      { error: formatFriendlyAiError(err) },
       { status: 500 }
     );
   }
